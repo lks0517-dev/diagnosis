@@ -894,7 +894,7 @@
       var a = $('sms');
       if(a){ a.hidden = false; try{ a.style.background = '#0a7d3f'; }catch(e){} }
       var tail = String(state.receiptNo || '').slice(-4);
-      speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + tail + '입니다. 지금 화면을 그대로 캡처해 두시면 확인이 되고요, 초록 단추를 누르시면 문자로도 받으실 수 있습니다. 상담원이 확인해서 바로 연락드리겠습니다.', function(){
+      speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + tail + '입니다. 지금 화면을 그대로 캡처해 두시면 확인이 되고요, 초록 단추를 누르시면 문자로도 받으실 수 있습니다. 나머지는 상담원이 확인 후 바로 전화드립니다.', function(){
         setTimeout(function(){ startRec(''); }, 50);
       });
     }, 500);
