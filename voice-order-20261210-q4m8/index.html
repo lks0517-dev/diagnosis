@@ -715,6 +715,26 @@
     render();
     askCurrent();
   }
+  function handleConfirmTalk(text){
+    var t = String(text).replace(/\s+/g,'');
+    if(/^(네|예|응|어|그래|좋아|오케이|ㅇㅋ|접수해|접수해줘|접수해주세요|접수해주십시오|그렇게해|그렇게해줘|그렇게해주세요|맞아|맞아요|맞습니다|다맞|진행해|진행해줘|보내|보내줘|보내주세요|보내주십)/.test(t)){
+      speak('네, 접수해 드리겠습니다.', function(){ setTimeout(submitNow, 200); });
+      return;
+    }
+    speak('접수 내용을 한 번 봐 주시고, 이대로면 화면의 접수하기를 눌러 주세요.', function(){
+      setTimeout(function(){ if(state.step === 'confirm') startListen(); }, 300);
+    });
+  }
+  function submitNow(){
+    state.step = 'done';
+    try{ $('send').click(); }catch(e){}
+    setTimeout(function(){
+      var a = $('sms');
+      if(a){ try{ a.click(); }catch(e){} }
+      speak('접수해 드렸습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.');
+    }, 500);
+  }
+
   function finish(line){
     state.step = 'confirm';
     state.field = null;
@@ -928,6 +948,8 @@
     if(!text) return;
     showHeard(text);
 
+    if(state.step === 'confirm'){ handleConfirmTalk(text); return; }
+
     if(isDoneWord(text)){
       state.msgs.push({role:'user', text:text});
       finish('그만 하겠습니다. 접수 내용을 확인해 보세요.');
@@ -1108,11 +1130,11 @@
       return;
     }
     // 아직 아무 말도 없었으면 계속 듣는다. 오래 조용하면 내가 먼저 말을 건다.
-    if(!recStopping && !text && (state.step === 'ask' || state.step === 'start') && silentRestart < 999){
+    if(!recStopping && !text && (state.step === 'ask' || state.step === 'start' || state.step === 'confirm') && silentRestart < 999){
       silentRestart++;
       // 조용해지면 바로 내가 먼저 말을 건다
       speak(quietLine(), function(){
-        setTimeout(function(){ if(state.step === 'ask' || state.step === 'start') startRec(''); }, 300);
+        setTimeout(function(){ if(state.step === 'ask' || state.step === 'start' || state.step === 'confirm') startRec(''); }, 300);
       });
       return;
     }
@@ -1186,7 +1208,6 @@
       try{ rec.stop(); }catch(e){}
       return;
     }
-    if(state.step === 'confirm') return;
     recDone = false; recStopping = false; recRestart = 0; silentRestart = 0;
     startRec('');
   }
