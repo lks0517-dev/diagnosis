@@ -1434,13 +1434,45 @@
   syncForm();
   render();
   setMic(false);
-  greet();
+
+  // 휴대폰 브라우저는 손가락으로 한 번 누르기 전에는 소리를 내주지 않는다.
+  // 시작 단추로 그 문을 열고 나서 인사를 한다.
+  function startTalking(){
+    try{
+      state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){}
+      drawSound();
+      if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR';
+        speechSynthesis.speak(u);
+      }
+    }catch(e){}
+    greet();
+  }
+  (function(){
+    var g = document.createElement('div');
+    g.id = 'startGate';
+    g.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:99999;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;';
+    g.innerHTML = '<div style="max-width:320px">'
+      + '<div style="font-size:19px;font-weight:700;color:#16305e;margin-bottom:8px">말로 주문하기</div>'
+      + '<div style="font-size:14px;color:#5b6b86;line-height:1.5;margin-bottom:18px">아래 단추를 한 번 눌러 주세요.<br>그다음부터는 말로 하시면 됩니다.</div>'
+      + '<button id="gateBtn" type="button" style="width:100%;padding:16px 0;font-size:17px;font-weight:700;color:#fff;background:#16305e;border:0;border-radius:12px">말로 주문 시작</button>'
+      + '</div>';
+    document.body.appendChild(g);
+    g.querySelector('#gateBtn').onclick = function(){
+      try{ g.parentNode.removeChild(g); }catch(e){}
+      startTalking();
+    };
+  })();
 
   // 휴대폰이 첫 소리 재생 전에는 마이크를 막는다. 첫 터치 한 번을 기회로 삼아 저절로 켠다.
   document.addEventListener('click', function(e){
     if(e.target && e.target.closest && e.target.closest('#mic')) return;
     if(state.listening || state.busy || state.step === 'confirm') return;
-    if(state.step === 'start' && !state.msgs.length && !state.greetDone){ greet(); return; }
+    if(state.step === 'start' && !state.msgs.length && !state.greetDone){
+      if(document.getElementById('startGate')) return;   // 시작 단추가 먼저 맡는다
+      greet(); return;
+    }
     startListen();
   }, {once:true, capture:true});
 
