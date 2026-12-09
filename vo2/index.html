@@ -686,6 +686,7 @@
   function beginAsk(){
     state.queue = Q.filter(function(x){
       if(filled(x.key)) return false;
+      if(allFilled() && x.key !== 'items' && x.key !== 'vehicle') return false;
       if(x.key === 'from_detail') return !addrEnough(state.data.from);
       if(x.key === 'to_detail')   return !addrEnough(state.data.to);
       return true;
@@ -826,7 +827,7 @@
     if(d.to) a.push('도착지 ' + d.to);
     if(d.items) a.push('짐은 ' + d.items);
     if(d.time) a.push(d.time + ' 접수');
-    return (a.length ? a.join(', ') + '. ' : '') + '이 내용으로 접수해 드릴까요?';
+    return (a.length ? a.join(', ') + '. ' : '') + '이걸로 접수해 드릴까요? 나머지는 상담원이 확인해서 바로 연락드리겠습니다.';
   }
 
   /* ── 말 한마디 처리: AI 먼저, 안 되면 규칙 ───────── */
@@ -1013,10 +1014,8 @@
       });
       if(added) syncForm();
       if(filled(state.field)){ state.retry = 0; nextField(false); return; }
-      if(isHesitation(text)){
-        state.sayFirst = '네, 알겠습니다.';
-        startListen(); return;
-      }
+      // 필수는 다 받았는데 더 안 말하면 길게 끌지 않고 접수로 넘긴다
+      if(allFilled() || isSkipWord(text) || isHesitation(text)){ finish(receiptLine()); return; }
       var v = answerFor(state.field, text);
       if(v){ setField(state.field, v); state.retry = 0; nextField(false); return; }
       // 알아듣지 못했으면 넘어가지 않고 한 번 더 묻는다
