@@ -1,5 +1,5 @@
 (function(){try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://lks0517-dev.github.io/diagnosis/vo2/app.css?v=2';document.head.appendChild(l);}catch(e){}})();
-<script>
+
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
