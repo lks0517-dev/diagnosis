@@ -1309,6 +1309,7 @@
   }
   function recOnEnd(){
     clearRecTimer();
+    if(!state.wantMic){ state.listening = false; setMic(false); return; }
     var text = (recFinal + ' ' + recInterim).replace(/\s+/g,' ').trim();
     // 휴대폰이 스스로 끊은 경우 → 말이 남아 있으면 이어서 다시 듣는다
     if(!recStopping && text){
@@ -1397,8 +1398,16 @@
       try{ $('ans').focus(); }catch(e){}
       return;
     }
-    if(state.listening || state.wantMic){
-      // 손님이 마이크를 눌러도 꺼지지 않는다 — 안내가 말할 때만 꺼진다
+    if(state.listening){
+      // 손님이 일부러 끄면 꺼진다 — 다시 누를 때까지 듣지 않는다
+      state.wantMic = false;
+      clearRecTimer();
+      recStopping = true;
+      try{ rec.stop(); }catch(e){}
+      state.listening = false;
+      setMic(false);
+      $('hint').hidden = false;
+      $('hint').textContent = '잠시 멈췄습니다. 마이크를 다시 누르시면 이어서 듣습니다.';
       return;
     }
     recDone = false; recStopping = false; recRestart = 0; silentRestart = 0;
