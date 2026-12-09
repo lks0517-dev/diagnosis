@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차량 칩 390폭 확인</title>
+<link rel="stylesheet" href="app.css?v=chip390">
+<style>
+  body{margin:0;background:#fff}
+  #ctt_con{width:390px;margin:0 auto;padding:16px 10px;box-sizing:border-box;outline:1px dashed #bbb}
+  .lbl{font-size:12px;color:#888;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="lbl">390px 폭 · #ctt_con 여백 10px · 카드 여백 14px (실제 페이지와 같은 값)</div>
+<div id="ctt_con">
+  <div id="vo-app">
+    <div class="card">
+      <div class="field" id="w_vehicle">
+        <label for="f_vehicle">차량 <span>(모르시면 비워 두세요)</span></label>
+        <input id="f_vehicle" type="text" value="다마스" readonly>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-v="오토">오토바이</button>
+          <button class="chip" type="button" data-v="다마스">다마스</button>
+          <button class="chip" type="button" data-v="라보">라보</button>
+          <button class="chip" type="button" data-v="1t">1톤</button>
+          <button class="chip" type="button" data-v="2.5t">2.5톤</button>
+          <button class="chip" type="button" data-v="5t">5톤</button>
+          <button class="chip" type="button" data-v="사다리">사다리차</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
