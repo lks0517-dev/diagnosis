@@ -154,14 +154,16 @@
         v.onend = v.onerror = finish;
         return v;
       }
-      try{ speechSynthesis.cancel(); }catch(e){}
+      // 크롬 안드로이드는 '멈춤' 직후 곧바로 말하면 그 말을 그냥 버린다. 사이를 조금 띄운다.
+      var busyNow = false;
+      try{ busyNow = !!(speechSynthesis.speaking || speechSynthesis.pending); if(busyNow) speechSynthesis.cancel(); }catch(e){}
       // 안전장치: 휴대폰 음성 엔진이 소리를 못 내거나 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
       wd = setTimeout(finish, Math.max(6000, (text.length * 330) + 5000));
       startWd = setTimeout(function(){
-        if(started || done) return;
+        if(done) return;
         try{ speechSynthesis.cancel(); speechSynthesis.speak(makeU()); }catch(e){}
-      }, 1200);
-      speechSynthesis.speak(makeU());
+      }, 2500);
+      setTimeout(function(){ try{ speechSynthesis.speak(makeU()); }catch(e){} }, busyNow ? 200 : 0);
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
@@ -1442,12 +1444,11 @@
       state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){}
       drawSound();
       if(window.speechSynthesis){
-        speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR';
-        speechSynthesis.speak(u);
+        speechSynthesis.speak(u);          // 손가락 한 번으로 소리 문을 여는 몫
       }
     }catch(e){}
-    greet();
+    setTimeout(greet, 250);
   }
   (function(){
     var g = document.createElement('div');
