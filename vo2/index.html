@@ -33,14 +33,15 @@
   .tbtn{display:flex;align-items:center;justify-content:center;gap:9px;
     padding:15px 10px;border-radius:14px;text-decoration:none;
     transition:transform .14s,filter .15s}
-  .tbtn .ic{font-size:19px;line-height:1}
+  .tbtn .ic{flex:0 0 auto;width:22px;height:22px}
   .tbtn b{font-size:16px;font-weight:800;letter-spacing:-.02em}
   .tbtn small{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.01em}
   .tbtn:active{transform:translateY(1px) scale(.99);filter:brightness(.97)}
-  .tbtn.call{background:linear-gradient(180deg,#1b4c76 0%,#12395c 100%);color:#fff;
-    box-shadow:0 12px 24px -14px rgba(18,57,92,.7)}
-  .tbtn.sms{background:#fff;color:#12395c;border:1.5px solid #cfd9e4;
+  .tbtn.call{background:#fff;color:#12395c;border:1.5px solid #12395c;
     box-shadow:0 12px 24px -20px rgba(18,57,92,.5)}
+  .tbtn.call small{color:#7b8794;opacity:1}
+  .tbtn.sms{background:#fff;color:#12395c;border:1.5px solid #cfd9e4;
+    box-shadow:0 12px 24px -22px rgba(18,57,92,.4)}
   .tbtn.sms small{color:#7b8794;opacity:1}
   main{max-width:560px;margin:0 auto;padding:0 0 8px}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;
@@ -203,8 +204,8 @@
   <h1>말로 주문하기</h1>
   <p class="sub">전화 주문처럼 말씀하시면, 접수까지 한 번에 정리합니다.</p>
   <div class="trust">
-    <a class="tbtn call" href="tel:1599-3963"><span class="ic">☎</span><b>전화 주문</b><small>1599-3963</small></a>
-    <a class="tbtn sms" href="sms:010-9000-3963"><span class="ic">✉</span><b>문자 주문</b><small>010-9000-3963</small></a>
+    <a class="tbtn call" href="tel:1599-3963"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg><b>전화 주문</b><small>1599-3963</small></a>
+    <a class="tbtn sms" href="sms:010-9000-3963"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="5" width="18.8" height="14" rx="2.6"/><path d="M3.4 6.6 12 13l8.6-6.4"/></svg><b>문자 주문</b><small>010-9000-3963</small></a>
   </div>
 </header>
 
