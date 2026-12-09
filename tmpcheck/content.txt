@@ -14,7 +14,7 @@
 <main>
   <!-- ── 대화 영역 ─────────────────────────────── -->
   <section class="card">
-    <div class="soundbtn"><button id="soundBtn" type="button">&#x1F50A; 소리 안내</button><button id="hearBtn" type="button">&#x1F501; 다시</button><button id="restartBtn" type="button">↺ 처음</button></div>
+    <div class="soundbtn"><button id="soundBtn" type="button"><span class="em1"></span> 소리 안내</button><button id="hearBtn" type="button"><span class="em2"></span> 다시</button><button id="restartBtn" type="button">↺ 처음</button></div>
     <div class="prog" id="prog" hidden><span id="dots"></span><span id="progText"></span></div>
     <h2 class="q" id="q">안녕하세요. 신화8080입니다.</h2>
     <p class="hint" id="hint">말로 편하게 주문하실 수 있어요. 먼저 출발지 주소를 알려 주세요.</p>
@@ -151,7 +151,7 @@
 </main>
 
 <footer>
-  <a class="callbtn" href="tel:1599-3963">&#x1F4DE; 바로 전화하기 <span>1599-3963</span></a>
+  <a class="callbtn" href="tel:1599-3963"><span class="em3"></span> 바로 전화하기 <span>1599-3963</span></a>
   
 
   <div class="coinfo">
@@ -171,7 +171,11 @@
 </footer>
 </div>
 <style>
-/* 모바일 전용 보정 (2026-12-10) - 이 페이지 한정 */
+/* 이 페이지 한정 보정 (2026-12-10) */
+.em1::before,.em2::before,.em3::before{font-style:normal;speak:none}
+.em1::before{content:"\1F50A"}
+.em2::before{content:"\1F501"}
+.em3::before{content:"\1F4DE"}
 @media (max-width:768px){
   #RightWing,.RightWing{display:none!important}
   #wrapper,#ctt,#ctt_con{width:auto!important;max-width:100%!important;box-sizing:border-box!important}
