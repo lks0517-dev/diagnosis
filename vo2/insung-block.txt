@@ -1,0 +1,105 @@
+/* ══ 인성 퀵 오더접수 자동 입력 (2026-12-10) ══════
+   손님이 보낸 접수를 인성(newquick.283.co.kr) 오더접수로 바로 넣는다.
+   로그인 비밀번호는 스크립트 속성 INSUNG_PW 에만 있고 화면·로그에 남기지 않는다.
+   속성: INSUNG_ID(기본 신화8080), INSUNG_PW, INSUNG_AUTO('Y'면 실제 접수) */
+var INS_BASE = 'https://newquick.283.co.kr';
+var INS_LOGIN = INS_BASE + '/contents/login/Default.aspx?m_code=803&cc_code=1558';
+var INS_REG = INS_BASE + '/contents/registration/Default.aspx?m_code=803&cc_code=1558';
+var INS_MC = '803', INS_CC = '1558';
+var SIDO = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+var SIDO_SHORT = {'서울시':'서울','경기도':'경기','강원도':'강원','충청북도':'충북','충청남도':'충남','전라북도':'전북','전라남도':'전남','경상북도':'경북','경상남도':'경남','제주도':'제주'};
+
+function insCookie(res) {
+  var h = res.getAllHeaders ? res.getAllHeaders() : {};
+  var sc = h['Set-Cookie'] || h['set-cookie'] || '';
+  if (sc && sc.push) sc = sc.join(', ');
+  var out = [];
+  var parts = String(sc).split(/,(?=\s*[A-Za-z0-9_]+=)/);
+  for (var i = 0; i < parts.length; i++) {
+    var m = parts[i].match(/^\s*([A-Za-z0-9_]+)=([^;]*)/);
+    if (m) out.push(m[1] + '=' + m[2]);
+  }
+  return out.join('; ');
+}
+
+// 주소 한 줄 → 시·도 / 구·군 / 동명
+function insSplit(addr) {
+  var t = String(addr || '').replace(/\s+/g, ' ').replace(/[,()]/g, ' ').trim().split(' ').filter(function (x) { return x; });
+  var sido = '', gugun = '', dong = '', i;
+  if (t.length && SIDO_SHORT[t[0]]) { sido = SIDO_SHORT[t[0]]; t.shift(); }
+  else if (t.length && SIDO.indexOf(t[0].replace(/시$/, '')) >= 0) { sido = t[0].replace(/시$/, ''); t.shift(); }
+  for (i = 0; i < t.length; i++) {
+    if (!gugun && /(시|군|구)$/.test(t[i])) { gugun = t[i]; continue; }
+    if (!dong && /(동|읍|면|리|가)$/.test(t[i])) { dong = t[i]; continue; }
+  }
+  if (!dong) { for (i = t.length - 1; i >= 0; i--) { if (!/^\d/.test(t[i]) && t[i] !== gugun) { dong = t[i]; break; } } }
+  if (!sido) {
+    if (/(서대문구|종로구|중구|용산구|성동구|광진구|동대문구|중랑구|성북구|강북구|도봉구|노원구|은평구|마포구|양천구|강서구|구로구|금천구|영등포구|동작구|관악구|서초구|강남구|송파구|강동구)/.test(gugun)) sido = '서울';
+    else if (/(고양시|파주시|남양주시|김포시|부천시|안양시|수원시|성남시|용인시|의정부시|광명시|평택시|시흥시|군포시|하남시|오산시|이천시|안성시|양주시|포천시|동두천시|과천시|구리시|여주시)/.test(gugun)) sido = '경기';
+  }
+  var loc = String(addr || '').replace(/\s+/g, ' ').trim();
+  return { sido: sido, gugun: gugun, dong: dong, location: loc };
+}
+
+function insKind(v) {
+  var s = String(v || '').replace(/\s+/g, '');
+  if (!s || s === '오토' || s === '오토바이') return { kind: '1', etc: '' };
+  if (s === '다마스') return { kind: '2', etc: '' };
+  if (s === '라보') return { kind: '5', etc: '' };
+  var ton = s.replace('톤', 't');
+  if (ton === '사다리' || ton === '사다리차') ton = '1t';
+  return { kind: '3', etc: ton };
+}
+
+function insungOrder(o, props) {
+  var id = props.getProperty('INSUNG_ID') || '신화8080';
+  var pw = props.getProperty('INSUNG_PW');
+  if (!pw) return { ok: false, error: 'no_insung_pw' };
+  var opt = { muteHttpExceptions: true, followRedirects: false, headers: { 'User-Agent': 'Mozilla/5.0' } };
+  var r1 = UrlFetchApp.fetch(INS_LOGIN, opt);
+  var ck = insCookie(r1);
+  var pl = { '__ISD_VIEWSTATE': 'User-Login-Form', state: '', m_code: INS_MC, cc_code: INS_CC, count: '1', user_id: id, password: pw };
+  var r2 = UrlFetchApp.fetch(INS_LOGIN, { method: 'post', payload: pl, muteHttpExceptions: true, followRedirects: false, headers: { 'User-Agent': 'Mozilla/5.0', Cookie: ck } });
+  var ck2 = insCookie(r2);
+  ck = ck ? (ck + (ck2 ? '; ' + ck2 : '')) : ck2;
+  var loc2 = r2.getHeaders()['Location'] || '';
+  if (String(loc2).indexOf('login') >= 0) return { ok: false, error: 'login_failed', status: r2.getResponseCode() };
+
+  var r3 = UrlFetchApp.fetch(INS_REG, { muteHttpExceptions: true, followRedirects: false, headers: { 'User-Agent': 'Mozilla/5.0', Cookie: ck } });
+  var page = r3.getContentText();
+  if (page.indexOf('article-insert-form') < 0) return { ok: false, error: 'form_not_found', status: r3.getResponseCode() };
+  function hid(name) { var m = page.match(new RegExp('name="' + name + '"[^>]*value="([^"]*)"')); return m ? m[1] : ''; }
+  function val(id2) { var m = page.match(new RegExp('id="' + id2 + '"[^>]*value="([^"]*)"')); return m ? m[1] : ''; }
+
+  var f = insSplit(o.from), t = insSplit(o.to), k = insKind(o.vehicle);
+  var now = new Date();
+  var today = Utilities.formatDate(now, 'Asia/Seoul', 'yyyy-MM-dd');
+  var hh = Utilities.formatDate(now, 'Asia/Seoul', 'HH'), mm = Utilities.formatDate(now, 'Asia/Seoul', 'mm');
+  var memo = [o.items, o.time, o.pay, o.memo].filter(function (x) { return x; }).join(' / ');
+  var form = {
+    '__ISD_VIEWSTATE': 'Order-Insert-Form', crud: '', state: '', m_code: INS_MC, cc_code: INS_CC,
+    c_code: hid('c_code'), bas_sido: hid('bas_sido'), bas_gugun: hid('bas_gugun'), bas_dong: hid('bas_dong'),
+    bas_location: hid('bas_location'), cust_lon: hid('cust_lon'), cust_lat: hid('cust_lat'),
+    start_c_code: hid('start_c_code'), start_lon: hid('start_lon'), start_lat: hid('start_lat'),
+    dest_lon: '0', dest_lat: '0', start_ri: '', dest_ri: '',
+    s_start: o.from_store || '(*주*)신화8080', start_telno: o.from_phone || val('start_telno'),
+    start_mobile_no: '', dept_name: val('dept_name'), charge_name: val('charge_name'),
+    start_sido: f.sido || hid('bas_sido'), start_gugun: f.gugun || hid('bas_gugun'),
+    start_dong: f.dong || hid('bas_dong'), start_location: f.location || hid('bas_location'),
+    s_dest: '', dest_telno: o.to_phone || '', dest_mobile_no: '', dest_dept: '', dest_charge: '',
+    dest_sido: t.sido, dest_gugun: t.gugun, dest_dong: t.dong, dest_location: t.location,
+    c_name: val('c_name'), c_mobile: o.from_phone || val('c_mobile'), mobile_no: '',
+    c_dept_name: val('c_dept_name'), c_charge_name: val('c_charge_name'), reason_desc: '',
+    kind: k.kind, kind_etc: k.etc, car_kind: '10', pay_gbn: o.pay_gbn || '1', doc: '1', sfast: '1',
+    cargo_height: '', cargo_weight: '', item_type: '', memo: memo.slice(0, 60), sms_telno: '',
+    pickup_date: today, pick_hour: hh, pick_min: mm, release_time: ''
+  };
+  var r4 = UrlFetchApp.fetch(INS_BASE + '/contents/registration/Default.aspx', {
+    method: 'post', payload: form, muteHttpExceptions: true, followRedirects: false,
+    headers: { 'User-Agent': 'Mozilla/5.0', Cookie: ck, Referer: INS_REG }
+  });
+  var loc4 = r4.getHeaders()['Location'] || '';
+  var idx = '';
+  try { idx = (String(loc4).match(/idx=(\d+)/) || [])[1] || ''; } catch (e) {}
+  return { ok: !!idx, no: idx, status: r4.getResponseCode(), location: String(loc4).slice(0, 120), form_used: { from: f, to: t, kind: k } };
+}
