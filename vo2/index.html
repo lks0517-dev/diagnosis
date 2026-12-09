@@ -312,7 +312,7 @@
     <div class="warn" id="warn" hidden></div>
 
     <button class="btn btn-send" id="send" type="button">접수 보내기</button>
-    <p class="reqnote">빨간 <em>*</em> 표시가 있는 칸만 쓰시면 접수 보내기가 됩니다.<br>나머지는 상담원이 전화로 여쭙겠습니다.</p>
+    <p class="reqnote">빨간 <em>*</em> 표시가 있는 칸만 쓰시면 접수 보내기가 됩니다.<br>나머지는 상담원이 확인 후 바로 전화드립니다.</p>
 
     <div class="receipt" id="receipt" hidden>
       <div class="rc-top" id="rc_top">접수되었습니다</div>
@@ -1012,7 +1012,7 @@
     if(d.to) a.push('도착지 ' + d.to);
     if(d.items) a.push('짐은 ' + d.items);
     if(d.time) a.push(d.time + ' 접수');
-    return (a.length ? a.join(', ') + '. ' : '') + '이상으로 접수해 드릴까요? 나머지는 상담원이 바로 연락드리겠습니다.';
+    return (a.length ? a.join(', ') + '. ' : '') + '이상으로 접수해 드릴까요? 나머지는 상담원이 확인 후 바로 전화드립니다.';
   }
 
   /* ── 말 한마디 처리: AI 먼저, 안 되면 규칙 ───────── */
@@ -1340,7 +1340,7 @@
     }
     if(state.step === 'confirm'){
       return silentRestart % 2 === 0
-        ? '이상으로 접수해 드릴까요? 나머지는 상담원이 바로 연락드리겠습니다.'
+        ? '이상으로 접수해 드릴까요? 나머지는 상담원이 확인 후 바로 전화드립니다.'
         : '접수하시려면 접수해 주세요라고 말씀하시거나, 화면의 접수 버튼을 눌러 주세요.';
     }
     var it = Q.filter(function(x){ return x.key === state.field; })[0];
@@ -1420,7 +1420,7 @@
     if(d.pay)  L.push('결제: ' + d.pay);
     if(d.memo) L.push('적요: ' + d.memo);
     L.push('');
-    L.push('접수 후 상담원이 확인해서 바로 연락드리겠습니다.');
+    L.push('나머지는 상담원이 확인 후 바로 전화드립니다.');
     var msg = L.join('\n');
     $('msg').textContent = msg;
     var href = 'sms:' + OFFICE + (isIOS ? '&body=' : '?body=') + encodeURIComponent(msg);
