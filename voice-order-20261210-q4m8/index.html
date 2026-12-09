@@ -50,6 +50,11 @@
     font-size:17px;color:#22303c;min-height:48px}
   .heard b{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:2px}
   .heard[hidden]{display:none}
+  .sofar{margin:12px 0 0;padding:0 2px;font-size:15px;color:#41525f;line-height:1.5}
+  .sofar[hidden]{display:none}
+  .sofar b{color:var(--navy);font-weight:800}
+  .thinking{margin:12px 0 0;font-size:16px;font-weight:700;color:var(--orange2)}
+  .thinking[hidden]{display:none}
   .ansrow{display:flex;gap:8px;margin:16px 0 0}
   .ansrow[hidden]{display:none}
   input[type=text],input[type=tel],textarea{
@@ -88,6 +93,15 @@
   .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
   .sendpanel{margin:14px 0 0;padding:16px;border-radius:14px;background:#f7fafc;border:1px solid var(--line)}
   .sendpanel[hidden]{display:none}
+  .confirmpanel{margin:14px 0 0;padding:16px;border-radius:14px;background:#fff8ef;border:2px solid #ffd9b8}
+  .confirmpanel[hidden]{display:none}
+  .confirmpanel h3{margin:0 0 4px;font-size:19px;color:#8a3b00}
+  .confirmpanel .cfnote{margin:0 0 14px;font-size:15px;color:#6b4a2f;line-height:1.45}
+  .confirmpanel .cfnote b{color:#b3400a}
+  .cfrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .cfrow label{flex:0 0 74px;font-size:15px;font-weight:800;color:#3a4a59}
+  .cfrow input{flex:1 1 auto;font-size:17px;min-height:48px;padding:10px 12px}
+  .cfbtns{display:grid;gap:10px;margin:14px 0 0}
   .sendpanel h3{margin:0 0 8px;font-size:16px;color:#3a4a59}
   pre.msg{margin:0 0 14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
     font-family:inherit;font-size:17px;line-height:1.6;white-space:pre-wrap;word-break:break-all;color:#1b2833}
@@ -121,6 +135,8 @@
     <div class="prog" id="prog" hidden><span id="dots"></span><span id="progText"></span></div>
     <h2 class="q" id="q">무엇을 어디로 보내실지 말씀해 주세요</h2>
     <p class="hint" id="hint">예) 홍제동에서 일산까지 냉장고 하나, 내일 아침</p>
+    <p class="sofar" id="sofar" hidden></p>
+    <p class="thinking" id="thinking" hidden>잠시만요, 말씀하신 것을 정리하고 있습니다…</p>
 
     <div class="micwrap">
       <button class="mic" id="mic" type="button" aria-label="말로 주문하기">
@@ -198,6 +214,22 @@
 
     <button class="btn btn-send" id="send" type="button">접수 보내기</button>
 
+    <div class="confirmpanel" id="confirmpanel" hidden>
+      <h3>이 내용으로 보낼까요?</h3>
+      <p class="cfnote">보내고 나면 <b>고칠 수 없습니다.</b> 틀린 곳은 여기서 바로 고쳐 주세요.</p>
+      <div class="cfrow"><label for="cf_from">출발지</label><input id="cf_from" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_to">도착지</label><input id="cf_to" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_items">짐</label><input id="cf_items" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_vehicle">차량</label><input id="cf_vehicle" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_time">시간</label><input id="cf_time" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_pay">결제</label><input id="cf_pay" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_phone">연락처</label><input id="cf_phone" type="tel" inputmode="tel" autocomplete="off" /></div>
+      <div class="cfbtns">
+        <button class="btn btn-green" id="cf_go" type="button">이 내용으로 보내기</button>
+        <button class="btn btn-gray" id="cf_back" type="button">돌아가서 더 고치기</button>
+      </div>
+    </div>
+
     <div class="sendpanel" id="sendpanel" hidden>
       <h3>이 내용으로 보냅니다</h3>
       <pre class="msg" id="msg"></pre>
@@ -227,6 +259,13 @@
   var OFFICE = '01090003963';
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
+  /* ── AI 중계소(Apps Script 웹앱) ───────────────
+     열쇠는 여기 없다. 중계소가 Gemini를 부르고 결과만 돌려준다.
+     연결이 안 되면 예전 규칙 기반 흐름으로 그대로 접수한다. */
+  var AI_URL = 'https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec';
+  var AI_TOKEN = 'swo-8f3c1a-2026';
+  var AI_WAIT = 12000;
+
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
     {key:'from',  q:'어디서 출발하세요?',            hint:'동 이름이나 건물 이름을 말해 주세요.'},
@@ -241,7 +280,8 @@
 
   var state = {
     step:'start', field:null, queue:[], pos:0, listening:false, sound:true,
-    data:{from:'',to:'',items:'',vehicle:'',time:'',pay:'',phone:''}
+    data:{from:'',to:'',items:'',vehicle:'',time:'',pay:'',phone:''},
+    msgs:[], aiMode:true, aiOff:false, busy:false, aiReply:'', skipKey:''
   };
 
   /* ── 음성 안내(읽어 주기) ───────────────────── */
@@ -501,10 +541,10 @@
       $('mic').hidden = false;
       $('miccap').hidden = false;
     } else if(step === 'ask'){
-      var item = Q.filter(function(x){ return x.key === state.field; })[0];
-      $('q').textContent = item.q;
-      $('hint').hidden = false;
-      $('hint').textContent = item.hint;
+      var item = Q.filter(function(x){ return x.key === state.field; })[0] || {q:'',hint:''};
+      $('q').textContent = state.aiReply || item.q;
+      if(state.aiReply){ $('hint').hidden = true; $('hint').textContent = ''; }
+      else { $('hint').hidden = false; $('hint').textContent = item.hint; }
       $('miccap').textContent = '말로 답하기';
       $('ans').placeholder = '답을 말하거나 적어 주세요';
       $('ans').value = '';
@@ -527,7 +567,7 @@
       $('row').hidden = false;
       $('row').innerHTML = '<button class="ghost" id="skipBtn" type="button">건너뛰기</button>'
                          + '<button class="ghost" id="endBtn" type="button">그만 하고 접수하기</button>';
-      $('skipBtn').onclick = function(){ nextField(true); };
+      $('skipBtn').onclick = function(){ skipAnswer(); };
       $('endBtn').onclick = function(){ finish('그만 하겠습니다. 접수 내용을 확인해 보세요.'); };
       $('mic').hidden = false;
       $('miccap').hidden = false;
@@ -552,9 +592,39 @@
     var shop = (state.data.pay === '카드' && state.step === 'ask');
     $('talknote').hidden = !shop;
     $('paynote').hidden = (state.data.pay !== '카드');
+    $('thinking').hidden = !state.busy;
+    drawSofar();
+  }
+
+  /* 지금까지 들은 것 한 줄 */
+  function drawSofar(){
+    var d = state.data, bits = [];
+    if(d.from || d.to) bits.push((d.from||'?') + ' → ' + (d.to||'?'));
+    if(d.items) bits.push(d.items);
+    if(d.time) bits.push(d.time);
+    if(d.vehicle) bits.push(d.vehicle);
+    if(d.pay) bits.push(d.pay);
+    var el = $('sofar');
+    if(!bits.length || state.step === 'start'){ el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<b>지금까지</b> ' + bits.map(esc).join(' · ');
+  }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
   function drawProgress(){
     var dots = '', i;
+    if(state.aiMode){
+      var n = 0;
+      for(i=0;i<REQUIRED.length;i++){
+        var f = REQUIRED[i];
+        if(filled(f)) n++;
+        dots += '<i class="' + (filled(f) ? 'done' : (f === state.field ? 'now' : '')) + '"></i>';
+      }
+      $('dots').innerHTML = dots;
+      $('progText').textContent = '받은 것 ' + n + ' / ' + REQUIRED.length;
+      return;
+    }
     for(i=0;i<state.queue.length;i++){
       dots += '<i class="' + (i < state.pos ? 'done' : (i === state.pos ? 'now' : '')) + '"></i>';
     }
@@ -602,12 +672,14 @@
   }
   function resetAll(){
     state.step = 'start'; state.field = null; state.queue = []; state.pos = 0;
+    state.msgs = []; state.aiReply = ''; state.skipKey = ''; state.aiOff = false;
     Object.keys(state.data).forEach(function(k){ state.data[k] = ''; });
     $('heard').hidden = true;
     $('heardText').textContent = '';
     $('ans').value = '';
     $('warn').hidden = true;
     $('sendpanel').hidden = true;
+    $('confirmpanel').hidden = true;
     syncForm();
     render();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -639,7 +711,131 @@
     flashField(k);
   }
 
+  /* ── 말 한마디 처리: AI 먼저, 안 되면 규칙 ───────── */
+  function setBusy(on){
+    state.busy = on;
+    $('thinking').hidden = !on;
+    $('mic').classList.toggle('dim', on || !canVoice);
+    $('ok').disabled = on;
+  }
+
+  function aiTurn(){
+    var body = {
+      token: AI_TOKEN,
+      ask: state.field || '',
+      skip: state.skipKey || '',
+      data: state.data,
+      messages: state.msgs.slice(-10)
+    };
+    state.skipKey = '';
+    var ctrl = (window.AbortController ? new AbortController() : null);
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, AI_WAIT);
+    var opt = {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(body),
+      redirect:'follow',
+      cache:'no-store'
+    };
+    if(ctrl) opt.signal = ctrl.signal;
+    return fetch(AI_URL, opt).then(function(r){
+      clearTimeout(timer);
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || !j.ok) throw new Error((j && j.error) || 'not_ok');
+      return j;
+    });
+  }
+
+  function applyAi(j){
+    var before = {}, k;
+    for(k in state.data){ if(state.data.hasOwnProperty(k)) before[k] = state.data[k]; }
+    var got = j.data || {};
+    for(k in got){
+      if(!state.data.hasOwnProperty(k)) continue;
+      state.data[k] = String(got[k] || '').replace(/\s+/g,' ').trim();
+    }
+    syncForm();
+    for(k in state.data){
+      if(state.data.hasOwnProperty(k) && state.data[k] && state.data[k] !== before[k]) flashField(k);
+    }
+
+    var reply = String(j.reply || '').replace(/\s+/g,' ').trim();
+    if(reply) state.msgs.push({role:'model', text:reply});
+
+    var ask = String(j.ask || '');
+    if(ask === 'done' || (!ask && allFilled())){
+      finish(reply || '접수 내용을 확인해 보세요.');
+      return;
+    }
+    if(!ask){ ask = REQUIRED.filter(function(x){ return !filled(x); })[0] || 'pay'; }
+
+    state.step = 'ask';
+    state.field = ask;
+    state.aiReply = reply;
+    render();
+    if(reply) speak(reply);
+    scrollToEl($('q'));
+  }
+
   function handleUtterance(raw){
+    var text = String(raw || '').trim();
+    if(!text) return;
+    showHeard(text);
+
+    if(isDoneWord(text)){
+      state.msgs.push({role:'user', text:text});
+      finish('그만 하겠습니다. 접수 내용을 확인해 보세요.');
+      return;
+    }
+
+    state.msgs.push({role:'user', text:text});
+
+    if(state.aiOff || !window.fetch){ handleLocal(text); return; }
+
+    askAiOnce(text, false);
+  }
+
+  function askAiOnce(text, retried){
+    setBusy(true);
+    aiTurn().then(function(j){
+      setBusy(false);
+      applyAi(j);
+    }, function(e){
+      setBusy(false);
+      try{ console.log('AI fallback:', (e && e.message) || e); }catch(x){}
+      if(!retried){
+        // 첫번째 실패는 잠깐 쉰 뒤 한 번 더 (중계소가 잠에서 깨어나는 중일 수 있다)
+        setTimeout(function(){ askAiOnce(text, true); }, 800);
+        return;
+      }
+      state.aiOff = true;
+      state.aiMode = false;
+      handleLocal(text);
+    });
+  }
+
+  function skipAnswer(){
+    if(state.aiOff || !window.fetch || !state.field){ nextField(true); return; }
+    state.msgs.push({role:'user', text:'(이건 건너뛰고 다음으로 넘어가 주세요)'});
+    state.skipKey = state.field;
+    state.aiReply = '';
+    setBusy(true);
+    aiTurn().then(function(j){
+      setBusy(false);
+      applyAi(j);
+    }, function(e){
+      setBusy(false);
+      try{ console.log('AI fallback(skip):', (e && e.message) || e); }catch(x){}
+      state.aiOff = true;
+      state.aiMode = false;
+      nextField(true);
+    });
+  }
+
+  /* ── 예전 흐름(규칙): AI가 안 될 때 그대로 쓴다 ── */
+  function handleLocal(raw){
     var text = String(raw || '').trim();
     if(!text) return;
     showHeard(text);
@@ -673,6 +869,7 @@
   /* ── 음성인식 ──────────────────────────────── */
   var rec = null;
   function startListen(){
+    if(state.busy){ return; }
     if(!canVoice){
       $('q').textContent = '이 휴대폰에서는 말로 하기가 안 됩니다';
       $('hint').hidden = false;
@@ -749,6 +946,35 @@
     speak('문자로 보내기를 누르면 문자 앱이 열립니다.');
   }
 
+  /* ── 보내기 전 마지막 확인 (여기서도 고칠 수 있다) ── */
+  var CID = {from:'cf_from', to:'cf_to', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay', phone:'cf_phone'};
+
+  function openConfirm(){
+    if(!filled('from') || !filled('to')){
+      $('warn').hidden = false;
+      $('warn').textContent = '출발지와 도착지는 꼭 적어 주세요.';
+      var f = !filled('from') ? $('f_from') : $('f_to');
+      try{ f.focus(); }catch(e){}
+      scrollToEl($('formCard'));
+      return;
+    }
+    Object.keys(CID).forEach(function(k){
+      var el = $(CID[k]);
+      if(el) el.value = state.data[k] || '';
+    });
+    $('warn').hidden = true;
+    $('sendpanel').hidden = true;
+    $('confirmpanel').hidden = false;
+    buildMsg();
+    scrollToEl($('confirmpanel'));
+    speak('이 내용으로 보낼까요? 넘긴 뒤에는 고칠 수 없습니다.');
+  }
+
+  function closeConfirm(){
+    $('confirmpanel').hidden = true;
+    scrollToEl($('formCard'));
+  }
+
   /* ── 이벤트 연결 ───────────────────────────── */
   $('mic').onclick = startListen;
 
@@ -786,7 +1012,30 @@
     };
   });
 
-  $('send').onclick = sendPanel;
+  $('send').onclick = openConfirm;
+
+  document.querySelectorAll('.cfrow input').forEach(function(el){
+    el.addEventListener('input', function(){
+      var k = null;
+      for(var kk in CID){ if(CID[kk] === el.id) k = kk; }
+      if(!k) return;
+      state.data[k] = el.value.trim();
+      syncForm();
+      buildMsg();
+      $('warn').hidden = true;
+    });
+  });
+
+  $('cf_back').onclick = closeConfirm;
+  $('cf_go').onclick = function(){
+    if(!filled('from') || !filled('to')){
+      $('warn').hidden = false;
+      $('warn').textContent = '출발지와 도착지는 꼭 적어 주세요.';
+      return;
+    }
+    $('confirmpanel').hidden = true;
+    sendPanel();
+  };
 
   $('copy').onclick = function(){
     var t = buildMsg(), btn = $('copy');
@@ -825,6 +1074,11 @@
   syncForm();
   render();
   setMic(false);
+
+  // 중계소를 미리 깨워 둔다 (첫 통화가 느려지지 않게). 실패해도 그냥 넘어간다.
+  if(window.fetch){
+    try{ fetch(AI_URL, {method:'GET', cache:'no-store'}).catch(function(){}); }catch(e){}
+  }
 })();
 </script>
 </body>
