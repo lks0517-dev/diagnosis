@@ -117,7 +117,7 @@
   .field{margin:0 0 14px}
   .field label{display:block;font-size:12.5px;font-weight:700;color:var(--accent);margin:0 0 5px}
   .field label span{font-weight:400;color:#8b939c;font-size:12px}
-  .field label .req{color:#e02b1d;font-weight:900;font-size:14px;margin-left:2px;vertical-align:-1px}
+  .field label .req{color:#e02b1d;font-weight:900;font-size:17px;margin-left:3px;vertical-align:-2px;line-height:1}
   .field.flash input{animation:flash 1s ease}
   @keyframes flash{0%{background:#fdf5f0;border-color:var(--fix)}100%{background:#fff}}
   .paynote{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#3f5a3f;background:var(--goodbg);border-left:3px solid var(--good);
@@ -248,7 +248,7 @@
     <p class="sec-sub">자동으로 채워집니다. 틀린 곳은 직접 고치셔도 됩니다.</p>
 
     <div class="field" id="w_from">
-      <label for="f_from">출발지<span class="req">●</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
+      <label for="f_from">출발지<span class="req">*</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
       <input id="f_from" type="text" autocomplete="off" placeholder="예) 고양시 삼송동 123-4" />
     </div>
     <div class="field" id="w_from_detail">
@@ -256,7 +256,7 @@
       <input id="f_from_detail" type="text" autocomplete="off" placeholder="예) 아크비즈 2층 216호" />
     </div>
     <div class="field" id="w_to">
-      <label for="f_to">도착지<span class="req">●</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
+      <label for="f_to">도착지<span class="req">*</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
       <input id="f_to" type="text" autocomplete="off" placeholder="예) 일산 장항동 123" />
     </div>
     <div class="field" id="w_to_detail">
@@ -298,7 +298,7 @@
       <input id="f_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="예) 010-1234-5678" />
     </div>
     <div class="field" id="w_from_phone">
-      <label for="f_from_phone">출발지 전화번호<span class="req">●</span></label>
+      <label for="f_from_phone">출발지 전화번호<span class="req">*</span></label>
       <input id="f_from_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="예) 010-1234-5678 (01012345678도 됩니다)" />
     </div>
     <div class="field" id="w_to_phone">
