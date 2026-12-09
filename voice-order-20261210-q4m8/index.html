@@ -686,11 +686,14 @@
   }
   function askCurrent(){
     var item = Q.filter(function(x){ return x.key === state.field; })[0];
-    speak(item.q);
+    var said = state.sayFirst ? state.sayFirst + ' ' + item.q : item.q;
+    state.sayFirst = '';
+    speak(said, function(){ setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400); });
     scrollToEl($('q'));
   }
   function nextField(skipped){
     state.pos++;
+    if(skipped) state.sayFirst = '네, 그건 제가 상담원에게 전해 드릴게요.';
     if(Q.every(function(x){ return filled(x.key); })){ finish('접수 받았습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.'); return; }
     if(state.pos >= state.queue.length){ finish('접수 내용을 확인해 보세요.'); return; }
     state.field = state.queue[state.pos];
@@ -756,6 +759,10 @@
 
   function isDoneWord(t){
     return /(다\s*됐|이제\s*됐|그만|끝|끝났|다\s*말했|이만|그게\s*다|더\s*없)/.test(t);
+  }
+  function isHesitation(t){
+    var x = t.replace(/[\s.,?!~]/g,'');
+    return x.length <= 6 && /^(음|어|아|그|저기|글쎄|잘|모|에|하)+$/.test(x);
   }
   function isSkipWord(t){
     return /^(몰라|몰라요|모르|모르겠|모름|없어|없어요|없습니다|됐어|됐어요|됐습니다|그냥|패스|skip|안\s*할|생략|다음|넘어)/.test(t.trim());
@@ -859,7 +866,13 @@
     state.field = ask;
     state.aiReply = reply;
     render();
-    if(reply) speak(reply);
+    if(reply){
+      speak(reply, function(){
+        setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400);
+      });
+    } else {
+      setTimeout(function(){ if(state.step === 'ask') startListen(); }, 300);
+    }
     scrollToEl($('q'));
   }
 
@@ -946,6 +959,7 @@
     if(state.step === 'ask'){
       if(isDoneWord(text)){ finish('그만 하겠습니다. 접수 내용을 확인해 보세요.'); return; }
       if(isSkipWord(text)){ nextField(true); return; }
+      if(isHesitation(text)){ nextField(true); return; }
       var v = answerFor(state.field, text);
       if(v){ setField(state.field, v); state.retry = 0; nextField(false); return; }
       // 알아듣지 못했으면 넘어가지 않고 한 번 더 묻는다
@@ -954,7 +968,9 @@
       var it = Q.filter(function(x){ return x.key === state.field; })[0];
       state.aiReply = '';
       render();
-      speak('다시 한 번 말씀해 주시겠어요? ' + (it ? it.q : ''));
+      speak('정확하게 한 번만 더 말씀해 주실 수 없겠어요? ' + (it ? it.q : ''), function(){
+        setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400);
+      });
       return;
     }
   }
