@@ -798,6 +798,17 @@
     if(reply) state.msgs.push({role:'model', text:reply});
 
     var ask = String(j.ask || '');
+
+    // "다 들었다"고 했는데 꼭 필요한 칸이 비어 있으면, 그 칸을 묻고 넘어간다
+    var missing = REQUIRED.filter(function(k){ return !filled(k); });
+    if(missing.length && (ask === 'done' || !ask)){
+      var mk = missing[0];
+      var mq = ({from:'출발지는 어디세요?', to:'도착지는 어디세요?', items:'짐은 무엇이고 몇 개인가요?',
+                 time:'언제 옮겨 드릴까요?', phone:'연락받으실 번호를 알려 주세요.'})[mk];
+      ask = mk;
+      reply = (reply ? reply + ' ' : '') + mq;
+    }
+
     if(ask === 'done' || (!ask && allFilled())){
       finish(reply || '접수 내용을 확인해 보세요.');
       return;
