@@ -34,7 +34,7 @@
           '<span style="display:block;margin-top:5px;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + ' <strong style="color:' + CFG.badgeColor + ';font-weight:700;">' + CFG.badge + '</strong></span>' +
         '</span>' +
       '</span>' +
-      '<span style="display:inline-block;flex:0 0 auto;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
+      '<span style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:176px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
     '</a>' +
     '</div>';
 
