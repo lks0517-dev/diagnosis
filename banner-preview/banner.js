@@ -9,7 +9,7 @@
   var CFG = {
     href: 'https://www.1599-3963.com/bbs/content.php?co_id=voice',
     title: 'AI 시대, 말로 주문하세요',
-    desc: '출발지·도착지만 말하면 접수 끝.',
+    desc: '출발지·도착지만 말씀하시면 접수 끝.',
     badge: '24시간 접수',
     btn: '말로 주문하기 →',
     border: '#03C75A',
@@ -46,15 +46,19 @@
       '</a>' +
     '</div>' +
     '<style>' +
+    // 520px 이하는 아래 「무료 진단」 배너(co_id=diagnosis)와 같은 구성·높이로 그린다
+    // (제목 12.5px 한 줄 → 설명 10px 한 줄 + 오른쪽 단추, 아이콘 숨김, 테두리 3px, 안여백 5/10)
     '@media (max-width:520px){' +
       '.vo-wrap{margin:5px 0 !important}' +
-      '.vo-a{display:block !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important}' +
-      '.vo-left{display:flex !important;align-items:center !important;gap:8px !important;flex:none !important;min-width:0 !important}' +
-      '.vo-title{font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important}' +
-      '.vo-descrow{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:8px !important;margin-top:5px !important}' +
-      '.vo-desc{display:block !important;font-size:10px !important;line-height:1.25 !important;word-break:keep-all !important}' +
-      '.vo-badge{display:inline-block !important;flex:0 0 auto !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
-      '.vo-btn{display:inline-block !important;margin-top:6px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
+      '.vo-a{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:0 !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important;box-shadow:0 1px 2px rgba(11,32,58,0.14) !important}' +
+      '.vo-left{display:contents !important}' +
+      '.vo-icon{display:none !important}' +
+      '.vo-texts{display:contents !important}' +
+      '.vo-title{display:block !important;flex:0 0 100% !important;padding:0 0 5px !important;font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important;word-break:keep-all !important}' +
+      '.vo-descrow{display:contents !important}' +
+      '.vo-desc{display:block !important;flex:1 1 auto !important;min-width:0 !important;font-size:10px !important;line-height:1.25 !important;letter-spacing:-0.1px !important;word-break:keep-all !important}' +
+      '.vo-badge{display:inline-block !important;flex:0 0 auto !important;margin-left:8px !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
+      '.vo-btn{display:inline-block !important;flex:0 0 auto !important;margin:0 0 0 8px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
     '}' +
     '</style>';
 
