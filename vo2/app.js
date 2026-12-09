@@ -138,12 +138,30 @@
     try{
       if(state.listening){ recStopping = true; clearRecTimer(); if(rec) rec.stop(); state.listening = false; }
       state.aiSpeaking = true; setMic(false);
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
-      if(voices[0]) u.voice = voices[0];
-      u.onend = u.onerror = function(){ state.aiSpeaking = false; setMic(false); if(onend) onend(); };
-      speechSynthesis.speak(u);
+      var done = false, started = false, wd = null, startWd = null;
+      function finish(){
+        if(done) return;
+        done = true;
+        try{ clearTimeout(wd); clearTimeout(startWd); }catch(e){}
+        state.aiSpeaking = false; setMic(false);
+        if(onend) onend();
+      }
+      function makeU(){
+        var v = new SpeechSynthesisUtterance(text);
+        v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1;
+        if(voices[0]) v.voice = voices[0];
+        v.onstart = function(){ started = true; };
+        v.onend = v.onerror = finish;
+        return v;
+      }
+      try{ speechSynthesis.cancel(); }catch(e){}
+      // 안전장치: 휴대폰 음성 엔진이 소리를 못 내거나 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
+      wd = setTimeout(finish, Math.max(6000, (text.length * 330) + 5000));
+      startWd = setTimeout(function(){
+        if(started || done) return;
+        try{ speechSynthesis.cancel(); speechSynthesis.speak(makeU()); }catch(e){}
+      }, 1200);
+      speechSynthesis.speak(makeU());
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
