@@ -880,7 +880,11 @@
       finish(reply || '접수 내용을 확인해 보세요.');
       return;
     }
-    if(!ask){ ask = REQUIRED.filter(function(x){ return !filled(x); })[0] || 'pay'; }
+    if(!ask){
+      var nq = Q.filter(function(x){ return !filled(x.key); })[0];
+      if(!nq){ finish(receiptLine()); return; }
+      ask = nq.key;
+    }
 
     // 같은 칸을 자꾸 되묻으면(알아듣기 어려운 말) 그만 묻고 손님이 한 말을 그대로 적어 둔다
     state.repeat = (ask === state.prevAsk) ? (state.repeat || 0) + 1 : 0;
@@ -1089,7 +1093,7 @@
     // 아직 아무 말도 없었으면 계속 듣는다. 오래 조용하면 내가 먼저 말을 건다.
     if(!recStopping && !text && (state.step === 'ask' || state.step === 'start') && silentRestart < 999){
       silentRestart++;
-      if(silentRestart % 3 === 0){
+      {
         speak(quietLine(), function(){
           setTimeout(function(){ if(state.step === 'ask' || state.step === 'start') startRec(''); }, 300);
         });
@@ -1105,12 +1109,23 @@
       $('hint').textContent = '듣고 있습니다. 편하게 말씀하세요.';
     }
   }
+  // 지금까지 알아들은 것을 짧게 되읽는다
+  function understoodLine(){
+    var d = state.data, a = [];
+    if(d.from) a.push('출발지 ' + d.from);
+    if(d.to) a.push('도착지 ' + d.to);
+    if(d.items) a.push('짐은 ' + d.items);
+    if(!a.length) return '말씀하셔도 됩니다. 제가 다 받아 적습니다.';
+    return '제가 ' + a.join(', ') + ' 이렇게 알아들었습니다. 맞으시죠?';
+  }
   // 조용할 때 내가 먼저 건네는 말
   function quietLine(){
     var it = Q.filter(function(x){ return x.key === state.field; })[0];
-    var lines = ['듣고 있습니다. 편하게 말씀하세요.',
-                 '천천히 하셔도 됩니다.',
-                 it ? ('혹시 ' + it.q) : '필요한 것만 말씀해 주세요.'];
+    var lines = [
+      understoodLine(),
+      '듣고 있습니다. 편하게 말씀하세요.',
+      it ? it.q : '필요한 것만 말씀해 주세요.'
+    ];
     return lines[silentRestart % lines.length];
   }
   function startRec(prefix){
