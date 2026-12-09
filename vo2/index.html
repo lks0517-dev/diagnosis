@@ -158,9 +158,9 @@
     font-size:13.5px;color:#8a4a2a;font-weight:700}
   .warn[hidden]{display:none}
   .ring{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.6;margin-right:7px;vertical-align:2px}
-  .soundbtn{margin:0 0 18px;display:flex;gap:6px;flex-wrap:nowrap;justify-content:center}
-  .soundbtn button{font:inherit;font-size:12.5px;font-weight:700;color:#4a545e;background:var(--soft);
-    border:1px solid var(--line);border-radius:999px;padding:10px 10px;cursor:pointer;min-height:44px;
+  .soundbtn{margin:0 0 16px;display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+  .soundbtn button{font:inherit;font-size:12px;font-weight:700;color:#4a545e;background:var(--soft);
+    border:1px solid var(--line);border-radius:999px;padding:9px 9px;cursor:pointer;min-height:42px;
     white-space:nowrap;flex:0 1 auto;
     transition:border-color .15s,background .15s,color .15s}
   .soundbtn button:hover{border-color:var(--accent);color:var(--accent);background:#fff}
@@ -211,7 +211,7 @@
 <main>
   <!-- ── 대화 영역 ─────────────────────────────── -->
   <section class="card">
-    <div class="soundbtn"><button id="soundBtn" type="button">🔊 소리로 듣기</button><button id="hearBtn" type="button">🔁 다시 듣기</button><button id="restartBtn" type="button">↺ 처음부터</button></div>
+    <div class="soundbtn"><button id="soundBtn" type="button">🔊 소리로 듣기</button><button id="hearBtn" type="button">🔁 다시 듣기</button><button id="restartBtn" type="button">↺ 처음</button></div>
     <div class="prog" id="prog" hidden><span id="dots"></span><span id="progText"></span></div>
     <h2 class="q" id="q">무엇을 어디로 보내실지 말씀해 주세요</h2>
     <p class="hint" id="hint">예) 홍제동에서 일산까지 냉장고 하나, 내일 아침</p>
