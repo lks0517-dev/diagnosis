@@ -1397,10 +1397,8 @@
       try{ $('ans').focus(); }catch(e){}
       return;
     }
-    if(state.listening){
-      clearRecTimer();
-      recStopping = true;
-      try{ rec.stop(); }catch(e){}
+    if(state.listening || state.wantMic){
+      // 손님이 마이크를 눌러도 꺼지지 않는다 — 안내가 말할 때만 꺼진다
       return;
     }
     recDone = false; recStopping = false; recRestart = 0; silentRestart = 0;
