@@ -895,7 +895,7 @@
 
   function recOnStart(){
     state.listening = true; setMic(true);
-    $('miccap').textContent = '듣고 있어요… (다 말씀하시면 마이크를 한 번 더 눌러 주세요)';
+    $('miccap').textContent = '듣고 있어요… 말씀 끝나시면 마이크를 누르세요';
   }
   function recOnResult(ev){
     var interim = '', fin = '';
