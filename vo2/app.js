@@ -71,7 +71,7 @@
     sel.className = 'vehsel';
     var ph = document.createElement('option');
     ph.value = '';
-    ph.textContent = '차량을 고르세요 (모르시면 그대로 두세요)';
+    ph.textContent = '차량 선택';
     sel.appendChild(ph);
     VEH_CHIPS.forEach(function(c){
       var o = document.createElement('option');

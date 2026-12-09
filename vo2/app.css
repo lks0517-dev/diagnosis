@@ -77,13 +77,14 @@
     border:1px solid #d8dde3;border-radius:11px;padding:13px 14px;min-height:52px;outline:none;
     transition:border-color .15s,box-shadow .15s}
 #vo-app textarea{min-height:84px;resize:vertical;line-height:1.6}
-#vo-app select.vehsel{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
-    border:1px solid #d8dde3;border-radius:11px;padding:13px 40px 13px 14px;min-height:52px;outline:none;
+#vo-app select.vehsel{width:100%;max-width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:#fff;
+    border:1px solid #d8dde3;border-radius:11px;padding:13px 34px 13px 14px;min-height:52px;outline:none;
     -webkit-appearance:none;appearance:none;cursor:pointer;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%235b6470' stroke-width='2' stroke-linecap='round'/></svg>");
-    background-repeat:no-repeat;background-position:right 16px center;background-size:14px 9px}
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='11' viewBox='0 0 16 11'><path d='M1 1l7 7 7-7' fill='none' stroke='%23232b33' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:15px 10px}
+@media (min-width:601px){#vo-app select.vehsel{width:auto;display:block;font-size:16px;padding-right:38px;background-position:right 14px center}}
 #vo-app select.vehsel:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,57,92,.1)}
-#vo-app select.vehsel:invalid,#vo-app select.vehsel option[value=""]{color:#a9b0b8}
+#vo-app select.vehsel:invalid,#vo-app select.vehsel option[value=""]{color:#5b6470}
 
 #vo-app input::placeholder, #vo-app textarea::placeholder{color:#a9b0b8}
 #vo-app input:focus, #vo-app textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,57,92,.1)}
