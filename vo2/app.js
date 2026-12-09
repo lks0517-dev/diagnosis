@@ -57,17 +57,35 @@
     for(var i = 0; i < VEH_CHIPS.length; i++){ if(VEH_CHIPS[i].v === s) return VEH_CHIPS[i].label; }
     return s;
   }
+  /* 차량은 칩 대신 드롭다운 한 칸으로 (칸 수를 줄인다) */
   function buildVehicleChips(){
     var box = $('chips');
-    if(!box) return;
-    box.innerHTML = '';
+    var inp = $('f_vehicle');
+    if(box) box.innerHTML = '';
+    if(!inp) return;
+    inp.style.display = 'none';
+    inp.setAttribute('aria-hidden', 'true');
+    if($('vehsel')) return;
+    var sel = document.createElement('select');
+    sel.id = 'vehsel';
+    sel.className = 'vehsel';
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = '차량을 고르세요 (모르시면 그대로 두세요)';
+    sel.appendChild(ph);
     VEH_CHIPS.forEach(function(c){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.setAttribute('data-v', c.v);
-      b.textContent = c.label;
-      box.appendChild(b);
+      var o = document.createElement('option');
+      o.value = c.v;
+      o.textContent = c.label;
+      sel.appendChild(o);
+    });
+    inp.parentNode.insertBefore(sel, inp);
+    sel.addEventListener('change', function(){
+      state.data.vehicle = sel.value;
+      inp.value = sel.value;
+      buildMsg();
+      $('warn').hidden = true;
+      flashField('vehicle');
     });
   }
 
@@ -329,9 +347,8 @@
       var el = $(FID[k]);
       if(el && document.activeElement !== el) el.value = state.data[k] || '';
     });
-    document.querySelectorAll('#chips .chip').forEach(function(c){
-      c.classList.toggle('on', state.data.vehicle === c.getAttribute('data-v'));
-    });
+    var vs = $('vehsel');
+    if(vs && document.activeElement !== vs) vs.value = state.data.vehicle || '';
     document.querySelectorAll('#payChips .chip').forEach(function(c){
       c.classList.toggle('on', state.data.pay === c.getAttribute('data-pay'));
     });
