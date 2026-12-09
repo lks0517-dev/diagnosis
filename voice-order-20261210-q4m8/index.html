@@ -779,7 +779,7 @@
       var a = $('sms');
       if(a){ a.hidden = false; try{ a.style.background = '#0a7d3f'; }catch(e){} }
       var tail = String(state.receiptNo || '').slice(-4);
-      speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + tail + '입니다. 화면 아래 초록 단추를 누르시면 그 번호로 문자도 받으실 수 있고요, 상담원이 확인해서 바로 연락드리겠습니다.', function(){
+      speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + tail + '입니다. 화면에 뜬 초록 단추를 누르시면 그 번호로 문자도 받으실 수 있고요, 상담원이 확인해서 바로 연락드리겠습니다.', function(){
         setTimeout(function(){ startRec(''); }, 50);
       });
     }, 500);
