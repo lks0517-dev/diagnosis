@@ -238,7 +238,7 @@
     <button class="btn btn-send" id="send" type="button">접수 보내기</button>
 
     <div class="receipt" id="receipt" hidden>
-      <div class="rc-top">접수되었습니다</div>
+      <div class="rc-top" id="rc_top">접수되었습니다</div>
       <div class="rc-no" id="rc_no"></div>
       <div class="rc-body" id="rc_body"></div>
       <div class="rc-note">이 화면을 캡처해 두시면 접수 확인이 됩니다. 상담원이 곧 연락드립니다.</div>
@@ -332,6 +332,7 @@
   }
   if(canSpeak){
     loadVoices();
+  try{ loadLastReceipt(); }catch(e){}
     try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
   }
   // 화면에는 8080으로 쓰고, 소리로는 '팔공팔공'이라고 읽는다
@@ -765,10 +766,23 @@
         $('rcSms').hidden = true;
         $('rcSms').textContent = '전화번호를 알려 주시면 문자로도 보내 드립니다';
       }
-      try{ localStorage.setItem('shinhwa_last_receipt', JSON.stringify({no:no, body:body, at:no})); }catch(e){}
+      try{ localStorage.setItem('shinhwa_last_receipt', JSON.stringify({no:no, body:body, lines:L, at:Date.now()})); }catch(e){}
     }catch(e){}
     $('receipt').hidden = false;
     try{ $('receipt').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+  }
+
+  function loadLastReceipt(){
+    try{
+      var raw = localStorage.getItem('shinhwa_last_receipt');
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(!o || !o.no) return;
+      $('rc_top').textContent = '지난 접수 (이 화면은 확인용입니다)';
+      $('rc_no').textContent = '접수번호 ' + o.no;
+      $('rc_body').textContent = (o.lines || []).join('\n');
+      $('receipt').hidden = false;
+    }catch(e){}
   }
 
   function submitNow(){
