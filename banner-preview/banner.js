@@ -8,7 +8,7 @@
 (function () {
   var CFG = {
     href: 'https://www.1599-3963.com/bbs/content.php?co_id=voice',
-    title: '전화 기다리지 마시고, 말로 주문하세요',
+    title: 'AI 시대, 말로 주문하세요',
     desc: '출발지와 도착지만 말씀하시면 접수까지 한 번에 끝납니다.',
     badge: '24시간 접수',
     btn: '말로 주문하기 →',
