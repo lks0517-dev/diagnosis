@@ -1267,4 +1267,3 @@
     try{ fetch(AI_URL, {method:'GET', cache:'no-store'}).catch(function(){}); }catch(e){}
   }
 })();
-</script>
