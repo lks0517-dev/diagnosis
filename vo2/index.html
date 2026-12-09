@@ -398,6 +398,7 @@
   ];
   // 꼭 있어야 넘어가는 칸. 나머지는 상담원이 확인한다.
   var REQUIRED = ['from','to','from_phone'];
+  var REQ_NAME = {from:'출발지 주소', to:'도착지 주소', from_phone:'출발지 전화번호'};
   var PAY_CHOICES = ['현장결제','선불','카드'];
 
   var state = {
@@ -810,6 +811,12 @@
     scrollToEl($('q'));
   }
   function nextField(skipped){
+    if(skipped && !filled(state.field) && REQ_NAME[state.field]){
+      var must = REQ_NAME[state.field] + '가 꼭 있어야 접수가 됩니다. 다시 한 번 알려 주세요.';
+      state.step = 'ask';
+      speak(must, function(){ setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400); });
+      return;
+    }
     state.pos++;
     if(skipped) state.sayFirst = '네, 그건 제가 상담원에게 전해 드릴게요.';
     if(Q.every(function(x){ return filled(x.key); })){ finish(receiptLine()); return; }
@@ -1442,12 +1449,15 @@
   var CID = {from:'cf_from', from_detail:'cf_from_detail', to:'cf_to', to_detail:'cf_to_detail', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay', phone:'cf_phone'};
 
   function openConfirm(){
-    if(!filled('from') || !filled('to')){
+    var miss = REQUIRED.filter(function(k){ return !filled(k); });
+    if(miss.length){
+      var line = '죄송합니다. ' + miss.map(function(k){ return REQ_NAME[k]; }).join(', ') + '가 없으면 접수가 안 됩니다.';
       $('warn').hidden = false;
-      $('warn').textContent = '출발지와 도착지는 꼭 적어 주세요.';
-      var f = !filled('from') ? $('f_from') : $('f_to');
-      try{ f.focus(); }catch(e){}
+      $('warn').textContent = line;
+      var f = $(FID[miss[0]]);
+      try{ if(f) f.focus(); }catch(e){}
       scrollToEl($('formCard'));
+      speak(line + ' 말씀해 주세요.', function(){ state.step = 'ask'; });
       return;
     }
     Object.keys(CID).forEach(function(k){
