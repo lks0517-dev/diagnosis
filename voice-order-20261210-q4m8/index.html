@@ -247,19 +247,19 @@
     <p class="sec-sub">자동으로 채워집니다. 틀린 곳은 직접 고치셔도 됩니다.</p>
 
     <div class="field" id="w_from">
-      <label for="f_from">출발지<span class="req">●</span> <span>(동까지 꼭 적어 주세요)</span></label>
-      <input id="f_from" type="text" autocomplete="off" placeholder="예) 고양시 삼원로 63" />
+      <label for="f_from">출발지<span class="req">●</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
+      <input id="f_from" type="text" autocomplete="off" placeholder="예) 고양시 삼송동 123-4" />
     </div>
     <div class="field" id="w_from_detail">
-      <label for="f_from_detail">출발지 상세 <span>(층·호수·건물)</span></label>
+      <label for="f_from_detail">출발지 상세 <span>(층·호수·건물 · 안 쓰셔도 됩니다)</span></label>
       <input id="f_from_detail" type="text" autocomplete="off" placeholder="예) 아크비즈 2층 216호" />
     </div>
     <div class="field" id="w_to">
-      <label for="f_to">도착지<span class="req">●</span> <span>(동까지 꼭 적어 주세요)</span></label>
-      <input id="f_to" type="text" autocomplete="off" placeholder="예) 일산" />
+      <label for="f_to">도착지<span class="req">●</span> <span>(동 이름까지 · 로·번지만으로는 요금이 안 나옵니다)</span></label>
+      <input id="f_to" type="text" autocomplete="off" placeholder="예) 일산 장항동 123" />
     </div>
     <div class="field" id="w_to_detail">
-      <label for="f_to_detail">도착지 상세 <span>(층·호수·건물)</span></label>
+      <label for="f_to_detail">도착지 상세 <span>(층·호수·건물 · 안 쓰셔도 됩니다)</span></label>
       <input id="f_to_detail" type="text" autocomplete="off" placeholder="예) 3층" />
     </div>
     <div class="field" id="w_items">
@@ -385,9 +385,9 @@
 
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
-    {key:'from',       q:'출발지 주소를 알려 주세요.',            hint:'예) 고양시 삼원로 63'},
+    {key:'from',       q:'출발지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.', hint:'예) 고양시 삼송동 123-4'},
     {key:'from_detail',q:'출발지 어느 동, 어느 건물이세요?',          hint:'층이나 호수도 같이요.'},
-    {key:'to',         q:'도착지 주소를 알려 주세요.',            hint:'예) 일산 장항동 123'},
+    {key:'to',         q:'도착지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.', hint:'예) 일산 장항동 123'},
     {key:'to_detail',  q:'도착지 어느 동, 어느 건물이세요?',          hint:'층이나 호수도 같이요.'},
     {key:'from_phone', q:'출발지 전화번호를 알려 주세요.', hint:'예) 010-1234-5678, 붙여서 01012345678도 됩니다.'},
     {key:'to_phone',   q:'도착지 전화번호를 아시면 알려 주세요. 모르시면 그냥 넘어가셔도 됩니다.', hint:'예) 010-1234-5678, 붙여 쓰셔도 됩니다.'},
