@@ -9,7 +9,7 @@
   var CFG = {
     href: 'https://www.1599-3963.com/bbs/content.php?co_id=voice',
     title: 'AI 시대, 말로 주문하세요',
-    desc: '출발지와 도착지만 말씀하시면 접수 한 번에 끝납니다.',
+    desc: '출발지·도착지만 말하면 접수 끝.',
     badge: '24시간 접수',
     btn: '말로 주문하기 →',
     border: '#03C75A',
