@@ -10,7 +10,7 @@
   :root{
     --ink:#1f2328; --deep:#141a20; --sub:#5b6470; --line:#e3e6ea; --line2:#eef0f3; --soft:#f6f7f9;
     --accent:#12395c; --accent2:#1b4c76; --accentbg:#eef2f7;
-    --good:#1f6f43; --naver:#03c75a; --goodbg:#f1f8f3; --fix:#a8410f; --fixbg:#fdf5f0;
+    --good:#0b7a45; --naver:#03c75a; --naver:#03c75a; --goodbg:#f1f8f3; --fix:#a8410f; --fixbg:#fdf5f0;
     --paper:#f0ede8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -50,7 +50,7 @@
   .prog i.done{background:var(--accent)}
   .prog i.now{background:var(--fix)}
 
-  .micwrap{padding:22px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+  .micwrap{padding:22px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center}
   .mic{width:150px;height:150px;border-radius:50%;border:0;cursor:pointer;position:relative;
     display:block;margin:0 auto;color:#fff;
     background:linear-gradient(180deg,#1b4c76 0%,#12395c 100%);
@@ -60,11 +60,11 @@
     box-shadow:0 0 0 7px rgba(18,57,92,.05);transition:border-color .25s,box-shadow .25s}
   .mic svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
   .mic:active{transform:scale(.975)}
-  .mic.listening{background:linear-gradient(180deg,#b8511c 0%,#a8410f 100%);
+  .mic.listening{background:linear-gradient(180deg,#d4463a 0%,#b02a20 100%);
     box-shadow:0 14px 26px -14px rgba(168,65,15,.5);animation:ring 1.9s ease-out infinite}
-  .mic.listening:after{border-color:#f0d3c2}
-  @keyframes ring{0%,100%{box-shadow:0 14px 26px -14px rgba(168,65,15,.5),0 0 0 0 rgba(168,65,15,.16)}
-    60%{box-shadow:0 14px 26px -14px rgba(168,65,15,.5),0 0 0 16px rgba(168,65,15,0)}}
+  .mic.listening:after{border-color:#f3cfc9}
+  @keyframes ring{0%,100%{box-shadow:0 14px 26px -14px rgba(176,42,32,.55),0 0 0 0 rgba(176,42,32,.18)}
+    60%{box-shadow:0 14px 26px -14px rgba(176,42,32,.55),0 0 0 18px rgba(176,42,32,0)}}
   .mic.dim{background:#c8ced5;box-shadow:none}
   .miccap{margin:18px 0 0;font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.04em}
   .miccap[hidden]{display:none}
@@ -178,7 +178,7 @@
 
 <header class="top">
   <div class="brand">SHINWA 8080</div>
-  <h1>말로 주문하기<span class="beta">시험판</span></h1>
+  <h1>말로 주문하기</h1>
   <p class="sub">전화 주문처럼 말씀하시면, 접수까지 한 번에 정리합니다.</p>
   <ul class="trust">
     <li>합리적인 운임<small>싸고 정확하게</small></li>
