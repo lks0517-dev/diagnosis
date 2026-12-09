@@ -17,6 +17,56 @@
   var AI_TOKEN = 'swo-8f3c1a-2026';
   var AI_WAIT = 14000;
 
+  /* ── 차량 이름 ───────────────────────────────
+     인성 퀵(newquick.283.co.kr) 오더접수 화면과 같은 이름으로 맞춘다.
+     인성 배송수단: 오토 / 다마스 / 라보 / 트럭(톤수 1t·1.4t·1t화물·1.4t화물·2.5t·3.5t·5t·8t·11t·14t·15t·18t·25t,
+     차종 전체·카고·윙바디·탑·사다리·냉동탑·로베드 …)
+     칩의 data-v(보내는 값)는 인성 이름, 화면 글씨는 손님에게 익숙한 말. */
+  var VEH_CHIPS = [
+    {v:'오토',   label:'오토바이'},
+    {v:'다마스', label:'다마스'},
+    {v:'라보',   label:'라보'},
+    {v:'1t',     label:'1톤'},
+    {v:'2.5t',   label:'2.5톤'},
+    {v:'5t',     label:'5톤'},
+    {v:'사다리', label:'사다리차'}
+  ];
+  // 말로 들어온 차량 이름을 인성 이름으로 바꾼다(모르는 이름은 그대로 둔다)
+  var VEH_NORM = {
+    '오토바이':'오토', '오토':'오토', '오토바이짐받이':'오토',
+    '다마스':'다마스', '라보':'라보',
+    '1톤':'1t', '1t':'1t', '1톤화물':'1t화물', '1t화물':'1t화물',
+    '1.5톤':'1.4t', '1.4톤':'1.4t', '1.4t':'1.4t', '1.4톤화물':'1.4t화물', '1.4t화물':'1.4t화물',
+    '2.5톤':'2.5t', '2.5t':'2.5t', '3.5톤':'3.5t', '3.5t':'3.5t',
+    '5톤':'5t', '5t':'5t', '8톤':'8t', '8t':'8t', '11톤':'11t', '25톤':'25t',
+    '사다리차':'사다리', '사다리':'사다리', '윙바디':'윙바디', '탑차':'탑', '탑':'탑',
+    '리프트':'리프트카고'
+  };
+  function vehName(v){
+    var s = String(v || '').replace(/\s+/g, '');
+    if(!s) return '';
+    return VEH_NORM[s] || String(v).replace(/\s+/g, ' ').trim();
+  }
+  // 접수증에 보여 줄 차량 이름(인성 이름 → 손님 말)
+  function vehLabel(v){
+    var s = String(v || '');
+    for(var i = 0; i < VEH_CHIPS.length; i++){ if(VEH_CHIPS[i].v === s) return VEH_CHIPS[i].label; }
+    return s;
+  }
+  function buildVehicleChips(){
+    var box = $('chips');
+    if(!box) return;
+    box.innerHTML = '';
+    VEH_CHIPS.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('data-v', c.v);
+      b.textContent = c.label;
+      box.appendChild(b);
+    });
+  }
+
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
     {key:'from',       q:'출발지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.', hint:'예) 고양시 삼송동 123-4'},
@@ -469,34 +519,53 @@
       setTimeout(function(){ startRec(''); }, 50);
     });
   }
-  function showReceipt(){
+  /* 접수증 카드 — mode: 'sending' | 'failed' | 접수번호(20261210-0504-001) */
+  function receiptLines(){
+    var d = state.data, L = [];
+    function spot(v, detail){ return (v || '상담원 확인') + (detail ? ' ' + detail : ''); }
+    L.push('출발  ' + spot(d.from, d.from_detail));
+    L.push('도착  ' + spot(d.to, d.to_detail));
+    if(d.from_phone) L.push('출발지 전화  ' + d.from_phone);
+    if(d.to_phone)   L.push('도착지 전화  ' + d.to_phone);
+    if(d.items)      L.push('짐     ' + d.items);
+    if(d.vehicle)    L.push('차량  ' + vehLabel(vehName(d.vehicle)));
+    if(d.time)       L.push('시간  ' + d.time);
+    if(d.pay)        L.push('결제  ' + d.pay);
+    if(d.memo)       L.push('적요  ' + d.memo);
+    return L;
+  }
+
+  function showReceipt(mode){
     state.wantMic = false; state.listening = false; setMic(false);
-    var d = state.data, no = '';
-    var n = new Date();
-    function p2(v){ return (v<10?'0':'')+v; }
-    no = '' + n.getFullYear() + p2(n.getMonth()+1) + p2(n.getDate()) + '-' + p2(n.getHours()) + p2(n.getMinutes()) + '-' + (Math.floor(Math.random()*900)+100);
-    $('rc_no').textContent = '접수번호 ' + no;
-    var L = [];
-    L.push('출발  ' + (d.from || '상담원 확인') + (d.from_detail ? ' ' + d.from_detail : ''));
-    L.push('도착  ' + (d.to || '상담원 확인') + (d.to_detail ? ' ' + d.to_detail : ''));
-    if(d.items) L.push('짐     ' + d.items);
-    if(d.vehicle) L.push('차량  ' + d.vehicle);
-    if(d.time) L.push('시간  ' + d.time);
-    if(d.phone) L.push('연락  ' + d.phone);
-    $('rc_body').textContent = L.join('\n');
-    state.receiptNo = no;
+    var isNo = (typeof mode === 'string' && /^[0-9]{8}-[0-9]{4}-[0-9]{3}$/.test(mode));
+    var L = receiptLines(), lines = L.slice();
+    if(isNo){
+      state.receiptNo = mode;
+      lines.push('');
+      lines.push('이 접수는 상담원에게 바로 전달됐습니다. 곧 전화드리겠습니다.');
+    } else if(mode === 'failed'){
+      state.receiptNo = '';
+      lines.push('');
+      lines.push('아래 초록 단추를 누르시면 문자로 보내집니다.');
+    } else {
+      state.receiptNo = '';
+      lines.push('');
+      lines.push('잠시만 기다려 주세요.');
+    }
+    try{ $('rc_top').textContent = isNo ? '접수되었습니다' : (mode === 'failed' ? '자동 접수가 안 됐습니다' : '접수 보내는 중입니다'); }catch(e){}
+    try{ $('rc_no').textContent = isNo ? ('접수번호 ' + mode) : ''; }catch(e){}
+    try{ $('rc_body').textContent = lines.join('\n'); }catch(e){}
     try{
       var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      var body = '[신화8080 접수 ' + no + ']\n' + L.join('\n') + '\n상담원이 곧 확인합니다.';
-      var tel = String(d.phone || '').replace(/[^0-9]/g,'');
-      var to = tel || '';
-      $('rcSms').setAttribute('href', 'sms:' + to + (isIOS ? '&body=' : '?body=') + encodeURIComponent(body));
-      $('rcSms').hidden = false;
-      if(!to){
-        $('rcSms').hidden = true;
-        $('rcSms').textContent = '전화번호를 알려 주시면 문자로도 보내 드립니다';
+      var body = '[신화8080 접수' + (isNo ? ' ' + mode : '') + ']\n' + L.join('\n') + '\n상담원이 곧 확인합니다.';
+      var tel = String(state.data.from_phone || state.data.phone || '').replace(/[^0-9]/g,'');
+      var link = $('rcSms');
+      if(link){
+        link.setAttribute('href', 'sms:' + tel + (isIOS ? '&body=' : '?body=') + encodeURIComponent(body));
+        link.hidden = !tel;
+        if(!tel) link.textContent = '전화번호를 알려 주시면 문자로도 보내 드립니다';
       }
-      try{ localStorage.setItem('shinhwa_last_receipt', JSON.stringify({no:no, body:body, lines:L, at:Date.now()})); }catch(e){}
+      try{ localStorage.setItem('shinhwa_last_receipt', JSON.stringify({no:state.receiptNo || '', body:body, lines:lines, at:Date.now()})); }catch(e){}
     }catch(e){}
     $('receipt').hidden = false;
     try{ $('receipt').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
@@ -517,16 +586,10 @@
 
   function submitNow(){
     state.step = 'done';
-    try{ showReceipt(); }catch(e){}
-    try{ $('send').click(); }catch(e){}
-    setTimeout(function(){
-      var a = $('sms');
-      if(a){ a.hidden = false; try{ a.style.background = '#0a7d3f'; }catch(e){} }
-      var tail = String(state.receiptNo || '').slice(-4);
-      speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + tail + '입니다. 지금 화면을 그대로 캡처해 두시면 확인이 되고요, 초록 단추를 누르시면 문자로도 받으실 수 있습니다. 나머지는 상담원이 확인 후 바로 전화드리겠습니다.', function(){
-        setTimeout(function(){ startRec(''); }, 50);
-      });
-    }, 500);
+    try{ $('send').click(); }catch(e){}          // 확인 패널을 연다
+    speak('이 내용으로 접수할까요? 틀린 곳이 있으면 화면에서 고쳐 주세요.', function(){
+      setTimeout(function(){ startRec(''); }, 50);
+    });
   }
 
   function finish(line){
@@ -1090,7 +1153,85 @@
     buildMsg();
     $('sendpanel').hidden = false;
     scrollToEl($('sendpanel'));
-    speak('문자로 보내기를 누르면 문자 앱이 열립니다.');
+    // 문자 앱을 거치지 않고 우리 쪽(중계소)으로 바로 보낸다. 문자 링크는 그대로 둔다.
+    submitOrder();
+  }
+
+  /* ── 접수 바로 보내기 (문자 없이) ─────────────
+     중계소가 시트에 한 줄 쌓고 대표님 메일을 보낸 뒤 접수번호를 돌려준다. */
+  var orderState = {sending:false, uid:''};
+
+  function newUid(){
+    return 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function postOrder(){
+    if(orderState.sending) return Promise.resolve(null);
+    var d = state.data;
+    var body = {
+      token: AI_TOKEN,
+      action: 'order',
+      page: 'voice',
+      uid: orderState.uid || (orderState.uid = newUid()),
+      client_at: new Date().toISOString(),
+      data: {
+        from: d.from, from_detail: d.from_detail, to: d.to, to_detail: d.to_detail,
+        from_phone: d.from_phone, to_phone: d.to_phone, items: d.items,
+        vehicle: vehName(d.vehicle), time: d.time, pay: d.pay, memo: d.memo
+      }
+    };
+    orderState.sending = true;
+    var ctrl = (window.AbortController ? new AbortController() : null);
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 15000);
+    var opt = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow',
+      cache: 'no-store'
+    };
+    if(ctrl) opt.signal = ctrl.signal;
+    function done(){ try{ clearTimeout(timer); }catch(e){} orderState.sending = false; }
+    return fetch(AI_URL, opt).then(function(r){
+      done();
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || !j.ok) throw new Error((j && j.error) || 'not_ok');
+      return j;                        // 성공: uid를 그대로 둔다(다시 눌러도 두 번 저장되지 않게)
+    }, function(err){
+      done();
+      if(window.console) console.log('order failed', err && err.message);
+      return null;
+    });
+  }
+
+  function submitOrder(){
+    try{ showReceipt('sending'); }catch(e){}
+    speak('접수 보내는 중입니다. 잠시만 기다려 주세요.');
+    postOrder().then(function(j){
+      if(j && j.no){
+        try{ showReceipt(String(j.no)); }catch(e){}
+        try{
+          var note = $('sendpanel') && $('sendpanel').querySelector('.note');
+          if(note) note.innerHTML = '접수는 이미 끝났습니다. 문자로도 받으시려면 위 초록 단추를 누르세요.';
+          var smsBtn = $('sms');
+          if(smsBtn) smsBtn.textContent = '문자로도 받기';
+        }catch(e){}
+        speak('접수됐습니다. 접수번호 뒤 네 자리는 ' + String(j.no).slice(-4) + '입니다. 상담원이 확인하고 곧 전화드리겠습니다.', function(){
+          setTimeout(function(){ startRec(''); }, 50);
+        });
+      } else {
+        try{ showReceipt('failed'); }catch(e){}
+        try{
+          var a2 = $('sms');
+          if(a2){ a2.hidden = false; a2.style.background = '#0a7d3f'; a2.textContent = '문자로 보내기'; }
+        }catch(e){}
+        speak('자동 접수가 안 됐습니다. 화면의 초록 단추를 눌러 문자로 보내 주세요. 불편을 드려 죄송합니다.', function(){
+          setTimeout(function(){ startRec(''); }, 50);
+        });
+      }
+    });
   }
 
   /* ── 보내기 전 마지막 확인 (여기서도 고칠 수 있다) ── */
@@ -1152,6 +1293,8 @@
       $('warn').hidden = true;
     });
   });
+
+  buildVehicleChips();
 
   document.querySelectorAll('#chips .chip').forEach(function(c){
     c.onclick = function(){
