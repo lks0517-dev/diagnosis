@@ -1,3 +1,4 @@
+(function(){try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://lks0517-dev.github.io/diagnosis/vo2/app.css';document.head.appendChild(l);}catch(e){}})();
 <script>
 (function(){
   'use strict';
