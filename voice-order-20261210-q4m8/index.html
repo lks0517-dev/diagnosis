@@ -1110,13 +1110,10 @@
     // 아직 아무 말도 없었으면 계속 듣는다. 오래 조용하면 내가 먼저 말을 건다.
     if(!recStopping && !text && (state.step === 'ask' || state.step === 'start') && silentRestart < 999){
       silentRestart++;
-      {
-        speak(quietLine(), function(){
-          setTimeout(function(){ if(state.step === 'ask' || state.step === 'start') startRec(''); }, 300);
-        });
-      } else {
-        setTimeout(function(){ startRec(''); }, 300);
-      }
+      // 조용해지면 바로 내가 먼저 말을 건다
+      speak(quietLine(), function(){
+        setTimeout(function(){ if(state.step === 'ask' || state.step === 'start') startRec(''); }, 300);
+      });
       return;
     }
     state.listening = false; setMic(false);
