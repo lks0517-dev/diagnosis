@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>말로 주문 배너 — 최종(B)</title>
+<style>
+  body{margin:0;padding:16px;background:#f0ede8;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:980px;margin:0 auto}
+  .cap{font-size:13.5px;color:#0B2A55;font-weight:800;margin:20px 0 8px}
+  .cap small{display:block;font-weight:400;color:#5b6470;font-size:12.5px;margin-top:3px}
+  .box{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:12px}
+
+  /* ── 최종 배너 (B안) ─────────────────────────── */
+  .banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid #03C75A;border-radius:10px;
+    background-color:#0B2A55;background-image:linear-gradient(100deg,#0B2A55 0%,#0E4A63 45%,#0F7A4B 100%);
+    color:#fff;text-decoration:none;
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif}
+  .banner .ic{display:block;flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#03C75A;text-align:center;line-height:46px}
+  .banner .tx{display:block;flex:1 1 380px;min-width:220px;word-break:keep-all;overflow-wrap:break-word}
+  .banner .t1{display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#fff}
+  .banner .t2{display:block;margin-top:5px;font-size:13px;line-height:1.5;color:#C8EFD9}
+  .banner .go{display:inline-block;flex:0 0 auto;padding:11px 20px;border-radius:24px;background:#FFD84D;color:#0B2A55;font-size:15px;font-weight:800;white-space:nowrap}
+
+  /* 휴대폰 */
+  @media (max-width:520px){
+    .banner{padding:14px 16px;gap:12px}
+    .banner .ic{width:38px;height:38px;line-height:38px}
+    .banner .t1{font-size:17px;line-height:1.4;letter-spacing:-0.4px}
+    .banner .t2{font-size:12px}
+    .banner .go{padding:9px 15px;font-size:13px}
+    .banner .tx{flex:1 1 150px;min-width:140px}
+  }
+  .phone{max-width:390px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="cap">PC — 1599-3963 홈, 무료 진단 배너 바로 위<small>가로가 넓을 때</small></p>
+  <div class="box">
+    <a class="banner" href="https://lks0517-dev.github.io/diagnosis/vo2/">
+      <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
+      <span class="tx">
+        <span class="t1">전화 기다리지 마시고, 말로 주문하세요</span>
+        <span class="t2">출발지와 도착지만 말씀하시면 접수까지 한 번에 끝납니다. <strong style="color:#9BFFC4;font-weight:700;">24시간 접수</strong></span>
+      </span>
+      <span class="go">말로 주문하기 →</span>
+    </a>
+  </div>
+
+  <p class="cap">휴대폰<small>글씨가 줄바꿈으로 깨지지 않게 크기를 줄였습니다</small></p>
+  <div class="box phone">
+    <a class="banner" href="https://lks0517-dev.github.io/diagnosis/vo2/">
+      <span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
+      <span class="tx">
+        <span class="t1">전화 기다리지 마시고, 말로 주문하세요</span>
+        <span class="t2">출발지·도착지만 말씀하시면 끝납니다</span>
+      </span>
+      <span class="go">말로 주문하기 →</span>
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
