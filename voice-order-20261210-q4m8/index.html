@@ -111,7 +111,7 @@
   .warn[hidden]{display:none}
   .ring{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.6;margin-right:7px;vertical-align:2px}
   .soundbtn{margin:0 0 10px}
-  .soundbtn button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer}
+  .soundbtn button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer;margin-right:16px}
   footer{max-width:560px;margin:0 auto;padding:8px 22px 40px;text-align:center}
   .farelink{display:block;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line);
     color:var(--navy);font-weight:800;text-decoration:none;font-size:17px}
@@ -131,7 +131,7 @@
 <main>
   <!-- ── 대화 영역 ─────────────────────────────── -->
   <section class="card">
-    <div class="soundbtn"><button id="soundBtn" type="button">🔊 소리 켜짐</button></div>
+    <div class="soundbtn"><button id="soundBtn" type="button">🔊 소리 켜짐</button><button id="hearBtn" type="button">🔁 다시 듣기</button></div>
     <div class="prog" id="prog" hidden><span id="dots"></span><span id="progText"></span></div>
     <h2 class="q" id="q">무엇을 어디로 보내실지 말씀해 주세요</h2>
     <p class="hint" id="hint">예) 홍제동에서 일산까지 냉장고 하나, 내일 아침</p>
@@ -169,11 +169,19 @@
 
     <div class="field" id="w_from">
       <label for="f_from">출발지</label>
-      <input id="f_from" type="text" autocomplete="off" placeholder="예) 홍제동" />
+      <input id="f_from" type="text" autocomplete="off" placeholder="예) 고양시 삼원로 63" />
+    </div>
+    <div class="field" id="w_from_detail">
+      <label for="f_from_detail">출발지 상세 <span>(층·호수·건물)</span></label>
+      <input id="f_from_detail" type="text" autocomplete="off" placeholder="예) 아크비즈 2층 216호" />
     </div>
     <div class="field" id="w_to">
       <label for="f_to">도착지</label>
       <input id="f_to" type="text" autocomplete="off" placeholder="예) 일산" />
+    </div>
+    <div class="field" id="w_to_detail">
+      <label for="f_to_detail">도착지 상세 <span>(층·호수·건물)</span></label>
+      <input id="f_to_detail" type="text" autocomplete="off" placeholder="예) 3층" />
     </div>
     <div class="field" id="w_items">
       <label for="f_items">짐 <span>(종류와 개수)</span></label>
@@ -218,7 +226,9 @@
       <h3>이 내용으로 보낼까요?</h3>
       <p class="cfnote">보내고 나면 <b>고칠 수 없습니다.</b> 틀린 곳은 여기서 바로 고쳐 주세요.</p>
       <div class="cfrow"><label for="cf_from">출발지</label><input id="cf_from" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_from_detail">└ 상세</label><input id="cf_from_detail" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_to">도착지</label><input id="cf_to" type="text" autocomplete="off" /></div>
+      <div class="cfrow"><label for="cf_to_detail">└ 상세</label><input id="cf_to_detail" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_items">짐</label><input id="cf_items" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_vehicle">차량</label><input id="cf_vehicle" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_time">시간</label><input id="cf_time" type="text" autocomplete="off" /></div>
@@ -264,7 +274,7 @@
      연결이 안 되면 예전 규칙 기반 흐름으로 그대로 접수한다. */
   var AI_URL = 'https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec';
   var AI_TOKEN = 'swo-8f3c1a-2026';
-  var AI_WAIT = 12000;
+  var AI_WAIT = 14000;
 
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
@@ -280,8 +290,8 @@
 
   var state = {
     step:'start', field:null, queue:[], pos:0, listening:false, sound:true,
-    data:{from:'',to:'',items:'',vehicle:'',time:'',pay:'',phone:''},
-    msgs:[], aiMode:true, aiOff:false, busy:false, aiReply:'', skipKey:''
+    data:{from:'',from_detail:'',to:'',to_detail:'',items:'',vehicle:'',time:'',pay:'',phone:''},
+    msgs:[], aiMode:true, aiOff:false, busy:false, aiReply:'', skipKey:'', greeted:false
   };
 
   /* ── 음성 안내(읽어 주기) ───────────────────── */
@@ -496,7 +506,7 @@
   function filled(k){ return !!(state.data[k] && String(state.data[k]).trim()); }
   function allFilled(){ return REQUIRED.every(filled); }
 
-  var FID = {from:'f_from', to:'f_to', items:'f_items', vehicle:'f_vehicle', time:'f_time', pay:'f_pay', phone:'f_phone'};
+  var FID = {from:'f_from', from_detail:'f_from_detail', to:'f_to', to_detail:'f_to_detail', items:'f_items', vehicle:'f_vehicle', time:'f_time', pay:'f_pay', phone:'f_phone'};
   function syncForm(){
     Object.keys(FID).forEach(function(k){
       var el = $(FID[k]);
@@ -528,9 +538,15 @@
     var step = state.step;
     $('prog').hidden = (step !== 'ask');
     if(step === 'start'){
-      $('q').textContent = '무엇을 어디로 보내실지 말씀해 주세요';
-      $('hint').hidden = false;
-      $('hint').textContent = '예) 홍제동에서 일산까지 냉장고 하나, 내일 아침';
+      if(state.greeted){
+        $('q').textContent = '어디서 어디로 옮기실 건가요?';
+        $('hint').hidden = false;
+        $('hint').textContent = '예) 홍제동에서 일산까지 냉장고 하나, 내일 아침';
+      } else {
+        $('q').textContent = '안녕하세요, 신화8080입니다';
+        $('hint').hidden = false;
+        $('hint').textContent = '말로 편하게 주문하실 수 있어요.';
+      }
       $('miccap').textContent = '말로 주문하기';
       $('ans').placeholder = '여기에 적어도 됩니다';
       $('ansrow').hidden = false;
@@ -599,7 +615,9 @@
   /* 지금까지 들은 것 한 줄 */
   function drawSofar(){
     var d = state.data, bits = [];
-    if(d.from || d.to) bits.push((d.from||'?') + ' → ' + (d.to||'?'));
+    var f = d.from ? (d.from + (d.from_detail ? ' ' + d.from_detail : '')) : '';
+    var t = d.to ? (d.to + (d.to_detail ? ' ' + d.to_detail : '')) : '';
+    if(d.from || d.to) bits.push((f || '?') + ' → ' + (t || '?'));
     if(d.items) bits.push(d.items);
     if(d.time) bits.push(d.time);
     if(d.vehicle) bits.push(d.vehicle);
@@ -672,7 +690,8 @@
   }
   function resetAll(){
     state.step = 'start'; state.field = null; state.queue = []; state.pos = 0;
-    state.msgs = []; state.aiReply = ''; state.skipKey = ''; state.aiOff = false;
+    state.msgs = []; state.aiReply = ''; state.skipKey = ''; state.aiOff = false; state.retry = 0;
+    state.greeted = false; state.prevAsk = ''; state.repeat = 0;
     Object.keys(state.data).forEach(function(k){ state.data[k] = ''; });
     $('heard').hidden = true;
     $('heardText').textContent = '';
@@ -683,6 +702,20 @@
     syncForm();
     render();
     window.scrollTo({top:0, behavior:'smooth'});
+    greet();
+  }
+
+  /* 첫 인사 → 잠시 뒤 첫 질문 (화면·소리 둘 다) */
+  var greetTimer = null;
+  function greet(){
+    if(greetTimer){ clearTimeout(greetTimer); greetTimer = null; }
+    speak('안녕하세요, 신화8080입니다. 말로 편하게 주문하실 수 있어요.');
+    greetTimer = setTimeout(function(){
+      if(state.step !== 'start' || state.msgs.length) return;
+      state.greeted = true;
+      render();
+      speak('어디서 어디로 옮기실 건가요?');
+    }, 4200);
   }
 
   function isDoneWord(t){
@@ -722,7 +755,7 @@
   function aiTurn(){
     var body = {
       token: AI_TOKEN,
-      ask: state.field || '',
+      ask: state.field || (state.msgs.length <= 1 ? 'from' : ''),
       skip: state.skipKey || '',
       data: state.data,
       messages: state.msgs.slice(-10)
@@ -771,6 +804,10 @@
     }
     if(!ask){ ask = REQUIRED.filter(function(x){ return !filled(x); })[0] || 'pay'; }
 
+    // 같은 칸을 자꾸 되묻으면(알아듣기 어려운 말) 그만 묻고 손님이 한 말을 그대로 적어 둔다
+    state.repeat = (ask === state.prevAsk) ? (state.repeat || 0) + 1 : 0;
+    state.prevAsk = ask;
+
     state.step = 'ask';
     state.field = ask;
     state.aiReply = reply;
@@ -794,10 +831,17 @@
 
     if(state.aiOff || !window.fetch){ handleLocal(text); return; }
 
-    askAiOnce(text, false);
+    // 같은 칸을 세 번 넘게 되물으면 손님이 방금 한 말을 그 칸에 그대로 넣고 넘어간다
+    if(state.field && (state.repeat || 0) >= 2 && !filled(state.field)){
+      var forced = answerFor(state.field, text) || cleanPlace(text);
+      if(forced){ state.data[state.field] = forced; syncForm(); flashField(state.field); }
+      state.repeat = 0;
+    }
+
+    askAiOnce(text, false, new Date().getTime());
   }
 
-  function askAiOnce(text, retried){
+  function askAiOnce(text, retried, startedAt){
     setBusy(true);
     aiTurn().then(function(j){
       setBusy(false);
@@ -805,9 +849,10 @@
     }, function(e){
       setBusy(false);
       try{ console.log('AI fallback:', (e && e.message) || e); }catch(x){}
-      if(!retried){
-        // 첫번째 실패는 잠깐 쉰 뒤 한 번 더 (중계소가 잠에서 깨어나는 중일 수 있다)
-        setTimeout(function(){ askAiOnce(text, true); }, 800);
+      var quick = (new Date().getTime() - startedAt) < 4000;
+      if(!retried && quick){
+        // 금방 실패했으면(중계소가 잠에서 깨는 중 등) 짧게 쉬고 한 번 더
+        setTimeout(function(){ askAiOnce(text, true, new Date().getTime()); }, 600);
         return;
       }
       state.aiOff = true;
@@ -855,8 +900,14 @@
       if(isDoneWord(text)){ finish('그만 하겠습니다. 접수 내용을 확인해 보세요.'); return; }
       if(isSkipWord(text)){ nextField(true); return; }
       var v = answerFor(state.field, text);
-      if(v){ setField(state.field, v); }
-      nextField(!v);
+      if(v){ setField(state.field, v); state.retry = 0; nextField(false); return; }
+      // 알아듣지 못했으면 넘어가지 않고 한 번 더 묻는다
+      state.retry = (state.retry || 0) + 1;
+      if(state.retry >= 2){ state.retry = 0; nextField(true); return; }
+      var it = Q.filter(function(x){ return x.key === state.field; })[0];
+      state.aiReply = '';
+      render();
+      speak('다시 한 번 말씀해 주시겠어요? ' + (it ? it.q : ''));
       return;
     }
   }
@@ -866,8 +917,23 @@
     $('heardText').textContent = text;
   }
 
-  /* ── 음성인식 ──────────────────────────────── */
+  /* ── 음성인식 ────────────────────────────────
+     쉬는 틈을 넉넉히 준다. 말이 끊기면 2.5초 기다렸다가 그제서야 답이 끝난 것으로 본다.
+     듣는 동안 마이크를 한 번 더 누르면 바로 끝낸다. */
   var rec = null;
+  var recFinal = '', recInterim = '', recTimer = null, recDone = false;
+  var SILENCE_MS = 2500;
+
+  function clearRecTimer(){
+    if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+  }
+  function armRecTimer(ms){
+    clearRecTimer();
+    recTimer = setTimeout(function(){
+      try{ if(rec) rec.stop(); }catch(e){}
+    }, ms || SILENCE_MS);
+  }
+
   function startListen(){
     if(state.busy){ return; }
     if(!canVoice){
@@ -877,13 +943,25 @@
       try{ $('ans').focus(); }catch(e){}
       return;
     }
-    if(state.listening || state.step === 'confirm') return;
+    if(state.listening){
+      // 한 번 더 누르면 말을 끝낸 것으로 본다
+      clearRecTimer();
+      try{ rec.stop(); }catch(e){}
+      return;
+    }
+    if(state.step === 'confirm') return;
+
     try{ rec = new SR(); }catch(e){ return; }
     rec.lang = 'ko-KR';
     rec.interimResults = true;
-    rec.continuous = false;
+    rec.continuous = true;
     rec.maxAlternatives = 1;
-    rec.onstart = function(){ state.listening = true; setMic(true); };
+    recFinal = ''; recInterim = ''; recDone = false;
+
+    rec.onstart = function(){
+      state.listening = true; setMic(true);
+      $('miccap').textContent = '듣고 있어요… (다 말씀하시면 잠시 뒤 끝나요)';
+    };
     rec.onresult = function(ev){
       var interim = '', fin = '';
       for(var i=ev.resultIndex;i<ev.results.length;i++){
@@ -891,11 +969,14 @@
         if(r.isFinal) fin += r[0].transcript;
         else interim += r[0].transcript;
       }
-      if(interim) showHeard(interim);
-      if(fin){ showHeard(fin); handleUtterance(fin); }
+      if(fin) recFinal += fin;
+      recInterim = interim;
+      var shown = (recFinal + ' ' + interim).replace(/\s+/g,' ').trim();
+      if(shown) showHeard(shown);
+      armRecTimer();            // 말이 이어지는 동안은 계속 기다린다
     };
     rec.onerror = function(ev){
-      state.listening = false; setMic(false);
+      state.listening = false; setMic(false); clearRecTimer();
       if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
         $('hint').hidden = false;
         $('hint').textContent = '마이크 사용이 막혀 있습니다. 주소창 옆 자물쇠에서 마이크를 허용하시거나, 아래 칸에 적어 주세요.';
@@ -904,15 +985,28 @@
         $('hint').textContent = '잘 못 들었어요. 마이크를 한 번 더 눌러 주세요.';
       }
     };
-    rec.onend = function(){ state.listening = false; setMic(false); };
+    rec.onend = function(){
+      state.listening = false; setMic(false); clearRecTimer();
+      var text = (recFinal + ' ' + recInterim).replace(/\s+/g,' ').trim();
+      recFinal = ''; recInterim = '';
+      if(!text || recDone) return;
+      recDone = true;
+      handleUtterance(text);
+    };
     try{ rec.start(); }catch(e){ state.listening = false; setMic(false); }
+    armRecTimer(6000);           // 아예 말이 없을 때를 대비한 첫 시간
   }
 
   /* ── 접수 내용 보내기 ──────────────────────── */
   function buildMsg(){
     var d = state.data, L = ['[신화8080 접수]'];
-    L.push('출발: ' + (d.from || '미정'));
-    L.push('도착: ' + (d.to || '미정'));
+    function spot(v, detail){
+      var s = v || '미정';
+      if(detail) s += ' (' + detail + ')';
+      return s;
+    }
+    L.push('출발: ' + spot(d.from, d.from_detail));
+    L.push('도착: ' + spot(d.to, d.to_detail));
     L.push('짐: ' + (d.items || '미정'));
     L.push('차량: ' + (d.vehicle || '미정'));
     L.push('시간: ' + (d.time || '미정'));
@@ -947,7 +1041,7 @@
   }
 
   /* ── 보내기 전 마지막 확인 (여기서도 고칠 수 있다) ── */
-  var CID = {from:'cf_from', to:'cf_to', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay', phone:'cf_phone'};
+  var CID = {from:'cf_from', from_detail:'cf_from_detail', to:'cf_to', to_detail:'cf_to_detail', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay', phone:'cf_phone'};
 
   function openConfirm(){
     if(!filled('from') || !filled('to')){
@@ -1057,11 +1151,17 @@
     }
   };
 
-  var soundBtn = $('soundBtn');
-  function drawSound(){
+  var soundBtn = $('soundBtn');  function drawSound(){
     soundBtn.textContent = state.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
   }
   try{ if(localStorage.getItem('sv_sound') === 'off') state.sound = false; }catch(e){}
+  $('hearBtn').onclick = function(){
+    var q = $('q').textContent || '';
+    var h = ($('hint').hidden ? '' : ($('hint').textContent || ''));
+    if(!state.sound){ state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){} drawSound(); }
+    speak((q + ' ' + h).trim());
+  };
+
   drawSound();
   soundBtn.onclick = function(){
     state.sound = !state.sound;
@@ -1074,6 +1174,7 @@
   syncForm();
   render();
   setMic(false);
+  greet();
 
   // 중계소를 미리 깨워 둔다 (첫 통화가 느려지지 않게). 실패해도 그냥 넘어간다.
   if(window.fetch){
