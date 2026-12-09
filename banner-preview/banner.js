@@ -1,9 +1,9 @@
-/* 신화8080 · 「말로 주문」 공용 배너 (B안)
+/* 신화8080 · 「말로 주문」 공용 배너 (B안 · 실제 적용본)
    이 파일 하나만 고치면 이 배너를 불러다 쓰는 모든 사이트가 동시에 바뀝니다.
    사용법(사이트 배너 「내용」에 한 줄):
    <script src="https://lks0517-dev.github.io/diagnosis/banner-preview/banner.js"></script>
-   ※ 크기는 홈의 무료 진단 배너와 같게 맞춤
-     (테두리 6px, 안여백 15px 24px, 제목 21px/1.35, 설명 13px/1.5, 단추 11px 20px·15px)
+   ※ 크기: PC는 홈의 무료 진단 배너와 같게(테두리 6px, 안여백 15/24, 제목 21px, 설명 13px, 단추 176x45),
+          520px 이하는 1599 휴대폰 배너(무료 진단)와 같은 결로 작게(테두리 3px, 안여백 5/10, 제목 12.5px, 설명 10px)
 */
 (function () {
   var CFG = {
@@ -19,24 +19,41 @@
     descColor: '#CFE2FA',
     badgeColor: '#FFD84D',
     btnBg: '#FFD84D',
-    btnColor: '#0B2A55'
+    btnColor: '#0B2A55',
+    iconBg: '#fc0106',
+    iconColor: '#ffffff'
   };
 
-  var micSvg = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M12 3.4a3.4 3.4 0 0 0-3.4 3.4v5.1a3.4 3.4 0 0 0 6.8 0V6.8A3.4 3.4 0 0 0 12 3.4z"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.9V21"/><path d="M8.6 21h6.8"/></svg>';
+  var micSvg = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="' + CFG.iconColor + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle">'
+    + '<path d="M12 3.4a3.4 3.4 0 0 0-3.4 3.4v5.1a3.4 3.4 0 0 0 6.8 0V6.8A3.4 3.4 0 0 0 12 3.4z"/>'
+    + '<path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/>'
+    + '<path d="M12 17.9V21"/><path d="M8.6 21h6.8"/></svg>';
 
   var html =
-    '<div style="width:100%;box-sizing:border-box;margin:10px 0 0;">' +
-    '<a href="' + CFG.href + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + CFG.border + ';border-radius:10px;background-color:' + CFG.bg1 + ';background-image:linear-gradient(100deg,' + CFG.bg1 + ' 0%,' + CFG.bg2 + ' 45%,' + CFG.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
-      '<span style="display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:240px;">' +
-        '<span style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#fc0106;text-align:center;line-height:44px;">' + micSvg + '</span>' +
-        '<span style="display:block;min-width:0;">' +
-          '<span style="display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#ffffff;">' + CFG.title + '</span>' +
-          '<span style="display:block;margin-top:5px;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + ' <strong style="color:' + CFG.badgeColor + ';font-weight:700;">' + CFG.badge + '</strong></span>' +
+    '<div class="vo-wrap" style="width:100%;box-sizing:border-box;margin:10px 0 0;">' +
+      '<a class="vo-a" href="' + CFG.href + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + CFG.border + ';border-radius:10px;background-color:' + CFG.bg1 + ';background-image:linear-gradient(100deg,' + CFG.bg1 + ' 0%,' + CFG.bg2 + ' 45%,' + CFG.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
+        '<span class="vo-left" style="display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:240px;">' +
+          '<span class="vo-icon" style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' + CFG.iconBg + ';text-align:center;line-height:44px;">' + micSvg + '</span>' +
+          '<span class="vo-texts" style="display:block;min-width:0;">' +
+            '<span class="vo-title" style="display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#ffffff;">' + CFG.title + '</span>' +
+            '<span class="vo-desc" style="display:block;margin-top:5px;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + ' <strong style="color:' + CFG.badgeColor + ';font-weight:700;">' + CFG.badge + '</strong></span>' +
+          '</span>' +
         '</span>' +
-      '</span>' +
-      '<span style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:176px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
-    '</a>' +
-    '</div>';
+        '<span class="vo-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:176px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
+      '</a>' +
+    '</div>' +
+    '<style>' +
+    '@media (max-width:520px){' +
+      '.vo-wrap{margin:5px 0 !important}' +
+      '.vo-a{display:block !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important}' +
+      '.vo-left{display:flex !important;align-items:center !important;gap:8px !important;flex:none !important;min-width:0 !important}' +
+      '.vo-icon{width:26px !important;height:26px !important;line-height:26px !important}' +
+      '.vo-icon svg{width:15px !important;height:15px !important}' +
+      '.vo-title{font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important}' +
+      '.vo-desc{display:block !important;margin-top:5px !important;font-size:10px !important;line-height:1.3 !important}' +
+      '.vo-btn{display:inline-block !important;margin-top:6px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
+    '}' +
+    '</style>';
 
   // 이 스크립트가 놓인 자리에 그대로 그린다
   if (document.currentScript && document.currentScript.parentNode) {
