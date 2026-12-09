@@ -291,8 +291,8 @@
     {key:'to',         q:'도착지 주소를 알려 주세요.',            hint:'예) 일산 장항동 123'},
     {key:'to_detail',  q:'도착지 어느 동, 어느 건물이세요?',          hint:'층이나 호수도 같이요.'},
     {key:'phone',      q:'지금 주문하시는 분 전화번호를 알려 주세요.', hint:'예) 공일공 1234 5678'},
-    {key:'from_phone', q:'출발지 전화번호도 알려 주세요. 방금 번호와 같으세요?', hint:'다르면 그 번호로요.'},
-    {key:'to_phone',   q:'도착지 전화번호도 아세요?',            hint:'모르시면 넘어가셔도 됩니다.'},
+    {key:'from_phone', q:'출발지 전화번호도 같으세요?', hint:'다르면 그 번호로요.'},
+    {key:'to_phone',   q:'도착지 전화번호도 아시면 알려 주세요. 모르시면 상담원에게 말씀해 주세요.',            hint:'모르시면 넘어가셔도 됩니다.'},
     {key:'items',      q:'보내실 물건은 무엇인가요?',             hint:'예) 냉장고 하나, 박스 세 개'},
     {key:'vehicle',    q:'차량은 어떻게 하면 될까요?',               hint:'모르시면 제가 맞춰 드립니다.'},
     {key:'time',       q:'언제 보내실 건가요? 바로 하셔도 됩니다.',               hint:'바로 하셔도 됩니다.'}
@@ -327,7 +327,7 @@
 
   function speak(text, onend){
     text = forSpeech(text);
-    if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 300); return; }
+    if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 50); return; }
     try{
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
@@ -335,7 +335,7 @@
       if(voices[0]) u.voice = voices[0];
       if(onend){ u.onend = onend; u.onerror = onend; }
       speechSynthesis.speak(u);
-    }catch(e){ if(onend) setTimeout(onend, 300); }
+    }catch(e){ if(onend) setTimeout(onend, 50); }
   }
 
   /* ── 말 풀어내기(규칙) ─────────────────────── */
@@ -722,7 +722,7 @@
       return;
     }
     speak(quietLine(), function(){
-      setTimeout(function(){ if(state.step === 'confirm') startRec(''); }, 300);
+      setTimeout(function(){ startRec(''); }, 50);
     });
   }
   function submitNow(){
@@ -730,8 +730,10 @@
     try{ $('send').click(); }catch(e){}
     setTimeout(function(){
       var a = $('sms');
-      if(a){ try{ a.click(); }catch(e){} }
-      speak('접수됐습니다. 상담원이 확인해서 바로 연락드리겠습니다.');
+      if(a){ a.hidden = false; try{ a.style.background = '#0a7d3f'; }catch(e){} }
+      speak('접수됐습니다. 접수 내용을 문자로 보내 드리겠습니다. 상담원이 확인해서 바로 연락드리겠습니다.', function(){
+        setTimeout(function(){ startRec(''); }, 50);
+      });
     }, 500);
   }
 
@@ -948,7 +950,16 @@
     if(!text) return;
     showHeard(text);
 
+    if(state.step === 'done'){
+      return '접수됐습니다. 더 하실 말씀이 있으시면 편하게 말씀해 주세요.';
+    }
     if(state.step === 'confirm'){ handleConfirmTalk(text); return; }
+    if(state.step === 'done'){
+      state.data.memo = ((state.data.memo || '') + ' ' + text).trim();
+      try{ syncForm(); }catch(e){}
+      speak('네, 상담원에게 함께 전달하겠습니다.', function(){ setTimeout(function(){ startRec(''); }, 50); });
+      return;
+    }
 
     if(isDoneWord(text)){
       state.msgs.push({role:'user', text:text});
@@ -1108,10 +1119,10 @@
     if((ev.error === 'aborted' || ev.error === 'network' || ev.error === 'audio-capture') && !recStopping){
       return;
     }
-    if(ev.error === 'no-speech' && !recStopping && silentRestart < 8){
+    if(ev.error === 'no-speech' && !recStopping){
       // 아직 말이 없었을 뿐이니 조용히 다시 듣는다
       silentRestart++;
-      setTimeout(function(){ startRec(recFinal); }, 300);
+      setTimeout(function(){ startRec(recFinal); }, 50);
       return;
     }
     recStopping = true;
@@ -1124,17 +1135,17 @@
     clearRecTimer();
     var text = (recFinal + ' ' + recInterim).replace(/\s+/g,' ').trim();
     // 휴대폰이 스스로 끊은 경우 → 말이 남아 있으면 이어서 다시 듣는다
-    if(!recStopping && text && recRestart < 10){
+    if(!recStopping && text){
       recRestart++;
-      setTimeout(function(){ startRec(text); }, 200);
+      setTimeout(function(){ startRec(text); }, 50);
       return;
     }
     // 아직 아무 말도 없었으면 계속 듣는다. 오래 조용하면 내가 먼저 말을 건다.
-    if(!recStopping && !text && (state.step === 'ask' || state.step === 'start' || state.step === 'confirm') && silentRestart < 999){
+    if(!recStopping && !text){
       silentRestart++;
       // 조용해지면 바로 내가 먼저 말을 건다
       speak(quietLine(), function(){
-        setTimeout(function(){ if(state.step === 'ask' || state.step === 'start' || state.step === 'confirm') startRec(''); }, 300);
+        setTimeout(function(){ startRec(''); }, 50);
       });
       return;
     }
@@ -1156,6 +1167,9 @@
   }
   // 조용할 때 내가 먼저 건네는 말
   function quietLine(){
+    if(state.step === 'done'){
+      return '접수됐습니다. 더 하실 말씀이 있으시면 편하게 말씀해 주세요.';
+    }
     if(state.step === 'confirm'){
       return silentRestart % 2 === 0
         ? '이상으로 접수해 드릴까요? 나머지는 상담원이 바로 연락드리겠습니다.'
