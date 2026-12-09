@@ -307,15 +307,16 @@
     loadVoices();
     try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
   }
-  function speak(text){
-    if(!canSpeak || !state.sound || !text) return;
+  function speak(text, onend){
+    if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 300); return; }
     try{
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
       if(voices[0]) u.voice = voices[0];
+      if(onend){ u.onend = onend; u.onerror = onend; }
       speechSynthesis.speak(u);
-    }catch(e){}
+    }catch(e){ if(onend) setTimeout(onend, 300); }
   }
 
   /* ── 말 풀어내기(규칙) ─────────────────────── */
@@ -714,7 +715,13 @@
       if(state.step !== 'start' || state.msgs.length) return;
       state.greeted = true;
       render();
-      speak('어디서 어디로 옮기실 건가요?');
+      // 인사·첫 질문이 끝나면 마이크를 저절로 켠다
+      speak('어디서 어디로 옮기실 건가요?', function(){
+        setTimeout(function(){
+          if(state.listening || state.busy || state.step === 'confirm') return;
+          startListen();
+        }, 350);
+      });
     }, 4200);
   }
 
@@ -1210,6 +1217,13 @@
   render();
   setMic(false);
   greet();
+
+  // 휴대폰이 첫 소리 재생 전에는 마이크를 막는다. 첫 터치 한 번을 기회로 삼아 저절로 켠다.
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#mic')) return;
+    if(state.listening || state.busy || state.step === 'confirm') return;
+    startListen();
+  }, {once:true, capture:true});
 
   // 중계소를 미리 깨워 둔다 (첫 통화가 느려지지 않게). 실패해도 그냥 넘어간다.
   if(window.fetch){
