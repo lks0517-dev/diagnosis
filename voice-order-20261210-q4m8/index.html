@@ -14,6 +14,7 @@
     --radius:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button,a,input{touch-action:manipulation}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--ink);
@@ -581,7 +582,6 @@
     var item = Q.filter(function(x){ return x.key === state.field; })[0];
     speak(item.q);
     scrollToEl($('q'));
-    try{ $('ans').focus({preventScroll:true}); }catch(e){}
   }
   function nextField(skipped){
     state.pos++;
