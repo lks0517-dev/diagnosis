@@ -287,7 +287,9 @@
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
     {key:'from',       q:'출발지 주소를 알려 주세요.',        hint:'예) 고양시 삼원로 63'},
+    {key:'from_detail',q:'출발지 어느 동이나 건물인가요?',      hint:'층이나 호수도 같이요.'},
     {key:'to',         q:'도착지 주소를 알려 주세요.',        hint:'예) 일산 장항동 123'},
+    {key:'to_detail',  q:'도착지 어느 동이나 건물인가요?',      hint:'층이나 호수도 같이요.'},
     {key:'phone',      q:'주문하신 분 전화번호를 알려 주세요.', hint:'예) 공일공 1234 5678'},
     {key:'from_phone', q:'출발지 담당자 전화번호를 알려 주세요.', hint:'짐 내주시는 분 번호입니다.'},
     {key:'items',      q:'짐은 무엇인가요?',                  hint:'예) 냉장고 하나, 박스 세 개'},
@@ -521,6 +523,12 @@
   }
 
   /* ── 상태 도우미 ───────────────────────────── */
+  // 동·읍·면·로·길·번지가 들어 있으면 상세를 더 묻지 않는다
+  function addrEnough(v){
+    var t = String(v || '').trim();
+    if(!t) return false;
+    return /(동|읍|면|리|로|길)\s*\d|\d+(-\d+)?$|시\s|구\s|동$|읍$|면$|로$|길$/.test(t) || t.length >= 9;
+  }
   function filled(k){ return !!(state.data[k] && String(state.data[k]).trim()); }
   function allFilled(){ return REQUIRED.every(filled); }
 
@@ -676,7 +684,12 @@
 
   /* ── 대화 흐름 ─────────────────────────────── */
   function beginAsk(){
-    state.queue = Q.filter(function(x){ return !filled(x.key); }).map(function(x){ return x.key; });
+    state.queue = Q.filter(function(x){
+      if(filled(x.key)) return false;
+      if(x.key === 'from_detail') return !addrEnough(state.data.from);
+      if(x.key === 'to_detail')   return !addrEnough(state.data.to);
+      return true;
+    }).map(function(x){ return x.key; });
     state.pos = 0;
     if(!state.queue.length || Q.every(function(x){ return filled(x.key); })){ finish(receiptLine()); return; }
     state.step = 'ask';
@@ -777,6 +790,8 @@
       case 'vehicle': v = parseVehicle(text) || cleanPlace(text); break;
       case 'time':    v = parseTime(text) || cleanPlace(text); break;
       case 'pay':     v = parsePay(text) || cleanPlace(text); break;
+      case 'from_detail': v = cleanPlace(text); break;
+      case 'to_detail':   v = cleanPlace(text); break;
       case 'phone':   v = parsePhone(text); break;
     }
     return v || '';
@@ -796,6 +811,8 @@
     if(k === 'phone')      return '의뢰자 번호 ' + v + ', 맞으시죠?';
     if(k === 'from_phone') return '출발지 번호 ' + v + ', 맞으시죠?';
     if(k === 'to_phone')   return '도착지 번호 ' + v + ', 맞으시죠?';
+    if(k === 'from_detail')return '출발지 ' + (state.data.from||'') + ' ' + v + ', 맞으시죠?';
+    if(k === 'to_detail')  return '도착지 ' + (state.data.to||'') + ' ' + v + ', 맞으시죠?';
     if(k === 'items')      return '짐은 ' + v + ', 맞으시죠?';
     if(k === 'vehicle')    return '차량은 ' + v + '으로 하겠습니다.';
     if(k === 'time')       return v + ' 접수로 하겠습니다.';
