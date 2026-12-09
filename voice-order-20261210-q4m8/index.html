@@ -389,15 +389,14 @@
     {key:'from_detail',q:'출발지 어느 동, 어느 건물이세요?',          hint:'층이나 호수도 같이요.'},
     {key:'to',         q:'도착지 주소를 알려 주세요.',            hint:'예) 일산 장항동 123'},
     {key:'to_detail',  q:'도착지 어느 동, 어느 건물이세요?',          hint:'층이나 호수도 같이요.'},
-    {key:'phone',      q:'지금 주문하시는 분 전화번호를 알려 주세요.', hint:'예) 공일공 1234 5678'},
-    {key:'from_phone', q:'출발지 전화번호도 같으세요?', hint:'다르면 그 번호로요.'},
-    {key:'to_phone',   q:'도착지 전화번호도 아시면 알려 주세요. 모르시면 상담원에게 말씀해 주세요.',            hint:'모르시면 넘어가셔도 됩니다.'},
+    {key:'from_phone', q:'출발지 전화번호를 알려 주세요.', hint:'보내시는 분 번호예요.'},
+    {key:'to_phone',   q:'도착지 전화번호를 알려 주세요.', hint:'받으시는 분 번호예요.'},
     {key:'items',      q:'보내실 물건은 무엇인가요?',             hint:'예) 냉장고 하나, 박스 세 개'},
     {key:'vehicle',    q:'차량은 어떻게 하면 될까요?',               hint:'모르시면 제가 맞춰 드립니다.'},
     {key:'time',       q:'언제 보내실 건가요? 바로 하셔도 됩니다.',               hint:'바로 하셔도 됩니다.'}
   ];
   // 꼭 있어야 넘어가는 칸. 나머지는 상담원이 확인한다.
-  var REQUIRED = ['from','to','phone','from_phone'];
+  var REQUIRED = ['from','to','from_phone','to_phone'];
   var PAY_CHOICES = ['현장결제','선불','카드'];
 
   var state = {
@@ -428,14 +427,17 @@
   function speak(text, onend){
     text = forSpeech(text);
     if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 50); return; }
+    // 내가 말하기 전에는 듣기를 멈춘다 (내 목소리를 손님 말로 알아듣지 않게)
     try{
+      if(state.listening){ recStopping = true; clearRecTimer(); if(rec) rec.stop(); state.listening = false; }
+      state.aiSpeaking = true; setMic(false);
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
       if(voices[0]) u.voice = voices[0];
-      if(onend){ u.onend = onend; u.onerror = onend; }
+      u.onend = u.onerror = function(){ state.aiSpeaking = false; setMic(false); if(onend) onend(); };
       speechSynthesis.speak(u);
-    }catch(e){ if(onend) setTimeout(onend, 50); }
+    }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
   /* ── 말 풀어내기(규칙) ─────────────────────── */
@@ -778,7 +780,8 @@
 
   function setMic(on){
     var b = $('mic');
-    if(on) b.classList.add('listening'); else b.classList.remove('listening');
+    var lit = on || (state.wantMic && !state.aiSpeaking);
+    if(lit) b.classList.add('listening'); else b.classList.remove('listening');
     b.classList.toggle('dim', !canVoice);
   }
 
@@ -826,6 +829,7 @@
     });
   }
   function showReceipt(){
+    state.wantMic = false; state.listening = false; setMic(false);
     var d = state.data, no = '';
     var n = new Date();
     function p2(v){ return (v<10?'0':'')+v; }
@@ -961,7 +965,7 @@
       case 'time':    v = parseTime(text) || cleanPlace(text); break;
       case 'pay':     v = parsePay(text) || cleanPlace(text); break;
       case 'from_detail': v = cleanPlace(text); break;
-      case 'from_phone': v = parsePhone(text) || (/같/.test(text) ? state.data.phone : ''); break;
+      case 'from_phone': v = parsePhone(text) || (/같/.test(text) ? '문자 발신번호와 같음' : ''); break;
       case 'to_detail':   v = cleanPlace(text); break;
       case 'phone':   v = parsePhone(text); break;
     }
@@ -1003,8 +1007,13 @@
   function setBusy(on){
     state.busy = on;
     $('thinking').hidden = !on;
-    $('mic').classList.toggle('dim', on || !canVoice);
+    $('mic').classList.toggle('dim', !canVoice);
     $('ok').disabled = on;
+    // 내가 생각하는 동안에도 마이크는 켜 둔다
+    if(on && canVoice && state.wantMic && !state.listening && !state.aiSpeaking){
+      recDone = false; recStopping = false;
+      setTimeout(function(){ if(state.busy && !state.aiSpeaking && !state.listening) startRec(''); }, 50);
+    }
   }
 
   function aiTurn(){
@@ -1375,6 +1384,7 @@
       return;
     }
     recDone = false; recStopping = false; recRestart = 0; silentRestart = 0;
+    state.wantMic = true;
     startRec('');
   }
 
@@ -1391,7 +1401,7 @@
     L.push('도착: ' + spot(d.to, d.to_detail) + (d.to_phone ? '' : ' / 전화 ' + CHK));
     if(d.from_phone) L.push('출발지 전화: ' + d.from_phone);
     if(d.to_phone)   L.push('도착지 전화: ' + d.to_phone);
-    L.push('의뢰자 전화: ' + (d.phone || CHK));
+    L.push('의뢰자 전화: 문자 발신번호');
     L.push('짐: ' + (d.items || CHK));
     L.push('차량: ' + (d.vehicle || CHK));
     L.push('접수시간: ' + (d.time || '바로 접수'));
