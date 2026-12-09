@@ -546,7 +546,7 @@
     $('prog').hidden = (step !== 'ask');
     if(step === 'start'){
       if(state.greeted){
-        $('q').textContent = '출발지와 도착지 주소를 알려 주세요.';
+        $('q').textContent = '출발지 주소를 알려 주세요.';
         $('hint').hidden = false;
         $('hint').textContent = '예) 홍제동에서 일산까지 냉장고 하나, 내일 아침';
       } else {
@@ -720,7 +720,7 @@
     var lines = [
       '안녕하세요. 신화8080입니다.',
       '말로 편하게 주문하실 수 있어요.',
-      '출발지하고 도착지 주소를 알려 주세요.'
+      '먼저 출발지 주소를 알려 주세요.'
     ];
     function step(i){
       if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
