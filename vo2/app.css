@@ -182,9 +182,8 @@
 #vo-app .mic{width:140px;height:140px}
 }
 
-#ctt_con{width:auto !important;max-width:100% !important;padding:0 !important;background:#f0ede8}
-#ctt{max-width:100% !important}
-#vo-app{margin:0 auto;max-width:760px;background:#f0ede8}
+/* 사이트 기본 본문 틀(다른 내용 페이지와 같은 970px 가운데 정렬) 안에 들어가게 */
+#ctt_con{width:auto !important;max-width:970px !important;margin:0 auto !important;padding:20px 0 !important;box-sizing:border-box}
+#vo-app{margin:0 auto;max-width:100%;background:#f0ede8}
 #vo-app .top{border-radius:0}
-#ctt > header{max-width:760px;margin:0 auto}
-@media (max-width:800px){#ctt > header{padding:0 14px}}
+@media (max-width:980px){#ctt_con{padding:16px 10px !important}}
