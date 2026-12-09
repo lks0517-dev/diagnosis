@@ -307,7 +307,13 @@
     loadVoices();
     try{ speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
   }
+  // 화면에는 8080으로 쓰고, 소리로는 '팔공팔공'이라고 읽는다
+  function forSpeech(t){
+    return String(t || '').replace(/8080/g, '팔공팔공');
+  }
+
   function speak(text, onend){
+    text = forSpeech(text);
     if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 300); return; }
     try{
       speechSynthesis.cancel();
@@ -710,19 +716,31 @@
   var greetTimer = null;
   function greet(){
     if(greetTimer){ clearTimeout(greetTimer); greetTimer = null; }
-    speak('안녕하세요, 신화8080입니다. 말로 편하게 주문하실 수 있어요.');
-    greetTimer = setTimeout(function(){
-      if(state.step !== 'start' || state.msgs.length) return;
-      state.greeted = true;
-      render();
-      // 인사·첫 질문이 끝나면 마이크를 저절로 켠다
-      speak('어디서 어디로 옮기실 건가요?', function(){
+    // 한 문장씩, 끝나고 한 박자 쉬었다가 다음 말을 한다
+    var lines = [
+      '안녕하세요. 신화8080입니다.',
+      '말로 편하게 주문하실 수 있어요.',
+      '어디서 어디로 옮기실 건가요? 출발지하고 도착지 주소를 알려 주세요.'
+    ];
+    function step(i){
+      if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
+      if(i >= lines.length){
+        startListen();
+        return;
+      }
+      if(i === 2){
+        if(state.step !== 'start') return;
+        state.greeted = true;
+        render();
+      }
+      speak(lines[i], function(){
         setTimeout(function(){
-          if(state.listening || state.busy || state.step === 'confirm') return;
-          startListen();
-        }, 350);
+          if(state.busy || state.step === 'confirm') return;
+          step(i + 1);
+        }, i === 2 ? 400 : 900);                // 말 사이에 한 박자
       });
-    }, 4200);
+    }
+    step(0);
   }
 
   function isDoneWord(t){
