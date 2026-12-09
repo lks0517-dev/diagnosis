@@ -2,7 +2,7 @@
    이 파일 하나만 고치면 이 배너를 불러다 쓰는 모든 사이트가 동시에 바뀝니다.
    사용법(사이트 배너 「내용」에 한 줄):
    <script src="https://lks0517-dev.github.io/diagnosis/banner-preview/banner.js"></script>
-   ※ 크기: PC는 홈의 무료 진단 배너와 같게(테두리 6px, 안여백 15/24, 제목 21px, 설명 13px, 단추 176x45),
+   ※ 크기: PC는 홈의 무료 진단 배너와 같게(테두리 6px, 안여백 15/24, 제목 21px, 설명 13px, 단추 161.27x44.5=아래 배너 단추와 같은 폭),
           520px 이하는 1599 휴대폰 배너(무료 진단)와 같은 결로 작게(테두리 3px, 안여백 5/10, 제목 12.5px, 설명 10px)
 */
 (function () {
@@ -42,7 +42,7 @@
             '</span>' +
           '</span>' +
         '</span>' +
-        '<span class="vo-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:176px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
+        '<span class="vo-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:161.27px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
       '</a>' +
     '</div>' +
     '<style>' +
@@ -56,9 +56,9 @@
       '.vo-texts{display:contents !important}' +
       '.vo-title{display:block !important;flex:0 0 100% !important;padding:0 0 5px !important;font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important;word-break:keep-all !important}' +
       '.vo-descrow{display:contents !important}' +
-      '.vo-desc{display:block !important;flex:1 1 auto !important;min-width:0 !important;font-size:10px !important;line-height:1.25 !important;letter-spacing:-0.1px !important;word-break:keep-all !important}' +
-      '.vo-badge{display:inline-block !important;flex:0 0 auto !important;margin-left:8px !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
-      '.vo-btn{display:inline-block !important;flex:0 0 auto !important;margin:0 0 0 8px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
+      '.vo-desc{display:block !important;flex:0 1 auto !important;min-width:0 !important;font-size:10px !important;line-height:1.25 !important;letter-spacing:-0.1px !important;word-break:keep-all !important}' +
+      '.vo-badge{display:inline-block !important;flex:0 0 auto !important;margin-left:6px !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
+      '.vo-btn{display:inline-block !important;flex:0 0 auto !important;margin:0 0 0 auto !important;min-width:98.5px !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
     '}' +
     '</style>';
 
