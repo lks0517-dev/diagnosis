@@ -22,13 +22,13 @@
     btnColor: '#0B2A55'
   };
 
-  var phoneSvg = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg>';
+  var micSvg = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M12 3.4a3.4 3.4 0 0 0-3.4 3.4v5.1a3.4 3.4 0 0 0 6.8 0V6.8A3.4 3.4 0 0 0 12 3.4z"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.9V21"/><path d="M8.6 21h6.8"/></svg>';
 
   var html =
     '<div style="width:100%;box-sizing:border-box;margin:10px 0 0;">' +
     '<a href="' + CFG.href + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + CFG.border + ';border-radius:10px;background-color:' + CFG.bg1 + ';background-image:linear-gradient(100deg,' + CFG.bg1 + ' 0%,' + CFG.bg2 + ' 45%,' + CFG.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
       '<span style="display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:240px;">' +
-        '<span style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' + CFG.border + ';text-align:center;line-height:44px;">' + phoneSvg + '</span>' +
+        '<span style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' + CFG.border + ';text-align:center;line-height:44px;">' + micSvg + '</span>' +
         '<span style="display:block;min-width:0;">' +
           '<span style="display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#ffffff;">' + CFG.title + '</span>' +
           '<span style="display:block;margin-top:5px;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + ' <strong style="color:' + CFG.badgeColor + ';font-weight:700;">' + CFG.badge + '</strong></span>' +
