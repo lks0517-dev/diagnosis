@@ -36,7 +36,10 @@
           '<span class="vo-icon" style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' + CFG.iconBg + ';text-align:center;line-height:44px;">' + micSvg + '</span>' +
           '<span class="vo-texts" style="display:block;min-width:0;">' +
             '<span class="vo-title" style="display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#ffffff;">' + CFG.title + '</span>' +
-            '<span class="vo-desc" style="display:block;margin-top:5px;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + ' <strong style="color:' + CFG.badgeColor + ';font-weight:700;">' + CFG.badge + '</strong></span>' +
+            '<span class="vo-descrow" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;">' +
+              '<span class="vo-desc" style="display:block;min-width:0;font-size:13px;line-height:1.5;color:' + CFG.descColor + ';">' + CFG.desc + '</span>' +
+              '<strong class="vo-badge" style="flex:0 0 auto;font-size:13px;font-weight:700;line-height:1.5;color:' + CFG.badgeColor + ';white-space:nowrap;">' + CFG.badge + '</strong>' +
+            '</span>' +
           '</span>' +
         '</span>' +
         '<span class="vo-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:176px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + CFG.btnBg + ';color:' + CFG.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + CFG.btn + '</span>' +
@@ -48,7 +51,9 @@
       '.vo-a{display:block !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important}' +
       '.vo-left{display:flex !important;align-items:center !important;gap:8px !important;flex:none !important;min-width:0 !important}' +
       '.vo-title{font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important}' +
-      '.vo-desc{display:block !important;margin-top:5px !important;font-size:10px !important;line-height:1.3 !important}' +
+      '.vo-descrow{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:8px !important;margin-top:5px !important}' +
+      '.vo-desc{display:block !important;font-size:10px !important;line-height:1.25 !important;word-break:keep-all !important}' +
+      '.vo-badge{display:inline-block !important;flex:0 0 auto !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
       '.vo-btn{display:inline-block !important;margin-top:6px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
     '}' +
     '</style>';
