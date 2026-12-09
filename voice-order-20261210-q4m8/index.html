@@ -1590,6 +1590,16 @@
     drawSound();
   };
 
+  /* 필수 표시 모양 미리보기 (?r=1~4) */
+  (function(){
+    var m = (location.search.match(/[?&]r=(\d)/) || [])[1];
+    if(!m) return;
+    var mkV = {'1':'*','2':'✱','3':'★','4':'✷'}[m] || '*';
+    var els = document.querySelectorAll('.field label .req');
+    for(var i=0;i<els.length;i++) els[i].textContent = mkV;
+    if(m === '3' || m === '4'){ for(var j=0;j<els.length;j++) els[j].style.fontSize = '13px'; }
+  })();
+
   /* 시작 */
   syncForm();
   render();
