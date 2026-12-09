@@ -30,7 +30,7 @@
     + '<path d="M12 17.9V21"/><path d="M8.6 21h6.8"/></svg>';
 
   var html =
-    '<div class="vo-wrap" style="width:100%;box-sizing:border-box;margin:10px 0 0;">' +
+    '<div class="vo-wrap" style="width:100%;box-sizing:border-box;margin:0;">' +
       '<a class="vo-a" href="' + CFG.href + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + CFG.border + ';border-radius:10px;background-color:' + CFG.bg1 + ';background-image:linear-gradient(100deg,' + CFG.bg1 + ' 0%,' + CFG.bg2 + ' 45%,' + CFG.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
         '<span class="vo-left" style="display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:240px;">' +
           '<span class="vo-icon" style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' + CFG.iconBg + ';text-align:center;line-height:44px;">' + micSvg + '</span>' +
