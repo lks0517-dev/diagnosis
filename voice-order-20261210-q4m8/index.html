@@ -929,8 +929,8 @@
   }
 
   /* ── 음성인식 ────────────────────────────────
-     쉬는 틈을 넉넉히 준다. 말이 끊기면 2.5초 기다렸다가 그제서야 답이 끝난 것으로 본다.
-     듣는 동안 마이크를 한 번 더 누르면 바로 끝낸다. */
+     말이 끊겨도 4.5초는 기다린다. 휴대폰이 스스로 인식을 끊으면 이어서 다시 듣는다.
+     다 말씀하셨으면 마이크를 한 번 더 누르면 바로 끝난다. */
   var rec = null;
   var recFinal = '', recInterim = '', recTimer = null, recDone = false;
   var recStopping = false, recRestart = 0;
@@ -942,9 +942,69 @@
   function armRecTimer(ms){
     clearRecTimer();
     recTimer = setTimeout(function(){
-      recStopping = true;      // 우리가 끝낸 것 — 이때만 답이 끝난 것으로 본다
+      recStopping = true;
       try{ if(rec) rec.stop(); }catch(e){}
     }, ms || SILENCE_MS);
+  }
+
+  function recOnStart(){
+    state.listening = true; setMic(true);
+    $('miccap').textContent = '듣고 있어요… (다 말씀하시면 마이크를 한 번 더 눌러 주세요)';
+  }
+  function recOnResult(ev){
+    var interim = '', fin = '';
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r = ev.results[i];
+      if(r.isFinal) fin += r[0].transcript;
+      else interim += r[0].transcript;
+    }
+    if(fin) recFinal += fin;
+    recInterim = interim;
+    var shown = (recFinal + ' ' + interim).replace(/\s+/g,' ').trim();
+    if(shown) showHeard(shown);
+    armRecTimer();
+  }
+  function recOnError(ev){
+    clearRecTimer(); recStopping = true;
+    state.listening = false; setMic(false);
+    if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
+      $('hint').hidden = false;
+      $('hint').textContent = '마이크 사용이 막혀 있습니다. 주소창 옆 자물쇠에서 마이크를 허용하시거나, 아래 칸에 적어 주세요.';
+    } else if(ev.error === 'no-speech'){
+      $('hint').hidden = false;
+      $('hint').textContent = '잘 못 들었어요. 마이크를 한 번 더 눌러 주세요.';
+    }
+  }
+  function recOnEnd(){
+    clearRecTimer();
+    var text = (recFinal + ' ' + recInterim).replace(/\s+/g,' ').trim();
+    // 휴대폰이 스스로 끊은 경우 → 말이 남아 있으면 이어서 다시 듣는다
+    if(!recStopping && text && recRestart < 4){
+      recRestart++;
+      setTimeout(function(){ startRec(text); }, 200);
+      return;
+    }
+    state.listening = false; setMic(false);
+    recFinal = ''; recInterim = '';
+    if(text && !recDone){ recDone = true; handleUtterance(text); return; }
+    if(!text && !recDone){
+      $('hint').hidden = false;
+      $('hint').textContent = '잘 못 들었어요. 마이크를 한 번 더 눌러 주세요.';
+    }
+  }
+  function startRec(prefix){
+    try{ rec = new SR(); }catch(e){ return; }
+    rec.lang = 'ko-KR';
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.maxAlternatives = 1;
+    recFinal = prefix || ''; recInterim = '';
+    rec.onstart = recOnStart;
+    rec.onresult = recOnResult;
+    rec.onerror = recOnError;
+    rec.onend = recOnEnd;
+    try{ rec.start(); }catch(e){ state.listening = false; setMic(false); return; }
+    armRecTimer(prefix ? SILENCE_MS : 9000);
   }
 
   function startListen(){
@@ -957,103 +1017,14 @@
       return;
     }
     if(state.listening){
-      // 한 번 더 누르면 말을 끝낸 것으로 본다
       clearRecTimer();
       recStopping = true;
       try{ rec.stop(); }catch(e){}
       return;
     }
     if(state.step === 'confirm') return;
-
-    try{ rec = new SR(); }catch(e){ return; }
-    rec.lang = 'ko-KR';
-    rec.interimResults = true;
-    rec.continuous = true;
-    rec.maxAlternatives = 1;
-    recFinal = ''; recInterim = ''; recDone = false;
-    recStopping = false; recRestart = 0;
-
-    rec.onstart = function(){
-      state.listening = true; setMic(true);
-      $('miccap').textContent = '듣고 있어요… (다 말씀하시면 잠시 뒤 끝나요)';
-    };
-    rec.onresult = function(ev){
-      var interim = '', fin = '';
-      for(var i=ev.resultIndex;i<ev.results.length;i++){
-        var r = ev.results[i];
-        if(r.isFinal) fin += r[0].transcript;
-        else interim += r[0].transcript;
-      }
-      if(fin) recFinal += fin;
-      recInterim = interim;
-      var shown = (recFinal + ' ' + interim).replace(/\s+/g,' ').trim();
-      if(shown) showHeard(shown);
-      armRecTimer();            // 말이 이어지는 동안은 계속 기다린다
-    };
-    rec.onerror = function(ev){
-      state.listening = false; setMic(false); clearRecTimer();
-      recStopping = true;
-      if(ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
-        $('hint').hidden = false;
-        $('hint').textContent = '마이크 사용이 막혀 있습니다. 주소창 옆 자물쇠에서 마이크를 허용하시거나, 아래 칸에 적어 주세요.';
-      } else if(ev.error === 'no-speech'){
-        $('hint').hidden = false;
-        $('hint').textContent = '잘 못 들었어요. 마이크를 한 번 더 눌러 주세요.';
-      }
-    };
-    rec.onend = function(){
-      clearRecTimer();
-      var text = (recFinal + ' ' + recInterim).replace(/\s+/g,' ').trim();
-      // 휴대폰이 스스로 인식을 끊은 경우: 아직 우리가 끝낸 게 아니면 다시 이어서 듣는다
-      if(!recStopping && recRestart < 6){
-        recRestart++;
-        recFinal = text; recInterim = '';
-        state.listening = false;
-        setTimeout(function(){
-          try{
-            rec = new SR(); rec.lang='ko-KR'; rec.interimResults=true;
-            rec.continuous=true; rec.maxAlternatives=1;
-            rec.onstart = function(){ state.listening = true; setMic(true);
-              $('miccap').textContent = '듣고 있어요… (다 말씀하시면 잠시 뒤 끝나요)'; };
-            rec.onresult = function(ev){
-              var interim='', fin='';
-              for(var i=ev.resultIndex;i<ev.results.length;i++){
-                var r=ev.results[i];
-                if(r.isFinal) fin += r[0].transcript; else interim += r[0].transcript;
-              }
-              if(fin) recFinal += fin;
-              recInterim = interim;
-              var shown = (recFinal + ' ' + interim).replace(/\s+/g,' ').trim();
-              if(shown) showHeard(shown);
-              armRecTimer();
-            };
-            rec.onerror = function(ev){
-              state.listening=false; setMic(false); clearRecTimer(); recStopping=true;
-              if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
-                $('hint').hidden=false;
-                $('hint').textContent='마이크 사용이 막혀 있습니다. 아래 칸에 적어 주세요.';
-              }
-            };
-            rec.onend = rec.onend;
-            rec.start();
-            armRecTimer();
-          }catch(e){
-            state.listening=false; setMic(false);
-            var t=(recFinal||'').trim();
-            recFinal=''; recInterim='';
-            if(t && !recDone){ recDone=true; handleUtterance(t); }
-          }
-        }, 250);
-        return;
-      }
-      state.listening = false; setMic(false);
-      recFinal = ''; recInterim = '';
-      if(!text || recDone) return;
-      recDone = true;
-      handleUtterance(text);
-    };
-    try{ rec.start(); }catch(e){ state.listening = false; setMic(false); }
-    armRecTimer(9000);           // 아예 말이 없을 때를 대비한 첫 시간
+    recDone = false; recStopping = false; recRestart = 0;
+    startRec('');
   }
 
   /* ── 접수 내용 보내기 ──────────────────────── */
