@@ -327,7 +327,6 @@
       <div class="cfrow"><label for="cf_vehicle">차량</label><input id="cf_vehicle" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_time">시간</label><input id="cf_time" type="text" autocomplete="off" /></div>
       <div class="cfrow"><label for="cf_pay">결제</label><input id="cf_pay" type="text" autocomplete="off" /></div>
-      <div class="cfrow"><label for="cf_phone">연락처</label><input id="cf_phone" type="tel" inputmode="tel" autocomplete="off" /></div>
       <div class="cfbtns">
         <button class="btn btn-green" id="cf_go" type="button">이 내용으로 보내기</button>
         <button class="btn btn-gray" id="cf_back" type="button">돌아가서 더 고치기</button>
@@ -1446,7 +1445,7 @@
   }
 
   /* ── 보내기 전 마지막 확인 (여기서도 고칠 수 있다) ── */
-  var CID = {from:'cf_from', from_detail:'cf_from_detail', to:'cf_to', to_detail:'cf_to_detail', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay', phone:'cf_phone'};
+  var CID = {from:'cf_from', from_detail:'cf_from_detail', to:'cf_to', to_detail:'cf_to_detail', items:'cf_items', vehicle:'cf_vehicle', time:'cf_time', pay:'cf_pay'}};
 
   function openConfirm(){
     var miss = REQUIRED.filter(function(k){ return !filled(k); });
@@ -1530,9 +1529,16 @@
 
   $('cf_back').onclick = closeConfirm;
   $('cf_go').onclick = function(){
-    if(!filled('from') || !filled('to')){
+    var miss = REQUIRED.filter(function(k){ return !filled(k); });
+    if(miss.length){
+      $('confirmpanel').hidden = true;
+      var line = '죄송합니다. ' + miss.map(function(k){ return REQ_NAME[k]; }).join(', ') + '가 없으면 접수가 안 됩니다.';
       $('warn').hidden = false;
-      $('warn').textContent = '출발지와 도착지는 꼭 적어 주세요.';
+      $('warn').textContent = line;
+      var f = $(FID[miss[0]]);
+      try{ if(f) f.focus(); }catch(e){}
+      scrollToEl($('formCard'));
+      speak(line + ' 말씀해 주세요.');
       return;
     }
     $('confirmpanel').hidden = true;
