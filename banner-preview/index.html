@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>1599-3963 배너 시안 (말로 주문 위 · 무료 진단 아래)</title>
+<title>말로 주문 배너 — 세 가지 시안</title>
 <style>
   body{margin:0;padding:18px;background:#f0ede8;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif}
   .wrap{max-width:980px;margin:0 auto}
-  .cap{font-size:13px;color:#5b6470;font-weight:700;letter-spacing:.05em;margin:20px 0 8px}
+  .cap{font-size:14px;color:#0B2A55;font-weight:800;letter-spacing:.03em;margin:22px 0 8px}
+  .cap small{display:block;font-weight:400;color:#5b6470;font-size:12.5px;letter-spacing:0;margin-top:3px}
   .box{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:12px}
   .b{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid;border-radius:10px;color:#fff;text-decoration:none;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;margin:0 0 12px}
   .b:last-child{margin-bottom:0}
@@ -16,23 +17,47 @@
   .b .t1{display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#fff}
   .b .t2{display:block;margin-top:5px;font-size:13px;line-height:1.5}
   .b .go{display:inline-block;flex:0 0 auto;padding:11px 20px;border-radius:24px;font-size:15px;font-weight:800;white-space:nowrap}
-  .voice{border-color:#03C75A;background:linear-gradient(100deg,#0E3B2A 0%,#125A3C 58%,#0F7A4B 100%)}
-  .voice .ic{background:#03C75A}
-  .voice .t2{color:#C8EFD9}
-  .voice .go{background:#03C75A;color:#fff}
-  .diag{border-color:#FFD400;background:linear-gradient(100deg,#0B2A55 0%,#12467F 58%,#1C63AE 100%)}
-  .diag .t2{color:#CFE2FA}
-  .diag .go{background:#FFD84D;color:#0B2A55}
+
+  /* A: 남색 + 노랑 (위 무료 진단 배너와 한 세트) */
+  .A{border-color:#FFD400;background:linear-gradient(100deg,#0B2A55 0%,#12467F 58%,#1C63AE 100%)}
+  .A .ic{background:#FFD84D}
+  .A .ic svg{stroke:#0B2A55}
+  .A .t2{color:#CFE2FA}
+  .A .go{background:#FFD84D;color:#0B2A55}
+
+  /* B: 남색 → 초록 두 색 */
+  .B{border-color:#03C75A;background:linear-gradient(100deg,#0B2A55 0%,#0E4A63 45%,#0F7A4B 100%)}
+  .B .ic{background:#03C75A}
+  .B .t2{color:#C8EFD9}
+  .B .go{background:#FFD84D;color:#0B2A55}
+
+  /* C: 차량 사진 + 노랑 */
+  .C{border-color:#FFD400;background-color:#0B2A55;background-image:linear-gradient(90deg,rgba(8,26,48,.94) 0%,rgba(11,42,85,.86) 38%,rgba(11,42,85,.25) 72%,rgba(11,42,85,.10) 100%),url("truck.jpg");background-size:cover;background-position:center 62%}
+  .C .ic{background:#FFD84D}
+  .C .ic svg{stroke:#0B2A55}
+  .C .t2{color:#DDE9F7}
+  .C .go{background:#FFD84D;color:#0B2A55}
+  @media (max-width:520px){.C{background-image:linear-gradient(90deg,rgba(8,26,48,.95) 0%,rgba(11,42,85,.80) 100%),url("truck.jpg")}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="cap">1599-3963 홈 — 이 순서로 넣습니다</p>
+  <p class="cap">A. 위 배너와 똑같은 남색 · 노란 단추<small>두 배너가 한 세트로 보입니다. 전화 아이콘으로 구분합니다.</small></p>
   <div class="box">
+    <a class="b A" href="https://lks0517-dev.github.io/diagnosis/vo2/">
+      <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0B2A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
+      <span class="tx">
+        <span class="t1">전화 기다리지 마시고, 말로 주문하세요</span>
+        <span class="t2">출발지와 도착지만 말씀하시면 접수까지 한 번에 끝납니다. <strong style="color:#FFD84D;font-weight:700;">24시간 접수</strong></span>
+      </span>
+      <span class="go">말로 주문하기 →</span>
+    </a>
+  </div>
 
-    <!-- ▼ ① 말로 주문 (위) : 이 부분이 새로 들어갑니다 ▼ -->
-    <a class="b voice" href="https://lks0517-dev.github.io/diagnosis/vo2/" target="_self">
+  <p class="cap">B. 남색에서 초록으로 넘어가는 두 색<small>한 배너 안에서 색이 두 가지로 갑니다. 단추는 노랑.</small></p>
+  <div class="box">
+    <a class="b B" href="https://lks0517-dev.github.io/diagnosis/vo2/">
       <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
       <span class="tx">
         <span class="t1">전화 기다리지 마시고, 말로 주문하세요</span>
@@ -40,35 +65,29 @@
       </span>
       <span class="go">말로 주문하기 →</span>
     </a>
-    <!-- ▲ ① 끝 ▲ -->
-
-    <!-- ② 무료 진단 (아래) : 지금 있던 배너가 이 자리로 내려옵니다 -->
-    <a class="b diag" href="https://www.1599-3963.com/bbs/content.php?co_id=diagnosis" target="_self">
-      <span class="tx">
-        <span class="t1">챗GPT에 우리 가게 이름을 물어보면 나올까요?</span>
-        <span class="t2">저희가 대신 물어봐 드리고, 결과를 이메일로 알려 드립니다. <strong style="color:#FFD84D;font-weight:700;">돈은 안 받습니다.</strong></span>
-      </span>
-      <span class="go">무료로 결과 보기 →</span>
-    </a>
-
   </div>
 
-  <p class="cap">휴대폰 화면에서 (폭이 좁을 때)</p>
+  <p class="cap">C. 우리 차 사진을 깔고 왼쪽을 어둡게<small>단색이 아니고 사진이 보입니다. 글씨는 왼쪽에만.</small></p>
+  <div class="box">
+    <a class="b C" href="https://lks0517-dev.github.io/diagnosis/vo2/">
+      <span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0B2A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
+      <span class="tx">
+        <span class="t1">전화 기다리지 마시고, 말로 주문하세요</span>
+        <span class="t2">출발지와 도착지만 말씀하시면 접수까지 한 번에 끝납니다. <strong style="color:#FFD84D;font-weight:700;">24시간 접수</strong></span>
+      </span>
+      <span class="go">말로 주문하기 →</span>
+    </a>
+  </div>
+
+  <p class="cap">휴대폰에서는 이렇게 보입니다 (A 기준)</p>
   <div class="box" style="max-width:380px">
-    <a class="b voice" href="#" style="padding:14px 16px">
-      <span class="ic" style="width:38px;height:38px;line-height:38px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
+    <a class="b A" href="#" style="padding:14px 16px">
+      <span class="ic" style="width:38px;height:38px;line-height:38px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0B2A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.2l1.5 3.9-1.9 1.3a11.6 11.6 0 0 0 5.6 5.6l1.3-1.9 3.9 1.5v2.2c0 1.2-1 2.2-2.2 2.2A15.6 15.6 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2z"/></svg></span>
       <span class="tx" style="flex:1 1 180px;min-width:150px">
         <span class="t1" style="font-size:17px">말로 주문하세요</span>
         <span class="t2" style="font-size:12px">출발지·도착지만 말씀하시면 됩니다</span>
       </span>
       <span class="go" style="padding:9px 14px;font-size:13px">주문하기 →</span>
-    </a>
-    <a class="b diag" href="#" style="padding:14px 16px">
-      <span class="tx" style="flex:1 1 180px;min-width:150px">
-        <span class="t1" style="font-size:17px">챗GPT에 우리 가게가 나올까요?</span>
-        <span class="t2" style="font-size:12px">무료로 결과 보기</span>
-      </span>
-      <span class="go" style="padding:9px 14px;font-size:13px">보기 →</span>
     </a>
   </div>
 
