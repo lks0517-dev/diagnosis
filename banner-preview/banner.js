@@ -9,7 +9,7 @@
   var CFG = {
     href: 'https://www.1599-3963.com/bbs/content.php?co_id=voice',
     title: 'AI 시대, 말로 주문하세요',
-    desc: '출발지와 도착지만 말씀하시면 접수까지 한 번에 끝납니다.',
+    desc: '출발지와 도착지만 말씀하시면 접수 한 번에 끝납니다.',
     badge: '24시간 접수',
     btn: '말로 주문하기 →',
     border: '#03C75A',
@@ -47,8 +47,6 @@
       '.vo-wrap{margin:5px 0 !important}' +
       '.vo-a{display:block !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important}' +
       '.vo-left{display:flex !important;align-items:center !important;gap:8px !important;flex:none !important;min-width:0 !important}' +
-      '.vo-icon{width:26px !important;height:26px !important;line-height:26px !important}' +
-      '.vo-icon svg{width:15px !important;height:15px !important}' +
       '.vo-title{font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important}' +
       '.vo-desc{display:block !important;margin-top:5px !important;font-size:10px !important;line-height:1.3 !important}' +
       '.vo-btn{display:inline-block !important;margin-top:6px !important;min-width:0 !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
