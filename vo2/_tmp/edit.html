@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>voice 본문 변환</title>
+<style>
+body{font:14px/1.5 "Malgun Gothic",sans-serif;margin:16px}
+textarea{width:100%;height:240px;font:12px/1.45 Consolas,monospace}
+button{font-size:16px;padding:10px 18px;margin:8px 0}
+pre{background:#f4f4f4;padding:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<p>① 원문 붙여넣기 → ② 변환 → ③ 결과 전체 선택·복사</p>
+<textarea id="src" placeholder="여기에 원문을 붙여넣으세요"></textarea>
+<button id="go" type="button">② 변환하기</button>
+<textarea id="out" placeholder="변환 결과"></textarea>
+<pre id="rep">-</pre>
+<script>
+var OLD = '전화 주문처럼 말씀하시면, 접수까지 한 번에 정리합니다.';
+var NEW = '출발지와 도착지만 말씀하시면 접수 한 번에 끝납니다.';
+function hash(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h*0x01000193)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
+function cnt(s,t){var n=0,p=0;while((p=s.indexOf(t,p))!==-1){n++;p+=t.length;}return n;}
+document.getElementById('go').addEventListener('click',function(){
+  var v=document.getElementById('src').value;
+  var rep=[];
+  var cOld=cnt(v,OLD), cNew=cnt(v,NEW), cJs=cnt(v,'vo2/app.js'), cFare=cnt(v,'요금이 궁금하시면');
+  rep.push('원문길이='+v.length+' hash='+hash(v));
+  rep.push('옛 부제 문장 발견='+cOld+' / 새 부제 이미 있음='+cNew+' / app.js 줄='+cJs+' / 요금조회 문구='+cFare);
+  if(cOld!==1){rep.push('!! 중단: 옛 부제 문장이 정확히 1개가 아닙니다.');document.getElementById('rep').textContent=rep.join('\n');return;}
+  var a=v.replace(OLD,NEW);
+  var m=a.match(/<a[^>]*id="fare"[^>]*>[\s\S]*?<\/a>/);
+  if(!m){rep.push('!! 중단: 요금 조회 링크(a#fare)를 찾지 못했습니다.');document.getElementById('rep').textContent=rep.join('\n');return;}
+  rep.push('지울 링크='+m[0]);
+  var b=a.replace(m[0],'');
+  rep.push('결과길이='+b.length+' hash='+hash(b));
+  rep.push('확인: 새 부제='+cnt(b,NEW)+' / 옛 부제='+cnt(b,OLD)+' / 요금조회='+cnt(b,'요금이 궁금하시면')+' / app.js='+cnt(b,'vo2/app.js'));
+  rep.push('앞부분='+JSON.stringify(b.slice(0,80)));
+  rep.push('뒷부분='+JSON.stringify(b.slice(-120)));
+  document.getElementById('out').value=b;
+  document.getElementById('rep').textContent=rep.join('\n');
+});
+</script>
+</body>
+</html>
