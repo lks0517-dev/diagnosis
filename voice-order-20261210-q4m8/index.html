@@ -721,8 +721,8 @@
       speak('네, 접수해 드리겠습니다.', function(){ setTimeout(submitNow, 200); });
       return;
     }
-    speak('접수 내용을 한 번 봐 주시고, 이대로면 화면의 접수하기를 눌러 주세요.', function(){
-      setTimeout(function(){ if(state.step === 'confirm') startListen(); }, 300);
+    speak(quietLine(), function(){
+      setTimeout(function(){ if(state.step === 'confirm') startRec(''); }, 300);
     });
   }
   function submitNow(){
@@ -847,7 +847,7 @@
     if(d.to) a.push('도착지 ' + d.to);
     if(d.items) a.push('짐은 ' + d.items);
     if(d.time) a.push(d.time + ' 접수');
-    return (a.length ? a.join(', ') + '. ' : '') + '이걸로 접수해 드릴까요? 나머지는 상담원이 확인해서 바로 연락드리겠습니다.';
+    return (a.length ? a.join(', ') + '. ' : '') + '이상으로 접수해 드릴까요? 나머지는 상담원이 바로 연락드릴 겁니다.';
   }
 
   /* ── 말 한마디 처리: AI 먼저, 안 되면 규칙 ───────── */
@@ -1156,6 +1156,11 @@
   }
   // 조용할 때 내가 먼저 건네는 말
   function quietLine(){
+    if(state.step === 'confirm'){
+      return silentRestart % 2 === 0
+        ? '이상으로 접수해 드릴까요? 나머지는 상담원이 바로 연락드릴 겁니다.'
+        : '접수하시려면 접수해 주세요라고 말씀하시거나, 화면의 접수 버튼을 눌러 주세요.';
+    }
     var it = Q.filter(function(x){ return x.key === state.field; })[0];
     var lines = [
       understoodLine(),
