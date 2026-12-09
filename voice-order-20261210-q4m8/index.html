@@ -678,7 +678,7 @@
   function beginAsk(){
     state.queue = Q.filter(function(x){ return !filled(x.key); }).map(function(x){ return x.key; });
     state.pos = 0;
-    if(!state.queue.length || Q.every(function(x){ return filled(x.key); })){ finish('접수 받았습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.'); return; }
+    if(!state.queue.length || Q.every(function(x){ return filled(x.key); })){ finish(receiptLine()); return; }
     state.step = 'ask';
     state.field = state.queue[0];
     render();
@@ -694,7 +694,7 @@
   function nextField(skipped){
     state.pos++;
     if(skipped) state.sayFirst = '네, 그건 제가 상담원에게 전해 드릴게요.';
-    if(Q.every(function(x){ return filled(x.key); })){ finish('접수 받았습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.'); return; }
+    if(Q.every(function(x){ return filled(x.key); })){ finish(receiptLine()); return; }
     if(state.pos >= state.queue.length){ finish('접수 내용을 확인해 보세요.'); return; }
     state.field = state.queue[state.pos];
     state.step = 'ask';
@@ -785,6 +785,30 @@
     state.data[k] = v;
     syncForm();
     flashField(k);
+    var c = confirmLine(k, v);
+    if(c) state.sayFirst = c;
+  }
+  // 알아들은 것을 그대로 되읽어 확인한다
+  function confirmLine(k, v){
+    if(!v) return '';
+    if(k === 'from')       return '출발지' + (state.data.from_detail ? '' : '') + ' ' + v + ', 맞으시죠?';
+    if(k === 'to')         return '도착지 ' + v + ', 맞으시죠?';
+    if(k === 'phone')      return '의뢰자 번호 ' + v + ', 맞으시죠?';
+    if(k === 'from_phone') return '출발지 번호 ' + v + ', 맞으시죠?';
+    if(k === 'to_phone')   return '도착지 번호 ' + v + ', 맞으시죠?';
+    if(k === 'items')      return '짐은 ' + v + ', 맞으시죠?';
+    if(k === 'vehicle')    return '차량은 ' + v + '으로 하겠습니다.';
+    if(k === 'time')       return v + ' 접수로 하겠습니다.';
+    return '';
+  }
+  // 마지막 확인: 이 내용으로 접수해 드릴까요?
+  function receiptLine(){
+    var d = state.data, a = [];
+    if(d.from) a.push('출발지 ' + d.from);
+    if(d.to) a.push('도착지 ' + d.to);
+    if(d.items) a.push('짐은 ' + d.items);
+    if(d.time) a.push(d.time + ' 접수');
+    return (a.length ? a.join(', ') + '. ' : '') + '이 내용으로 접수해 드릴까요?';
   }
 
   /* ── 말 한마디 처리: AI 먼저, 안 되면 규칙 ───────── */
@@ -962,7 +986,8 @@
       // 한 번에 여러 가지를 말해도 다 뽑아서 채운다 (끊지 않고 다 듣는다)
       var got = extractAll(text), added = false;
       Object.keys(got).forEach(function(k){
-        if(got[k] && !filled(k)){ state.data[k] = got[k]; flashField(k); added = true; }
+        if(got[k] && !filled(k)){ state.data[k] = got[k]; flashField(k); added = true;
+          var c = confirmLine(k, got[k]); if(c) state.sayFirst = c; }
       });
       if(added) syncForm();
       if(filled(state.field)){ state.retry = 0; nextField(false); return; }
