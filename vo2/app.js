@@ -150,7 +150,7 @@
         var v = new SpeechSynthesisUtterance(text);
         v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1;
         if(voices[0]) v.voice = voices[0];
-        v.onstart = function(){ started = true; };
+        v.onstart = function(){ started = true; spokeOnce = true; };
         v.onend = v.onerror = finish;
         return v;
       }
@@ -1438,40 +1438,44 @@
   setMic(false);
 
   // 휴대폰 브라우저는 손가락으로 한 번 누르기 전에는 소리를 내주지 않는다.
-  // 시작 단추로 그 문을 열고 나서 인사를 한다.
-  function startTalking(){
+  // 화면을 가로막지 않고, 그냥 인사를 먼저 들려 주고 안 되면 작은 단추 하나만 띄운다.
+  var soundOpened = false, spokeOnce = false, unlockTip = null;
+  function openSound(){
     try{
       state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){}
       drawSound();
       if(window.speechSynthesis){
         var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR';
-        speechSynthesis.speak(u);          // 손가락 한 번으로 소리 문을 여는 몫
+        speechSynthesis.speak(u);
       }
     }catch(e){}
-    setTimeout(greet, 250);
+    soundOpened = true;
   }
-  (function(){
-    var g = document.createElement('div');
-    g.id = 'startGate';
-    g.style.cssText = 'position:fixed;left:0;right:0;top:0;bottom:0;z-index:99999;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;';
-    g.innerHTML = '<div style="max-width:320px">'
-      + '<div style="font-size:19px;font-weight:700;color:#16305e;margin-bottom:8px">말로 주문하기</div>'
-      + '<div style="font-size:14px;color:#5b6b86;line-height:1.5;margin-bottom:18px">아래 단추를 한 번 눌러 주세요.<br>그다음부터는 말로 하시면 됩니다.</div>'
-      + '<button id="gateBtn" type="button" style="width:100%;padding:16px 0;font-size:17px;font-weight:700;color:#fff;background:#16305e;border:0;border-radius:12px">말로 주문 시작</button>'
-      + '</div>';
-    document.body.appendChild(g);
-    g.querySelector('#gateBtn').onclick = function(){
-      try{ g.parentNode.removeChild(g); }catch(e){}
-      startTalking();
+  function showUnlockTip(){
+    if(unlockTip || spokeOnce) return;
+    unlockTip = document.createElement('button');
+    unlockTip.type = 'button';
+    unlockTip.textContent = '🔊 소리로 듣기';
+    unlockTip.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:9999;padding:14px 24px;font-size:16px;font-weight:700;color:#fff;background:#16305e;border:0;border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+    unlockTip.onclick = function(e){
+      e.stopPropagation();
+      openSound();
+      try{ unlockTip.parentNode.removeChild(unlockTip); }catch(err){}
+      unlockTip = null;
+      greet();
     };
-  })();
+    document.body.appendChild(unlockTip);
+  }
+  document.addEventListener('touchstart', function(){ if(!soundOpened) openSound(); }, {once:true, capture:true});
+  document.addEventListener('click', function(){ if(!soundOpened) openSound(); }, {once:true, capture:true});
+  greet();
+  setTimeout(function(){ if(!spokeOnce) showUnlockTip(); }, 1600);
 
   // 휴대폰이 첫 소리 재생 전에는 마이크를 막는다. 첫 터치 한 번을 기회로 삼아 저절로 켠다.
   document.addEventListener('click', function(e){
     if(e.target && e.target.closest && e.target.closest('#mic')) return;
     if(state.listening || state.busy || state.step === 'confirm') return;
     if(state.step === 'start' && !state.msgs.length && !state.greetDone){
-      if(document.getElementById('startGate')) return;   // 시작 단추가 먼저 맡는다
       greet(); return;
     }
     startListen();
