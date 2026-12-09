@@ -16,8 +16,8 @@
     bg1: '#0B2A55',
     bg2: '#0E4A63',
     bg3: '#0F7A4B',
-    descColor: '#C8EFD9',
-    badgeColor: '#9BFFC4',
+    descColor: '#CFE2FA',
+    badgeColor: '#FFD84D',
     btnBg: '#FFD84D',
     btnColor: '#0B2A55'
   };
