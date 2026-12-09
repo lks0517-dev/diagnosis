@@ -959,7 +959,17 @@
     if(state.step === 'ask'){
       if(isDoneWord(text)){ finish('그만 하겠습니다. 접수 내용을 확인해 보세요.'); return; }
       if(isSkipWord(text)){ nextField(true); return; }
-      if(isHesitation(text)){ nextField(true); return; }
+      // 한 번에 여러 가지를 말해도 다 뽑아서 채운다 (끊지 않고 다 듣는다)
+      var got = extractAll(text), added = false;
+      Object.keys(got).forEach(function(k){
+        if(got[k] && !filled(k)){ state.data[k] = got[k]; flashField(k); added = true; }
+      });
+      if(added) syncForm();
+      if(filled(state.field)){ state.retry = 0; nextField(false); return; }
+      if(isHesitation(text)){
+        state.sayFirst = '네, 알겠습니다.';
+        startListen(); return;
+      }
       var v = answerFor(state.field, text);
       if(v){ setField(state.field, v); state.retry = 0; nextField(false); return; }
       // 알아듣지 못했으면 넘어가지 않고 한 번 더 묻는다
