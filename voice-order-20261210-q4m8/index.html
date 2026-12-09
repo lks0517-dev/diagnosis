@@ -203,7 +203,7 @@
       <label for="f_time">희망 시간</label>
       <input id="f_time" type="text" autocomplete="off" placeholder="예) 내일 아침" />
     </div>
-    <div class="field" id="w_pay">
+    <div class="field" id="w_pay" hidden>
       <label for="f_pay">결제 <span>(선불·현장결제·카드)</span></label>
       <input id="f_pay" type="text" autocomplete="off" placeholder="예) 현장결제" />
       <div class="chips" id="payChips">
@@ -214,8 +214,16 @@
       <p class="paynote" id="paynote" hidden>카드로 하시면 영수증도 보내 드립니다.</p>
     </div>
     <div class="field" id="w_phone">
-      <label for="f_phone">연락처</label>
+      <label for="f_phone">의뢰자 전화번호</label>
       <input id="f_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="예) 010-1234-5678" />
+    </div>
+    <div class="field" id="w_from_phone">
+      <label for="f_from_phone">출발지 전화번호</label>
+      <input id="f_from_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="예) 010-1234-5678" />
+    </div>
+    <div class="field" id="w_to_phone">
+      <label for="f_to_phone">도착지 전화번호 <span>(모르시면 비워 두세요)</span></label>
+      <input id="f_to_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="예) 010-1234-5678" />
     </div>
 
     <div class="warn" id="warn" hidden></div>
@@ -278,19 +286,22 @@
 
   /* ── 질문 목록 ─────────────────────────────── */
   var Q = [
-    {key:'from',  q:'어디서 출발하세요?',            hint:'동 이름이나 건물 이름을 말해 주세요.'},
-    {key:'to',    q:'어디까지 가세요?',              hint:'도착할 동이나 건물 이름을 말해 주세요.'},
-    {key:'items', q:'짐은 무엇이고 몇 개인가요?',    hint:'예) 냉장고 하나, 박스 세 개'},
-    {key:'time',  q:'언제 보내실 건가요?',            hint:'예) 내일 아침, 오늘 오후 세 시'},
-    {key:'pay',   q:'요금은 어떻게 지불하실 건가요?',  hint:'선불이세요, 현장에서 내시는 건가요?'},
-    {key:'phone', q:'연락받으실 번호를 말씀해 주세요.', hint:'예) 공일공 1234 5678'}
+    {key:'from',       q:'출발지 주소를 알려 주세요.',        hint:'예) 고양시 삼원로 63'},
+    {key:'to',         q:'도착지 주소를 알려 주세요.',        hint:'예) 일산 장항동 123'},
+    {key:'phone',      q:'주문하신 분 전화번호를 알려 주세요.', hint:'예) 공일공 1234 5678'},
+    {key:'from_phone', q:'출발지 담당자 전화번호를 알려 주세요.', hint:'짐 내주시는 분 번호입니다.'},
+    {key:'items',      q:'짐은 무엇인가요?',                  hint:'예) 냉장고 하나, 박스 세 개'},
+    {key:'vehicle',    q:'차량은 어떤 걸로 하면 좋을까요?',     hint:'모르시면 제가 맞춰 드립니다.'},
+    {key:'time',       q:'접수는 언제 하면 될까요?',           hint:'바로 하셔도 되고, 시간을 정하셔도 됩니다.'},
+    {key:'to_phone',   q:'도착지 전화번호를 아시나요?',        hint:'모르시면 넘어가셔도 됩니다.'}
   ];
-  var REQUIRED = ['from','to','items','time','phone'];
+  // 꼭 있어야 넘어가는 칸. 나머지는 상담원이 확인한다.
+  var REQUIRED = ['from','to','phone','from_phone'];
   var PAY_CHOICES = ['현장결제','선불','카드'];
 
   var state = {
     step:'start', field:null, queue:[], pos:0, listening:false, sound:true,
-    data:{from:'',from_detail:'',to:'',to_detail:'',items:'',vehicle:'',time:'',pay:'',phone:''},
+    data:{from:'',from_detail:'',to:'',to_detail:'',items:'',vehicle:'',time:'',pay:'',phone:'',from_phone:'',to_phone:'',memo:''},
     msgs:[], aiMode:true, aiOff:false, busy:false, aiReply:'', skipKey:'', greeted:false
   };
 
@@ -513,7 +524,7 @@
   function filled(k){ return !!(state.data[k] && String(state.data[k]).trim()); }
   function allFilled(){ return REQUIRED.every(filled); }
 
-  var FID = {from:'f_from', from_detail:'f_from_detail', to:'f_to', to_detail:'f_to_detail', items:'f_items', vehicle:'f_vehicle', time:'f_time', pay:'f_pay', phone:'f_phone'};
+  var FID = {from:'f_from', from_detail:'f_from_detail', to:'f_to', to_detail:'f_to_detail', items:'f_items', vehicle:'f_vehicle', time:'f_time', pay:'f_pay', phone:'f_phone', from_phone:'f_from_phone', to_phone:'f_to_phone'};
   function syncForm(){
     Object.keys(FID).forEach(function(k){
       var el = $(FID[k]);
@@ -667,7 +678,7 @@
   function beginAsk(){
     state.queue = Q.filter(function(x){ return !filled(x.key); }).map(function(x){ return x.key; });
     state.pos = 0;
-    if(!state.queue.length || allFilled()){ finish('접수 내용을 확인해 보세요.'); return; }
+    if(!state.queue.length || Q.every(function(x){ return filled(x.key); })){ finish('접수 받았습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.'); return; }
     state.step = 'ask';
     state.field = state.queue[0];
     render();
@@ -680,7 +691,7 @@
   }
   function nextField(skipped){
     state.pos++;
-    if(allFilled()){ finish('다 들었습니다. 접수 내용을 확인해 보세요.'); return; }
+    if(Q.every(function(x){ return filled(x.key); })){ finish('접수 받았습니다. 접수 후 상담원이 확인해서 바로 연락드리겠습니다.'); return; }
     if(state.pos >= state.queue.length){ finish('접수 내용을 확인해 보세요.'); return; }
     state.field = state.queue[state.pos];
     state.step = 'ask';
@@ -1094,13 +1105,19 @@
       if(detail) s += ' (' + detail + ')';
       return s;
     }
-    L.push('출발: ' + spot(d.from, d.from_detail));
-    L.push('도착: ' + spot(d.to, d.to_detail));
-    L.push('짐: ' + (d.items || '미정'));
-    L.push('차량: ' + (d.vehicle || '미정'));
-    L.push('시간: ' + (d.time || '미정'));
-    L.push('결제: ' + (d.pay || '미정'));
-    L.push('연락처: ' + (d.phone || '미정'));
+    var CHK = '상담원 확인';
+    L.push('출발: ' + spot(d.from, d.from_detail) + (d.from_phone ? '' : ' / 전화 ' + CHK));
+    L.push('도착: ' + spot(d.to, d.to_detail) + (d.to_phone ? '' : ' / 전화 ' + CHK));
+    if(d.from_phone) L.push('출발지 전화: ' + d.from_phone);
+    if(d.to_phone)   L.push('도착지 전화: ' + d.to_phone);
+    L.push('의뢰자 전화: ' + (d.phone || CHK));
+    L.push('짐: ' + (d.items || CHK));
+    L.push('차량: ' + (d.vehicle || CHK));
+    L.push('접수시간: ' + (d.time || '바로 접수'));
+    if(d.pay)  L.push('결제: ' + d.pay);
+    if(d.memo) L.push('적요: ' + d.memo);
+    L.push('');
+    L.push('접수 후 상담원이 확인해서 바로 연락드리겠습니다.');
     var msg = L.join('\n');
     $('msg').textContent = msg;
     var href = 'sms:' + OFFICE + (isIOS ? '&body=' : '?body=') + encodeURIComponent(msg);
@@ -1120,7 +1137,7 @@
     $('warn').hidden = missing.length === 0;
     if(missing.length){
       $('warn').textContent = '비어 있는 칸이 있습니다(' + missing.map(function(k){
-        return ({from:'출발지',to:'도착지',items:'짐',time:'희망 시간',pay:'결제',phone:'연락처'})[k];
+        return ({from:'출발지',to:'도착지',items:'짐',time:'접수시간',pay:'결제',phone:'의뢰자 전화',from_phone:'출발지 전화',to_phone:'도착지 전화'})[k];
       }).join(', ') + '). 그대로 보내셔도 됩니다.';
     }
     buildMsg();
