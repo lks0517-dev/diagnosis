@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<base target="_top">
+<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;}</style>
+</head>
+<body>
+<script src="https://lks0517-dev.github.io/diagnosis/banner-preview/banner.js"></script>
+<script>
+(function(){
+  var fix = function(){
+    var a = document.querySelector('a.vo-a');
+    if(a){
+      a.href = 'https://www.news8080.com/bbs/content.php?co_id=voice';
+      a.target = '_top';
+      return true;
+    }
+    return false;
+  };
+  if(!fix()){
+    var n = 0, t = setInterval(function(){
+      if(fix() || ++n > 30) clearInterval(t);
+    }, 100);
+  }
+})();
+</script>
+</body>
+</html>
