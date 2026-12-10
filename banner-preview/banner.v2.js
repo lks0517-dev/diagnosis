@@ -7,7 +7,7 @@
 */
 (function () {
   /* 정지 스위치: true면 나옴, false면 모든 사이트에서 배너가 나오지 않음 */
-  var BANNER_ON = true;
+  var BANNER_ON = false;
   if (!BANNER_ON) return;
 
   /* 챗GPT 요금조회 배너 숨김 */
