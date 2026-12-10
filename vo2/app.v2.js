@@ -7,6 +7,52 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var canVoice = !!SR;
   var canSpeak = ('speechSynthesis' in window);
+  var AUDIO_BASE = 'https://lks0517-dev.github.io/diagnosis/vo2/audio/';
+  var AUDIO_EXACT = {
+    '안녕하세요. 신화8080입니다. 말로 편하게 주문하실 수 있어요. 먼저 출발지 주소를 알려 주세요.': 'intro',
+    '출발지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.': 'from',
+    '출발지 어느 동, 어느 건물이세요?': 'from_detail',
+    '도착지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.': 'to',
+    '도착지 어느 동, 어느 건물이세요?': 'to_detail',
+    '출발지 전화번호를 알려 주세요.': 'from_phone',
+    '도착지 전화번호를 아시면 알려 주세요. 모르시면 그냥 넘어가셔도 됩니다.': 'to_phone',
+    '보내실 물건은 무엇인가요?': 'items',
+    '차량은 어떻게 하면 될까요?': 'vehicle',
+    '언제 보내실 건가요? 바로 하셔도 됩니다.': 'time',
+    '접수 내용을 확인해 보세요.': 'confirm',
+    '이 내용으로 접수할까요? 틀린 곳이 있으면 화면에서 고쳐 주세요.': 'submit',
+    '네, 접수하겠습니다.': 'submitting',
+    '접수되었습니다. 감사합니다.': 'done'
+  };
+  var clipAudio = null;
+  function clipKeyFor(raw){
+    var s = String(raw || '').replace(/\s+/g,' ').trim();
+    if(AUDIO_EXACT[s]) return AUDIO_EXACT[s];
+    if(/출발지 전화번호인가요\? 도착지 번호인가요\?/.test(s)) return 'phone_which';
+    if(s.indexOf('죄송합니다, 잘 못 알아들었습니다') === 0) return 'retry';
+    if(s === forSpeech('안녕하세요. 신화8080입니다. 말로 편하게 주문하실 수 있어요. 먼저 출발지 주소를 알려 주세요.')) return 'intro';
+    return '';
+  }
+  function stopClip(){
+    try{ if(clipAudio){ clipAudio.pause(); clipAudio.currentTime = 0; } }catch(e){}
+  }
+  function playClip(key, onok, onfail){
+    try{
+      stopClip();
+      if(!clipAudio) clipAudio = new Audio();
+      var settled = false;
+      var wd = setTimeout(function(){ if(!settled){ settled = true; onfail(); } }, 2500);
+      clipAudio.onplaying = function(){ if(wd){ clearTimeout(wd); wd = null; } };
+      clipAudio.onended = function(){ if(!settled){ settled = true; if(wd) clearTimeout(wd); onok(); } };
+      clipAudio.onerror = function(){ if(!settled){ settled = true; if(wd) clearTimeout(wd); onfail(); } };
+      clipAudio.src = AUDIO_BASE + key + '.mp3';
+      var p = clipAudio.play();
+      if(p && typeof p.then === 'function'){
+        p.then(function(){ if(wd){ clearTimeout(wd); wd = setTimeout(function(){ if(!settled){ settled = true; onok(); } }, 12000); } })
+         .catch(function(){ if(!settled){ settled = true; if(wd) clearTimeout(wd); onfail(); } });
+      }
+    }catch(e){ onfail(); }
+  }
   var OFFICE = '01090003963';
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
@@ -132,8 +178,10 @@
   }
 
   function speak(text, onend){
-    text = forSpeech(text);
-    if(!canSpeak || !state.sound || !text){ if(onend) setTimeout(onend, 50); return; }
+    var rawText = String(text || '').trim();
+    var key = clipKeyFor(rawText);
+    text = forSpeech(rawText);
+    if(!state.sound || (!text && !key)){ if(onend) setTimeout(onend, 50); return; }
     // 내가 말하기 전에는 듣기를 멈춘다 (내 목소리를 손님 말로 알아듣지 않게)
     try{
       if(state.listening){ recStopping = true; clearRecTimer(); if(rec) rec.stop(); state.listening = false; }
@@ -146,31 +194,38 @@
         state.aiSpeaking = false; setMic(false);
         if(onend) onend();
       }
-      function makeU(){
-        var v = new SpeechSynthesisUtterance(text);
-        v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1; v.volume = 1;
-        v.onstart = function(){ started = true; spokeOnce = true; };
-        v.onend = v.onerror = finish;
-        return v;
+      function speakSynth(){
+        if(!canSpeak || !text){ finish(); return; }
+        function makeU(){
+          var v = new SpeechSynthesisUtterance(text);
+          v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1; v.volume = 1;
+          v.onstart = function(){ started = true; spokeOnce = true; };
+          v.onend = v.onerror = finish;
+          return v;
+        }
+        var u = makeU();
+        var busyNow = false;
+        try{ busyNow = !!(speechSynthesis.speaking || speechSynthesis.pending); }catch(e){}
+        // 안전장치: 휴대폰 음성 엔진이 시작 신호를 아예 안 주거나(1.8초) 끝 신호를 안 주어도 멈추지 않게 한다
+        wd = setTimeout(finish, Math.max(7000, (text.length * 330) + 5000));
+        startWd = setTimeout(function(){ if(!started && !done) finish(); }, busyNow ? 2100 : 1800);
+        function goSpeak(){
+          if(done) return;
+          try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){ finish(); }
+        }
+        if(busyNow){
+          try{ speechSynthesis.cancel(); }catch(e){}
+          setTimeout(goSpeak, 220);
+        } else {
+          goSpeak();
+        }
       }
-      var u = makeU();
-      var busyNow = false;
-      try{ busyNow = !!(speechSynthesis.speaking || speechSynthesis.pending); }catch(e){}
-      // 안전장치: 휴대폰 음성 엔진이 시작 신호를 아예 안 주거나(1.8초) 끝 신호를 안 주어도 멈추지 않게 한다
-      wd = setTimeout(finish, Math.max(7000, (text.length * 330) + 5000));
-      startWd = setTimeout(function(){ if(!started && !done) finish(); }, busyNow ? 2100 : 1800);
-      function goSpeak(){
-        if(done) return;
-        try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){ finish(); }
+      if(key){
+        try{ if(canSpeak) speechSynthesis.cancel(); }catch(e){}
+        playClip(key, function(){ spokeOnce = true; finish(); }, speakSynth);
+        return;
       }
-      if(busyNow){
-        // 크롬 안드로이드는 말하던 중 '멈춤' 직후 곧바로 말하면 버린다. 사이를 조금 띄운다.
-        try{ speechSynthesis.cancel(); }catch(e){}
-        setTimeout(goSpeak, 220);
-      } else {
-        // 대기 중일 때는 클릭/터치 직후 바로 말해야 모바일 브라우저 오디오 잠금이 풀린다.
-        goSpeak();
-      }
+      speakSynth();
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
