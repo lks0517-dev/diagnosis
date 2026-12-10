@@ -149,7 +149,9 @@
       function makeU(){
         var v = new SpeechSynthesisUtterance(text);
         v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1;
-        if(voices[0]) v.voice = voices[0];
+        var pick = null;
+        for(var vi=0; vi<voices.length; vi++){ if(/^ko/i.test(voices[vi].lang) && voices[vi].localService){ pick = voices[vi]; break; } }
+        if(pick) v.voice = pick;
         v.onstart = function(){ started = true; spokeOnce = true; };
         v.onend = v.onerror = finish;
         return v;
@@ -160,10 +162,10 @@
       // 안전장치: 휴대폰 음성 엔진이 소리를 못 내거나 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
       wd = setTimeout(finish, Math.max(6000, (text.length * 330) + 5000));
       startWd = setTimeout(function(){
-        if(done) return;
-        try{ speechSynthesis.cancel(); speechSynthesis.speak(makeU()); }catch(e){}
-      }, 2500);
-      setTimeout(function(){ try{ speechSynthesis.speak(makeU()); }catch(e){} }, busyNow ? 200 : 0);
+        if(done || started || spokeOnce) return;
+        try{ speechSynthesis.speak(makeU()); }catch(e){}
+      }, 1200);
+      setTimeout(function(){ try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(makeU()); }catch(e){} }, busyNow ? 200 : 0);
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
@@ -1466,8 +1468,13 @@
     };
     document.body.appendChild(unlockTip);
   }
-  document.addEventListener('touchstart', function(){ if(!soundOpened) openSound(); }, {once:true, capture:true});
-  document.addEventListener('click', function(){ if(!soundOpened) openSound(); }, {once:true, capture:true});
+  // 첫 터치(스크롤 포함)에서 소리를 열고, 아직 안 들렸으면 인사를 다시 시작한다
+  function firstTouch(){
+    if(!soundOpened) openSound();
+    if(!spokeOnce && state.step === 'start' && !state.msgs.length){ greet(); }
+  }
+  document.addEventListener('touchstart', firstTouch, {once:true, capture:true});
+  document.addEventListener('click', firstTouch, {once:true, capture:true});
   greet();
   setTimeout(function(){ if(!spokeOnce) showUnlockTip(); }, 1600);
 
