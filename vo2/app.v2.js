@@ -1308,7 +1308,12 @@
   }
 
   /* ── 이벤트 연결 ───────────────────────────── */
-  $('mic').onclick = startListen;
+  $('mic').onclick = function(){
+    // 손님이 마이크를 처음 누르면 그때 안내가 나가고, 이어서 마이크를 묻는다
+    if(!soundOpened) openSound();
+    if(state.step === 'start' && !state.msgs.length && !state.greetDone && !spokeOnce){ greet(); return; }
+    startListen();
+  };
 
   $('ok').onclick = function(){
     var v = $('ans').value.trim();
@@ -1461,14 +1466,23 @@
     document.body.appendChild(unlockTip);
   }
   // 첫 터치(스크롤 포함)에서 소리를 열고, 아직 안 들렸으면 인사를 다시 시작한다
-  function firstTouch(){
+  function firstTouch(e){
     if(!soundOpened) openSound();
+    var t = e && e.target;
+    if(t && t.closest && t.closest('#mic')) return;   // 마이크는 마이크 쪽에서 인사를 시작한다
     if(!spokeOnce && state.step === 'start' && !state.msgs.length){ greet(); }
   }
   document.addEventListener('touchstart', firstTouch, {once:true, capture:true});
   document.addEventListener('click', firstTouch, {once:true, capture:true});
   greet();
-  setTimeout(function(){ if(!spokeOnce) showUnlockTip(); }, 1600);
+  // 소리가 안 나가도 화면을 가로막는 단추를 띄우지 않고, 마이크 아래에 한 줄만 알려 준다
+  setTimeout(function(){
+    if(spokeOnce || state.msgs.length) return;
+    var h = document.getElementById('hint');
+    if(!h) return;
+    h.hidden = false;
+    h.textContent = '마이크를 누르시면 안내가 시작됩니다.';
+  }, 2000);
 
   // 마이크는 인사가 실제로 나간 뒤에만 묻는다. 화면을 처음 눌렀다고 마이크 허용창을 띄우지 않는다.
 
