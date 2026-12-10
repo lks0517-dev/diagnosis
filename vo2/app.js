@@ -1449,8 +1449,8 @@
     if(unlockTip || spokeOnce) return;
     unlockTip = document.createElement('button');
     unlockTip.type = 'button';
-    unlockTip.textContent = '🔊 소리로 듣기';
-    unlockTip.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:9999;padding:14px 24px;font-size:16px;font-weight:700;color:#fff;background:#16305e;border:0;border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+    unlockTip.textContent = '🔊 소리를 켜고 인사 듣기';
+    unlockTip.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;padding:20px 30px;font-size:18px;font-weight:800;color:#fff;background:#16305e;border:0;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.45)';
     unlockTip.onclick = function(e){
       e.stopPropagation();
       openSound();
