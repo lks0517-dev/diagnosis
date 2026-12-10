@@ -149,23 +149,19 @@
       function makeU(){
         var v = new SpeechSynthesisUtterance(text);
         v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1;
-        var pick = null;
-        for(var vi=0; vi<voices.length; vi++){ if(/^ko/i.test(voices[vi].lang) && voices[vi].localService){ pick = voices[vi]; break; } }
-        if(pick) v.voice = pick;
         v.onstart = function(){ started = true; spokeOnce = true; };
         v.onend = v.onerror = finish;
         return v;
       }
       // 크롬 안드로이드는 '멈춤' 직후 곧바로 말하면 그 말을 그냥 버린다. 사이를 조금 띄운다.
-      var busyNow = false;
-      try{ busyNow = !!(speechSynthesis.speaking || speechSynthesis.pending); if(busyNow) speechSynthesis.cancel(); }catch(e){}
-      // 안전장치: 휴대폰 음성 엔진이 소리를 못 내거나 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
-      wd = setTimeout(finish, Math.max(6000, (text.length * 330) + 5000));
-      startWd = setTimeout(function(){
-        if(done || started || spokeOnce) return;
-        try{ speechSynthesis.speak(makeU()); }catch(e){}
-      }, 1200);
-      setTimeout(function(){ try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(makeU()); }catch(e){} }, busyNow ? 200 : 0);
+      var u = makeU();
+      try{ speechSynthesis.cancel(); }catch(e){}
+      // 안전장치: 휴대폰 음성 엔진이 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
+      wd = setTimeout(finish, Math.max(7000, (text.length * 330) + 5000));
+      setTimeout(function(){
+        if(done) return;
+        try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){ finish(); }
+      }, 260);
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
@@ -661,9 +657,10 @@
   }
 
   /* 첫 인사 → 잠시 뒤 첫 질문 (화면·소리 둘 다) */
-  var greetTimer = null;
+  var greetTimer = null, greetGen = 0;
   function greet(){
     if(greetTimer){ clearTimeout(greetTimer); greetTimer = null; }
+    greetGen++; var gen = greetGen;
     // 한 문장씩, 끝나고 한 박자 쉬었다가 다음 말을 한다
     var lines = [
       '안녕하세요. 신화8080입니다.',
@@ -671,6 +668,7 @@
       '먼저 출발지 주소를 알려 주세요.'
     ];
     function step(i){
+      if(gen !== greetGen) return;               // 더 새로운 인사가 시작됐으면 이전 인사는 버린다
       if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
       if(i >= lines.length){
         startListen();
@@ -1403,7 +1401,7 @@
   var soundBtn = $('soundBtn');  function drawSound(){
     soundBtn.textContent = state.sound ? '🔊 소리 안내' : '🔇 소리 꺼짐';
   }
-  try{ if(localStorage.getItem('sv_sound') === 'off') state.sound = false; }catch(e){}
+  try{ state.sound = true; }catch(e){}
   $('restartBtn').onclick = function(){
     try{ clearRecTimer(); if(rec) rec.stop(); }catch(e){}
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
@@ -1443,14 +1441,8 @@
   // 화면을 가로막지 않고, 그냥 인사를 먼저 들려 주고 안 되면 작은 단추 하나만 띄운다.
   var soundOpened = false, spokeOnce = false, unlockTip = null;
   function openSound(){
-    try{
-      state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){}
-      drawSound();
-      if(window.speechSynthesis){
-        var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR';
-        speechSynthesis.speak(u);
-      }
-    }catch(e){}
+    try{ state.sound = true; try{ localStorage.setItem('sv_sound','on'); }catch(e){} }catch(e){}
+    drawSound();
     soundOpened = true;
   }
   function showUnlockTip(){
