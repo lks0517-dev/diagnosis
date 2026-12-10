@@ -6,6 +6,10 @@
           520px 이하는 1599 휴대폰 배너(무료 진단)와 같은 결로 작게(테두리 3px, 안여백 5/10, 제목 12.5px, 설명 10px)
 */
 (function () {
+  /* 정지 스위치: true면 나옴, false면 모든 사이트에서 배너가 나오지 않음 */
+  var BANNER_ON = false;
+  if (!BANNER_ON) return;
+
   var CFG = {
     href: '/bbs/content.php?co_id=voice',
     title: 'AI 시대, 말로 주문하세요',
