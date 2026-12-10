@@ -10,9 +10,9 @@
   var BANNER_ON = true;
   if (!BANNER_ON) return;
 
-  /* 챗GPT 요금조회 배너 숨김 */
+  /* 챗GPT 요금조회 배너 숨김 (뉴스8080은 대표님이 직접 빼시므로 건드리지 않음) */
   var hideFare = true;
-  if (hideFare && document.querySelectorAll) {
+  if (hideFare && location.hostname.indexOf('news8080') < 0 && document.querySelectorAll) {
     var fs = document.querySelectorAll('a[href*="shinwa8080-fare"]');
     for (var i = 0; i < fs.length; i++) {
       var w = fs[i].parentElement;
