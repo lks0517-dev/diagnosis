@@ -671,7 +671,7 @@
       if(gen !== greetGen) return;               // 더 새로운 인사가 시작됐으면 이전 인사는 버린다
       if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
       if(i >= lines.length){
-        if(spokeOnce){ startListen(); } else { showUnlockTip(); }
+        if(spokeOnce){ startListen(); } else { hintNoSound(); }
         return;
       }
       if(i === 2){
@@ -1311,7 +1311,7 @@
   $('mic').onclick = function(){
     // 손님이 마이크를 처음 누르면 그때 안내가 나가고, 이어서 마이크를 묻는다
     if(!soundOpened) openSound();
-    if(state.step === 'start' && !state.msgs.length && !state.greetDone && !spokeOnce){ greet(); return; }
+    if(!spokeOnce && !state.msgs.length && state.step === 'start'){ greet(); return; }
     startListen();
   };
 
@@ -1421,10 +1421,12 @@
 
   drawSound();
   soundBtn.onclick = function(){
-    state.sound = !state.sound;
-    try{ localStorage.setItem('sv_sound', state.sound ? 'on' : 'off'); }catch(e){}
-    if(!state.sound && canSpeak){ try{ speechSynthesis.cancel(); }catch(e){} }
-    drawSound();
+    // 이 단추는 소리를 켜고 지금 안내를 다시 들려주기만 한다 — 잘못 누르면 소리가 꺼지는 일이 없게
+    openSound();
+    if(!spokeOnce && !state.msgs.length && state.step === 'start'){ greet(); return; }
+    var q = $('q').textContent || '';
+    var h = ($('hint').hidden ? '' : ($('hint').textContent || ''));
+    speak((q + ' ' + h).trim());
   };
 
   /* 필수 표시 모양 미리보기 (?r=1~4) */
@@ -1450,20 +1452,12 @@
     drawSound();
     soundOpened = true;
   }
-  function showUnlockTip(){
-    if(unlockTip || spokeOnce) return;
-    unlockTip = document.createElement('button');
-    unlockTip.type = 'button';
-    unlockTip.textContent = '🔊 소리를 켜고 인사 듣기';
-    unlockTip.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;padding:20px 30px;font-size:18px;font-weight:800;color:#fff;background:#16305e;border:0;border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.45)';
-    unlockTip.onclick = function(e){
-      e.stopPropagation();
-      openSound();
-      try{ unlockTip.parentNode.removeChild(unlockTip); }catch(err){}
-      unlockTip = null;
-      greet();
-    };
-    document.body.appendChild(unlockTip);
+  // 소리가 안 나가도 화면을 가로막지 않고, 마이크 아래에 한 줄만 알려 준다
+  function hintNoSound(){
+    var h = document.getElementById('hint');
+    if(!h) return;
+    h.hidden = false;
+    h.textContent = '마이크를 누르시면 안내가 시작됩니다.';
   }
   // 첫 터치(스크롤 포함)에서 소리를 열고, 아직 안 들렸으면 인사를 다시 시작한다
   function firstTouch(e){
@@ -1474,15 +1468,8 @@
   }
   document.addEventListener('touchstart', firstTouch, {once:true, capture:true});
   document.addEventListener('click', firstTouch, {once:true, capture:true});
-  greet();
-  // 소리가 안 나가도 화면을 가로막는 단추를 띄우지 않고, 마이크 아래에 한 줄만 알려 준다
-  setTimeout(function(){
-    if(spokeOnce || state.msgs.length) return;
-    var h = document.getElementById('hint');
-    if(!h) return;
-    h.hidden = false;
-    h.textContent = '마이크를 누르시면 안내가 시작됩니다.';
-  }, 2000);
+  // 페이지를 열 때는 소리를 내지 않는다 — 손가락으로 처음 누른 순간에만 인사를 시작한다
+  setTimeout(function(){ if(!spokeOnce && !state.msgs.length) hintNoSound(); }, 2000);
 
   // 마이크는 인사가 실제로 나간 뒤에만 묻는다. 화면을 처음 눌렀다고 마이크 허용창을 띄우지 않는다.
 
