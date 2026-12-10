@@ -20,6 +20,20 @@
     }
   }
 
+
+  /* 무료 진단 배너 숨김 — 말로 주문 배너 하나만 보이게 (되돌리려면 false) */
+  var hideDiag = true;
+  if (hideDiag && document.querySelectorAll) {
+    var ds = document.querySelectorAll('a[href*="co_id=diagnosis"]');
+    for (var j = 0; j < ds.length; j++) {
+      var t = (ds[j].innerText || ds[j].textContent || '');
+      if (t.indexOf('\uBB34\uB8CC\uB85C \uACB0\uACFC \uBCF4\uAE30') >= 0) {
+        var pw = ds[j].parentElement;
+        (pw || ds[j]).style.display = 'none';
+      }
+    }
+  }
+
   var CFG = {
     href: '/bbs/content.php?co_id=voice',
     title: 'AI 시대, 말로 주문하세요',
