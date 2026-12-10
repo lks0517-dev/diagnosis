@@ -22,7 +22,11 @@
     '접수 내용을 확인해 보세요.': 'confirm',
     '이 내용으로 접수할까요? 틀린 곳이 있으면 화면에서 고쳐 주세요.': 'submit',
     '네, 접수하겠습니다.': 'submitting',
-    '접수되었습니다. 감사합니다.': 'done'
+    '접수되었습니다. 감사합니다.': 'done',
+    '출발지 주소와 도착지 주소를 알려 주세요.': 'miss_from_to',
+    '출발지 주소와 출발지 전화번호를 알려 주세요.': 'miss_from_phone',
+    '도착지 주소와 출발지 전화번호를 알려 주세요.': 'miss_to_phone',
+    '출발지 주소, 도착지 주소, 출발지 전화번호를 알려 주세요.': 'miss_all'
   };
   var clipAudio = null;
   function clipKeyFor(raw){
@@ -813,13 +817,27 @@
     }
   }
 
+  function missingPrompt(missing){
+    if(!missing || !missing.length) return '';
+    var hasF = missing.indexOf('from') >= 0;
+    var hasT = missing.indexOf('to') >= 0;
+    var hasP = missing.indexOf('from_phone') >= 0;
+    if(hasF && hasT && hasP) return '출발지 주소, 도착지 주소, 출발지 전화번호를 알려 주세요.';
+    if(hasF && hasT) return '출발지 주소와 도착지 주소를 알려 주세요.';
+    if(hasF && hasP) return '출발지 주소와 출발지 전화번호를 알려 주세요.';
+    if(hasT && hasP) return '도착지 주소와 출발지 전화번호를 알려 주세요.';
+    if(hasF) return '출발지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.';
+    if(hasT) return '도착지 주소를 알려 주세요. 동 이름까지 말씀해 주세요.';
+    return '출발지 전화번호를 알려 주세요.';
+  }
+
   function aiTurn(){
     var body = {
       token: AI_TOKEN,
       ask: state.field || (state.msgs.length <= 1 ? 'from' : ''),
       skip: state.skipKey || '',
       data: state.data,
-      messages: state.msgs.slice(-10)
+      messages: state.msgs.slice(-6)
     };
     state.skipKey = '';
     var ctrl = (window.AbortController ? new AbortController() : null);
@@ -851,8 +869,24 @@
       state.data[k] = String(got[k] || '').replace(/\s+/g,' ').trim();
     }
     syncForm();
+    var changedKeys = [];
     for(k in state.data){
-      if(state.data.hasOwnProperty(k) && state.data[k] && state.data[k] !== before[k]) flashField(k);
+      if(state.data.hasOwnProperty(k) && state.data[k] && state.data[k] !== before[k]){
+        flashField(k);
+        changedKeys.push(k);
+      }
+    }
+
+    // 주문과 관계있는 값이 뽑혔을 때만 '들은 말'에 그 내용만 적고, 잡담·욕설만 했으면 지운다
+    var LABELS = {from:'출발지', from_detail:'출발상세', to:'도착지', to_detail:'도착상세',
+                  items:'짐', vehicle:'차량', time:'시간', pay:'결제', phone:'전화', from_phone:'출발전화', to_phone:'도착전화'};
+    if(changedKeys.length){
+      var picked = changedKeys.map(function(ck){ return (LABELS[ck] || ck) + ': ' + state.data[ck]; }).join(' · ');
+      showHeard(picked);
+    } else {
+      $('heard').hidden = true;
+      $('heardText').textContent = '';
+      if(state.msgs.length && state.msgs[state.msgs.length - 1].role === 'user') state.msgs.pop();
     }
 
     // 번호를 하나만 말씀하셨으면 출발지 번호인지 도착지 번호인지 되묻는다
@@ -867,21 +901,20 @@
     }
 
     var reply = String(j.reply || '').replace(/\s+/g,' ').trim();
-    if(reply) state.msgs.push({role:'model', text:reply});
-
     var ask = String(j.ask || '');
 
-    // "다 들었다"고 했는데 꼭 필요한 칸이 비어 있으면, 그 칸을 묻고 넘어간다
+    // 빨간 필수 칸(출발지, 도착지, 출발지 전화번호) 중 빠진 게 있으면 1개든 2개든 3개든 한꺼번에 유도한다
     var missing = REQUIRED.filter(function(k){ return !filled(k); });
-    if(missing.length && (ask === 'done' || !ask)){
-      var mk = missing[0];
-      var mq = ({from:'출발지는 어디세요?', to:'도착지는 어디세요?', items:'짐은 무엇이고 몇 개인가요?',
-                 time:'언제 옮겨 드릴까요?', phone:'연락받으실 번호를 알려 주세요.'})[mk];
-      ask = mk;
-      reply = (reply ? reply + ' ' : '') + mq;
+    if(missing.length){
+      if(missing.length >= 2 || !changedKeys.length || REQUIRED.indexOf(ask) < 0 || ask === 'done'){
+        ask = missing[0];
+        reply = missingPrompt(missing);
+      }
     }
 
-    if(ask === 'done' || (!ask && allFilled())){
+    if(reply && changedKeys.length) state.msgs.push({role:'model', text:reply});
+
+    if(!missing.length && (ask === 'done' || (!ask && allFilled()))){
       finish(reply || '접수 내용을 확인해 보세요.');
       return;
     }
@@ -945,6 +978,15 @@
       speak((which === 'to_phone' ? '도착지 번호 ' : '출발지 번호 ') + num + '로 넣었습니다.', function(){
         setTimeout(function(){
           if(state.step !== 'ask') return;
+          var miss = REQUIRED.filter(function(k){ return !filled(k); });
+          if(miss.length){
+            state.field = miss[0];
+            var mp = missingPrompt(miss);
+            state.aiReply = mp;
+            render();
+            speak(mp, function(){ setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400); });
+            return;
+          }
           var nq = Q.filter(function(x){ return !filled(x.key); })[0];
           if(!nq){ finish(receiptLine()); return; }
           state.field = nq.key; render(); askCurrent();
@@ -955,10 +997,11 @@
 
     if(state.aiOff || !window.fetch){ handleLocal(text); return; }
 
-    // 같은 칸을 세 번 넘게 되물으면 손님이 방금 한 말을 그 칸에 그대로 넣고 넘어간다
+    // 같은 칸을 세 번 넘게 되물어도 잡담은 칸에 억지로 넣지 않는다 (전화번호는 숫자만 허용)
     if(state.field && (state.repeat || 0) >= 2 && !filled(state.field)){
-      var forced = answerFor(state.field, text) || cleanPlace(text);
-      if(forced){ state.data[state.field] = forced; syncForm(); flashField(state.field); }
+      var forced = answerFor(state.field, text);
+      if(state.field === 'from_phone' || state.field === 'to_phone' || state.field === 'phone') forced = parsePhone(text);
+      if(forced && forced.length <= 40){ state.data[state.field] = forced; syncForm(); flashField(state.field); }
       state.repeat = 0;
     }
 
