@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소리 시험</title>
+<style>
+ body{font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;margin:0;padding:18px;background:#f4f6fa;color:#16305e}
+ h1{font-size:19px;margin:0 0 6px}
+ p{font-size:14px;line-height:1.6;margin:0 0 14px}
+ button{display:block;width:100%;margin:0 0 10px;padding:16px;font-size:17px;font-weight:700;color:#fff;background:#16305e;border:0;border-radius:12px}
+ button.alt{background:#0b7a4b}
+ #log{margin-top:14px;padding:12px;background:#fff;border-radius:10px;font-size:13px;line-height:1.7;white-space:pre-wrap;min-height:120px;font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<h1>소리 시험</h1>
+<p>단추를 한 번 누르면 소리가 나야 합니다. 안 나오면 아래 기록을 그대로 알려 주세요.</p>
+<button id="b1">① 기본 목소리로 시험</button>
+<button id="b2" class="alt">② 목록의 한국어 목소리로 시험</button>
+<div id="log">준비됨</div>
+<script>
+var log = document.getElementById('log'), lines = [];
+function out(s){ lines.push(s); log.textContent = lines.join('\n'); }
+var SS = window.speechSynthesis;
+out('speechSynthesis: ' + (SS ? '있음' : '없음'));
+var voices = [];
+function loadV(){
+  try{ voices = SS.getVoices() || []; }catch(e){ out('getVoices 오류: ' + e.message); }
+  out('목소리 수: ' + voices.length + ' / 한국어: ' + voices.filter(function(v){return /^ko/i.test(v.lang);}).length);
+}
+if(SS){ loadV(); SS.onvoiceschanged = loadV; }
+
+function run(mode){
+  lines = []; out('시험 ' + mode + ' 시작');
+  if(!SS){ out('이 브라우저에는 음성 기능이 없습니다'); return; }
+  out('speaking=' + SS.speaking + ' pending=' + SS.pending + ' paused=' + SS.paused);
+  try{ SS.cancel(); }catch(e){}
+  setTimeout(function(){
+    var u = new SpeechSynthesisUtterance('안녕하세요. 소리 시험입니다. 잘 들리면 이 문장이 들립니다.');
+    u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1; u.volume = 1;
+    if(mode === 2){
+      var ko = voices.filter(function(v){ return /^ko/i.test(v.lang); });
+      if(ko[0]){ u.voice = ko[0]; out('목소리: ' + ko[0].name + ' / ' + (ko[0].localService ? '기기 내장' : '인터넷')); }
+      else out('한국어 목소리 목록이 비어 있음');
+    }
+    u.onstart = function(){ out('▶ 소리 시작됨'); };
+    u.onend = function(){ out('■ 소리 끝'); };
+    u.onerror = function(e){ out('⚠ 오류: ' + (e.error || '알 수 없음')); };
+    out('speak 호출');
+    try{ SS.speak(u); }catch(e){ out('speak 오류: ' + e.message); }
+    setTimeout(function(){ out('1.5초 뒤 상태: speaking=' + SS.speaking + ' pending=' + SS.pending + ' paused=' + SS.paused); }, 1500);
+  }, 250);
+}
+document.getElementById('b1').onclick = function(){ run(1); };
+document.getElementById('b2').onclick = function(){ run(2); };
+</script>
+</body>
+</html>
