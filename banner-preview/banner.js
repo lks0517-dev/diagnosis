@@ -13,7 +13,7 @@
   /* 챗GPT 요금조회 배너 숨김 */
   var hideFare = true;
   if (hideFare && document.querySelectorAll) {
-    var fs = document.querySelectorAll('a[href*="chatgpt.site"]');
+    var fs = document.querySelectorAll('a[href*="shinwa8080-fare"]');
     for (var i = 0; i < fs.length; i++) {
       var w = fs[i].parentElement;
       (w || fs[i]).style.display = 'none';
