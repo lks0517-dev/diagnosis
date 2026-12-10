@@ -7,8 +7,18 @@
 */
 (function () {
   /* 정지 스위치: true면 나옴, false면 모든 사이트에서 배너가 나오지 않음 */
-  var BANNER_ON = false;
+  var BANNER_ON = true;
   if (!BANNER_ON) return;
+
+  /* 챗GPT 요금조회 배너 숨김 */
+  var hideFare = true;
+  if (hideFare && document.querySelectorAll) {
+    var fs = document.querySelectorAll('a[href*="chatgpt.site"]');
+    for (var i = 0; i < fs.length; i++) {
+      var w = fs[i].parentElement;
+      (w || fs[i]).style.display = 'none';
+    }
+  }
 
   var CFG = {
     href: '/bbs/content.php?co_id=voice',
