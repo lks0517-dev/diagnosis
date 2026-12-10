@@ -671,7 +671,7 @@
       if(gen !== greetGen) return;               // 더 새로운 인사가 시작됐으면 이전 인사는 버린다
       if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
       if(i >= lines.length){
-        startListen();
+        if(spokeOnce){ startListen(); } else { showUnlockTip(); }
         return;
       }
       if(i === 2){
@@ -1470,15 +1470,7 @@
   greet();
   setTimeout(function(){ if(!spokeOnce) showUnlockTip(); }, 1600);
 
-  // 휴대폰이 첫 소리 재생 전에는 마이크를 막는다. 첫 터치 한 번을 기회로 삼아 저절로 켠다.
-  document.addEventListener('click', function(e){
-    if(e.target && e.target.closest && e.target.closest('#mic')) return;
-    if(state.listening || state.busy || state.step === 'confirm') return;
-    if(state.step === 'start' && !state.msgs.length && !state.greetDone){
-      greet(); return;
-    }
-    startListen();
-  }, {once:true, capture:true});
+  // 마이크는 인사가 실제로 나간 뒤에만 묻는다. 화면을 처음 눌렀다고 마이크 허용창을 띄우지 않는다.
 
   // 중계소를 미리 깨워 둔다 (첫 통화가 느려지지 않게). 실패해도 그냥 넘어간다.
   if(window.fetch){
