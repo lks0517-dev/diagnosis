@@ -719,6 +719,7 @@
       case 'pay':     v = parsePay(text) || cleanPlace(text); break;
       case 'from_detail': v = cleanPlace(text); break;
       case 'from_phone': v = parsePhone(text) || (/같/.test(text) ? '문자 발신번호와 같음' : ''); break;
+      case 'phone_which': v = /도착|받는|받으실|수령|도착지/.test(text) ? 'to_phone' : 'from_phone'; break;
       case 'to_detail':   v = cleanPlace(text); break;
       case 'phone':   v = parsePhone(text); break;
     }
@@ -811,6 +812,17 @@
       if(state.data.hasOwnProperty(k) && state.data[k] && state.data[k] !== before[k]) flashField(k);
     }
 
+    // 번호를 하나만 말씀하셨으면 출발지 번호인지 도착지 번호인지 되묻는다
+    if(state.data.phone && !state.data.from_phone && !state.data.to_phone){
+      state.step = 'ask';
+      state.field = 'phone_which';
+      state.aiReply = '';
+      render();
+      var pq = '말씀하신 번호 ' + state.data.phone + ', 출발지 전화번호인가요? 도착지 번호인가요?';
+      speak(pq, function(){ setTimeout(function(){ if(state.step === 'ask') startListen(); }, 400); });
+      return;
+    }
+
     var reply = String(j.reply || '').replace(/\s+/g,' ').trim();
     if(reply) state.msgs.push({role:'model', text:reply});
 
@@ -877,6 +889,26 @@
     }
 
     state.msgs.push({role:'user', text:text});
+
+    // 출발지·도착지 어느 번호인지 되묻는 중이면 그 답을 그 칸에 넣는다
+    if(state.field === 'phone_which'){
+      var num = parsePhone(text) || state.data.phone || '';
+      var which = answerFor('phone_which', text);
+      if(num) state.data[which] = num;
+      state.data.phone = '';
+      state.field = null;
+      syncForm(); flashField(which);
+      state.step = 'ask';
+      speak((which === 'to_phone' ? '도착지 번호 ' : '출발지 번호 ') + num + '로 넣었습니다.', function(){
+        setTimeout(function(){
+          if(state.step !== 'ask') return;
+          var nq = Q.filter(function(x){ return !filled(x.key); })[0];
+          if(!nq){ finish(receiptLine()); return; }
+          state.field = nq.key; render(); askCurrent();
+        }, 400);
+      });
+      return;
+    }
 
     if(state.aiOff || !window.fetch){ handleLocal(text); return; }
 
