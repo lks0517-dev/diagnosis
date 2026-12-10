@@ -16,7 +16,7 @@
     var fs = document.querySelectorAll('a[href*="shinwa8080-fare"]');
     for (var i = 0; i < fs.length; i++) {
       var w = fs[i].parentElement;
-      (w || fs[i]).style.display = 'none';
+      killBanner(w || fs[i]);
     }
   }
 
@@ -29,9 +29,20 @@
       var t = (ds[j].innerText || ds[j].textContent || '');
       if (t.indexOf('\uBB34\uB8CC\uB85C \uACB0\uACFC \uBCF4\uAE30') >= 0) {
         var pw = ds[j].parentElement;
-        (pw || ds[j]).style.display = 'none';
+        killBanner(pw || ds[j]);
+        killBanner(ds[j]);
       }
     }
+  }
+
+
+  function killBanner(el) {
+    if (!el) return;
+    el.style.setProperty('display', 'none', 'important');
+    el.setAttribute('hidden', 'hidden');
+    el.style.setProperty('visibility', 'hidden', 'important');
+    el.style.setProperty('height', '0', 'important');
+    el.style.setProperty('margin', '0', 'important');
   }
 
   var CFG = {
