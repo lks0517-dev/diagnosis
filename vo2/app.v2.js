@@ -148,20 +148,29 @@
       }
       function makeU(){
         var v = new SpeechSynthesisUtterance(text);
-        v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1;
+        v.lang = 'ko-KR'; v.rate = 0.95; v.pitch = 1; v.volume = 1;
         v.onstart = function(){ started = true; spokeOnce = true; };
         v.onend = v.onerror = finish;
         return v;
       }
-      // 크롬 안드로이드는 '멈춤' 직후 곧바로 말하면 그 말을 그냥 버린다. 사이를 조금 띄운다.
       var u = makeU();
-      try{ speechSynthesis.cancel(); }catch(e){}
-      // 안전장치: 휴대폰 음성 엔진이 끝 신호를 주지 않아도 다음 말로 넘어가게 한다
+      var busyNow = false;
+      try{ busyNow = !!(speechSynthesis.speaking || speechSynthesis.pending); }catch(e){}
+      // 안전장치: 휴대폰 음성 엔진이 시작 신호를 아예 안 주거나(1.8초) 끝 신호를 안 주어도 멈추지 않게 한다
       wd = setTimeout(finish, Math.max(7000, (text.length * 330) + 5000));
-      setTimeout(function(){
+      startWd = setTimeout(function(){ if(!started && !done) finish(); }, busyNow ? 2100 : 1800);
+      function goSpeak(){
         if(done) return;
         try{ if(speechSynthesis.paused) speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){ finish(); }
-      }, 260);
+      }
+      if(busyNow){
+        // 크롬 안드로이드는 말하던 중 '멈춤' 직후 곧바로 말하면 버린다. 사이를 조금 띄운다.
+        try{ speechSynthesis.cancel(); }catch(e){}
+        setTimeout(goSpeak, 220);
+      } else {
+        // 대기 중일 때는 클릭/터치 직후 바로 말해야 모바일 브라우저 오디오 잠금이 풀린다.
+        goSpeak();
+      }
     }catch(e){ state.aiSpeaking = false; setMic(false); if(onend) setTimeout(onend, 50); }
   }
 
@@ -657,44 +666,23 @@
   }
 
   /* 첫 인사 → 잠시 뒤 첫 질문 (화면·소리 둘 다) */
-  var greetTimer = null, greetGen = 0;
+  var greetTimer = null, greetGen = 0, greetStarted = false;
   function greet(){
     if(greetTimer){ clearTimeout(greetTimer); greetTimer = null; }
+    greetStarted = true;
     greetGen++; var gen = greetGen;
-    // 한 문장씩, 끝나고 한 박자 쉬었다가 다음 말을 한다
-    var lines = [
-      '안녕하세요. 신화8080입니다.',
-      '말로 편하게 주문하실 수 있어요.',
-      '먼저 출발지 주소를 알려 주세요.'
-    ];
-    function step(i){
-      if(gen !== greetGen) return;               // 더 새로운 인사가 시작됐으면 이전 인사는 버린다
-      if(state.msgs.length) return;              // 손님이 먼저 말했으면 그만
-      if(i >= lines.length){
-        if(spokeOnce){ startListen(); } else { hintNoSound(); }
-        return;
-      }
-      if(i === 2){
-        if(state.step !== 'start') return;
-        state.greeted = true;
-        render();
-      }
-      if(i === lines.length - 1){
-        speak(lines[i], function(){ state.greetDone = true;
-        setTimeout(function(){
-          if(state.busy || state.step === 'confirm') return;
-          step(i + 1);
-        }, i === 2 ? 400 : 900);                // 말 사이에 한 박자
-      });} else {
-        speak(lines[i], function(){
-          setTimeout(function(){
-            if(state.busy || state.step === 'confirm') return;
-            step(i + 1);
-          }, 900);
-        });
-      }
-    }
-    step(0);
+    state.greeted = true;
+    if(state.step === 'start') render();
+    var intro = '안녕하세요. 신화8080입니다. 말로 편하게 주문하실 수 있어요. 먼저 출발지 주소를 알려 주세요.';
+    speak(intro, function(){
+      if(gen !== greetGen) return;
+      state.greetDone = true;
+      setTimeout(function(){
+        if(gen !== greetGen) return;
+        if(state.busy || state.step === 'confirm' || state.msgs.length) return;
+        startListen();
+      }, 300);
+    });
   }
 
   function isDoneWord(t){
@@ -1343,7 +1331,7 @@
   $('mic').onclick = function(){
     // 손님이 마이크를 처음 누르면 그때 안내가 나가고, 이어서 마이크를 묻는다
     if(!soundOpened) openSound();
-    if(!spokeOnce && !state.msgs.length && state.step === 'start'){ greet(); return; }
+    if(!spokeOnce && !greetStarted && !state.msgs.length && state.step === 'start'){ greet(); return; }
     startListen();
   };
 
@@ -1455,7 +1443,7 @@
   soundBtn.onclick = function(){
     // 이 단추는 소리를 켜고 지금 안내를 다시 들려주기만 한다 — 잘못 누르면 소리가 꺼지는 일이 없게
     openSound();
-    if(!spokeOnce && !state.msgs.length && state.step === 'start'){ greet(); return; }
+    if(!spokeOnce && !greetStarted && !state.msgs.length && state.step === 'start'){ greet(); return; }
     var q = $('q').textContent || '';
     var h = ($('hint').hidden ? '' : ($('hint').textContent || ''));
     speak((q + ' ' + h).trim());
@@ -1491,17 +1479,16 @@
     h.hidden = false;
     h.textContent = '마이크를 누르시면 안내가 시작됩니다.';
   }
-  // 첫 터치(스크롤 포함)에서 소리를 열고, 아직 안 들렸으면 인사를 다시 시작한다
+  // 첫 클릭에서 소리를 열고 인사를 시작한다 (touchstart는 모바일 오디오 잠금 해제가 안 되고 click과 이중 호출돼 제외)
   function firstTouch(e){
     if(!soundOpened) openSound();
     var t = e && e.target;
-    if(t && t.closest && t.closest('#mic')) return;   // 마이크는 마이크 쪽에서 인사를 시작한다
-    if(!spokeOnce && state.step === 'start' && !state.msgs.length){ greet(); }
+    if(t && t.closest && t.closest('#mic, #soundBtn, #hearBtn, #restartBtn')) return;
+    if(!spokeOnce && !greetStarted && state.step === 'start' && !state.msgs.length){ greet(); }
   }
-  document.addEventListener('touchstart', firstTouch, {once:true, capture:true});
   document.addEventListener('click', firstTouch, {once:true, capture:true});
   // 페이지를 열 때는 소리를 내지 않는다 — 손가락으로 처음 누른 순간에만 인사를 시작한다
-  setTimeout(function(){ if(!spokeOnce && !state.msgs.length) hintNoSound(); }, 2000);
+  setTimeout(function(){ if(!spokeOnce && !greetStarted && !state.msgs.length) hintNoSound(); }, 2000);
 
   // 마이크는 인사가 실제로 나간 뒤에만 묻는다. 화면을 처음 눌렀다고 마이크 허용창을 띄우지 않는다.
 
