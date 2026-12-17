@@ -92,7 +92,7 @@
   function mobileCss() {
     var rules = [
       ['.ai-wrap', ['margin:4px 0']],
-      ['.ai-a', ['gap:8px', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
+      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:8px', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
       ['.ai-left', ['display:contents']],
       ['.ai-icon', ['display:none']],
       ['.ai-texts', ['display:contents']],
