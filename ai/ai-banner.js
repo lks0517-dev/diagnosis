@@ -91,8 +91,8 @@
      구조: ① 제목 한 줄 ② 설명 한 줄 + 오른쪽 단추 (「24시간 접수」는 자리가 없어 모바일에서만 뺍니다) */
   function mobileCss() {
     var rules = [
-      ['.ai-wrap', ['margin:4px 0']],
-      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:8px', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
+      ['.ai-wrap', ['margin:0']],
+      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:0', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
       ['.ai-left', ['display:contents']],
       ['.ai-icon', ['display:none']],
       ['.ai-texts', ['display:contents']],
