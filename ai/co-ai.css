@@ -1,8 +1,0 @@
-/* 1599-3963.com/bbs/content.php?co_id=ai 부모 페이지 보정 (2026-12-17)
-   ① 좌측 제목(#ctt > header, "피클 전용 화물 주문 접수") 숨김 — <title>은 그대로 둔다
-   ② 모바일 스킨에서 #ctt_con 970px 고정폭 때문에 생기는 가로 넘침을 폰 폭에 맞춤
-      (PC 스킨에는 적용되지 않도록 .m_contents 안에서만) */
-#ctt>header{display:none!important}
-.m_contents #ctt_con,
-.m_contents #ctt_con>div{width:100%!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important}
-.m_contents #ctt_con iframe{display:block!important;width:100%!important;max-width:100%!important;border:0!important}
