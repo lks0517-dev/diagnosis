@@ -7,6 +7,13 @@
 <style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;}</style>
 </head>
 <body>
+<script>
+/* 「?m=1」로 부르면 폭과 상관없이 작은 폭용(모바일 자리) 모양으로 그립니다.
+   사이트의 MOBILE 헤드라인 하단 자리처럼 폭이 크게 나와도 잘리지 않게 하기 위함입니다. */
+(function(){
+  if (/[?&]m=1(&|$)/.test(location.search)) document.body.className += ' force-m';
+})();
+</script>
 <script src="https://lks0517-dev.github.io/diagnosis/ai/ai-banner.js"></script>
 <script>
 (function(){

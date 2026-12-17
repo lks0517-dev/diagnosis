@@ -68,6 +68,29 @@
   var iconHtml = '<span class="ai-icon" style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' +
     STYLE.iconBg + ';color:' + STYLE.iconColor + ';text-align:center;line-height:44px;font-weight:900;font-size:15px;letter-spacing:-0.5px;font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;">AI</span>';
 
+  /* 작은 폭용(모바일) 모양 — 520px 이하일 때, 그리고 데스크톱 폭의 '모바일 자리'에서 부를 때(body.force-m) 같은 규칙을 씁니다.
+     구조: ① 제목 한 줄 ② 설명 한 줄 ③ 왼쪽 「24시간 접수」 · 오른쪽 단추 */
+  var MOBILE_RULES = [
+    ['.ai-wrap', 'margin:5px 0'],
+    ['.ai-a', 'display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:5px 10px;border-width:3px;border-radius:8px;box-shadow:0 1px 2px rgba(11,32,58,0.14)'],
+    ['.ai-left', 'display:contents'],
+    ['.ai-icon', 'display:none'],
+    ['.ai-texts', 'display:contents'],
+    ['.ai-title', 'display:block;flex:0 0 100%;padding:0 0 5px;font-size:12.5px;line-height:1.25;letter-spacing:-0.3px;word-break:keep-all'],
+    ['.ai-descrow', 'display:contents'],
+    ['.ai-desc', 'display:block;flex:0 0 100%;min-width:0;font-size:10px;line-height:1.25;letter-spacing:-0.1px;word-break:keep-all'],
+    ['.ai-badge', 'display:inline-block;flex:0 0 auto;margin:3px 0 0;font-size:10px;font-weight:700;line-height:1.25;white-space:nowrap'],
+    ['.ai-btn', 'display:inline-block;flex:0 0 auto;margin:3px 0 0 auto;min-width:98.5px;padding:5px 10px;border-radius:999px;font-size:10px;line-height:1.2']
+  ];
+  function rulesCss(prefix) {
+    var out = '';
+    for (var i = 0; i < MOBILE_RULES.length; i++) {
+      out += prefix + MOBILE_RULES[i][0] + '{' + MOBILE_RULES[i][1] + ' !important}';
+    }
+    return out;
+  }
+  var mobileCss = '@media (max-width:520px){' + rulesCss('') + '}' + rulesCss('body.force-m ');
+
   var html =
     '<div class="ai-wrap" style="width:100%;box-sizing:border-box;margin:0;">' +
       '<a class="ai-a" href="' + HREF + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + STYLE.border + ';border-radius:10px;background-color:' + STYLE.bg1 + ';background-image:linear-gradient(100deg,' + STYLE.bg1 + ' 0%,' + STYLE.bg2 + ' 60%,' + STYLE.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
@@ -84,20 +107,7 @@
         '<span class="ai-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:161.27px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + STYLE.btnBg + ';color:' + STYLE.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + C.btn + '</span>' +
       '</a>' +
     '</div>' +
-    '<style>' +
-    '@media (max-width:520px){' +
-      '.ai-wrap{margin:5px 0 !important}' +
-      '.ai-a{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:0 !important;padding:5px 10px !important;border-width:3px !important;border-radius:8px !important;box-shadow:0 1px 2px rgba(11,32,58,0.14) !important}' +
-      '.ai-left{display:contents !important}' +
-      '.ai-icon{display:none !important}' +
-      '.ai-texts{display:contents !important}' +
-      '.ai-title{display:block !important;flex:0 0 100% !important;padding:0 0 5px !important;font-size:12.5px !important;line-height:1.25 !important;letter-spacing:-0.3px !important;word-break:keep-all !important}' +
-      '.ai-descrow{display:contents !important}' +
-      '.ai-desc{display:block !important;flex:0 1 auto !important;min-width:0 !important;font-size:10px !important;line-height:1.25 !important;letter-spacing:-0.1px !important;word-break:keep-all !important}' +
-      '.ai-badge{display:inline-block !important;flex:0 0 auto !important;margin-left:6px !important;font-size:10px !important;font-weight:700 !important;line-height:1.25 !important;white-space:nowrap !important}' +
-      '.ai-btn{display:inline-block !important;flex:0 0 auto !important;margin:0 0 0 auto !important;min-width:98.5px !important;padding:5px 10px !important;border-radius:999px !important;font-size:10px !important;line-height:1.2 !important}' +
-    '}' +
-    '</style>';
+    '<style>' + mobileCss + '</style>';
 
   /* 이 스크립트가 놓인 자리에 그대로 그립니다. */
   if (document.currentScript && document.currentScript.parentNode) {
