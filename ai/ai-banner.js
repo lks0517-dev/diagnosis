@@ -82,7 +82,7 @@
             '</span>' +
           '</span>' +
         '</span>' +
-        '<span class="ai-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;text-align:center;padding:6px 16px;border-radius:999px;background-color:' + STYLE.btnBg + ';color:' + STYLE.btnColor + ';font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap;">' + C.btn + '</span>' +
+        '<span class="ai-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;text-align:center;padding:6px 16px;border-radius:999px;background-color:' + STYLE.btnBg + ';color:' + STYLE.btnColor + ';font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap;">' + C.btn.replace('바로가기', '<span class="ai-bt">바로가기</span>') + '</span>' +
       '</a>' +
     '</div>' +
     '<style>' + mobileCss() + '</style>';
@@ -92,15 +92,14 @@
   function mobileCss() {
     var rules = [
       ['.ai-wrap', ['margin:0']],
-      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:0', 'padding:4px 9px', 'border-width:2px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
-      ['.ai-left', ['display:contents']],
+      ['.ai-a', ['display:flex', 'flex-wrap:nowrap', 'align-items:center', 'gap:8px', 'padding:5px 10px', 'border-width:2px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
+      ['.ai-left', ['display:flex', 'align-items:center', 'flex:1 1 auto', 'min-width:0']],
       ['.ai-icon', ['display:none']],
-      ['.ai-texts', ['display:contents']],
-      ['.ai-title', ['display:block', 'flex:0 0 100%', 'padding:0 0 2px', 'font-size:12px', 'line-height:1.2', 'letter-spacing:-0.3px']],
-      ['.ai-descrow', ['display:contents']],
-      ['.ai-badge', ['display:none']],
-      ['.ai-desc', ['display:block', 'flex:1 1 auto', 'min-width:0', 'font-size:9.5px', 'line-height:1.2', 'letter-spacing:-0.1px']],
-      ['.ai-btn', ['display:inline-block', 'flex:0 0 auto', 'margin:0 0 0 auto', 'min-width:0', 'padding:4px 9px', 'border-radius:999px', 'font-size:9.5px', 'line-height:1.2']]
+      ['.ai-texts', ['display:block', 'min-width:0', 'flex:1 1 auto']],
+      ['.ai-title', ['display:block', 'flex:0 1 auto', 'padding:0', 'font-size:12px', 'line-height:1.25', 'letter-spacing:-0.3px', 'white-space:nowrap', 'overflow:hidden', 'text-overflow:ellipsis']],
+      ['.ai-descrow', ['display:none']],
+      ['.ai-bt', ['display:none']],
+      ['.ai-btn', ['display:inline-block', 'flex:0 0 auto', 'margin:0', 'min-width:0', 'padding:5px 9px', 'border-radius:999px', 'font-size:10px', 'line-height:1.2']]
     ];
     function build(prefix) {
       var out = '';
