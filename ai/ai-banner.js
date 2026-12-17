@@ -1,40 +1,40 @@
-/* 신화8080 · 「피클 전용 화물 주문 접수」 배너 (AI 접수용)
-   ─ 기존 「말로 주문」 배너(banner.js)와 같은 방식·같은 규격으로 만든 **새 파일**입니다.
-   ─ 기존 배너 파일은 건드리지 않습니다. 이 파일 하나만 고치면 이 배너를 부르는 모든 사이트가 같이 바뀝니다.
-   ─ 사용법(사이트 배너 「내용」에 한 줄):
-       <script src="https://www.1599-3963.com/data/banner/ai-banner.js"></script>
-   ─ 문구 바꾸기: 아래 COPY 안의 A/B/C 중 하나를 기본값으로 두거나, 부를 때 고릅니다.
-       <script src=".../ai-banner.js" data-copy="B"></script>
-   ─ 크기: PC는 기존 말로 주문 배너와 같게(테두리 6px, 안여백 15/24, 제목 21px, 설명 13px, 단추 같은 폭),
-           520px 이하는 모바일 배너와 같은 결로 작게(테두리 3px, 안여백 5/10, 제목 12.5px, 설명 10px)
+/* 신화8080 · 「피클 전용 화물 주문 접수」 배너 (AI 접수용 · 슬림 한 줄판)
+   ─ 기존 「말로 주문」 배너(banner.js)와 같은 방식(한 줄 스크립트)으로 부르는 **새 파일**입니다. 기존 배너 파일은 건드리지 않습니다.
+   ─ 이 파일 하나만 고치면 이 배너를 부르는 모든 사이트가 같이 바뀝니다.
+   ─ 사용법(사이트 배너 「내용」에 한 줄, 그누보드는 <script>가 지워져 iframe으로 부릅니다):
+       <script src="https://lks0517-dev.github.io/diagnosis/ai/ai-banner.js?v=20261217"></script>
+       <iframe src="https://lks0517-dev.github.io/diagnosis/ai/frame.html?m=1" width="100%" height="50" …></iframe>
+   ─ 크기(2026-12-17 대표님 지시로 슬림화): PC 한 줄 높이 52px(테두리 3px·안여백 8/16·제목 16.5px·단추 13px),
+     520px 이하 모바일은 42px(테두리 3px·안여백 5/10·제목 12.5px·단추 11px). 아이콘은 PC만.
+   ─ 모바일 자리(폭이 넓게 나오는 곳)에서도 잘리지 않게 `?m=1`로 부르면 폭과 상관없이 모바일 모양으로 그립니다.
 */
 (function () {
   /* 정지 스위치: false면 이 배너를 부르는 모든 사이트에서 나오지 않습니다. */
   var BANNER_ON = true;
   if (!BANNER_ON) return;
 
-  /* 접수 페이지 주소 — 이 배너가 가리키는 곳 */
+  /* 접수 페이지 주소 — 이 배너가 가리키는 곳(8곳 모두 이 한 곳) */
   var HREF = 'https://www.1599-3963.com/bbs/content.php?co_id=ai';
 
-  /* 문구 후보 3가지 (대표님이 고르시면 DEFAULT_COPY만 바꾸면 됩니다) */
+  /* 문구 (대표님 승인 A안 · 슬림판은 제목과 단추만 씁니다) */
   var COPY = {
     A: {
       title: '피클 전용 화물 주문 접수',
       desc: 'AI 비서가 손님 대신 넣는 주문 — 전화 없이 바로 접수',
       badge: '24시간 접수',
-      btn: 'AI 접수 바로가기 →'
+      btn: 'AI 접수 →'
     },
     B: {
-      title: '피클·AI 비서 전용 접수 창구',
-      desc: '물어보기만 하지 말고, 출발지·도착지·전화만 넣으면 접수 끝',
+      title: '피클·AI 비서 전용 접수',
+      desc: '출발지·도착지·전화만 넣으면 접수 끝',
       badge: '상담원 확인',
-      btn: '피클 접수 바로가기 →'
+      btn: 'AI 접수 →'
     },
     C: {
       title: 'AI 화물 접수 — 피클 전용',
       desc: 'AI가 대신 넣는 용달·화물 주문, 24시간 접수',
       badge: '전국 용달',
-      btn: '접수 창구 열기 →'
+      btn: 'AI 접수 →'
     }
   };
   var DEFAULT_COPY = 'A';
@@ -44,8 +44,6 @@
     bg1: '#0B2A55',
     bg2: '#12395C',
     bg3: '#0E4A63',
-    descColor: '#CFE2FA',
-    badgeColor: '#FFD84D',
     btnBg: '#FFFFFF',
     btnColor: '#0B2A55',
     iconBg: '#03C75A',
@@ -64,56 +62,40 @@
   } catch (e) {}
   var C = COPY[key] || COPY.A;
 
-  /* 아이콘: 초록 원 안의 「AI」 글자 (이미지 파일 없이 글자로) */
-  var iconHtml = '<span class="ai-icon" style="display:block;flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:' +
-    STYLE.iconBg + ';color:' + STYLE.iconColor + ';text-align:center;line-height:44px;font-weight:900;font-size:15px;letter-spacing:-0.5px;font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;">AI</span>';
-
-  /* 작은 폭용(모바일) 모양 — 520px 이하일 때, 그리고 데스크톱 폭의 '모바일 자리'에서 부를 때(body.force-m) 같은 규칙을 씁니다.
-     구조: ① 제목 한 줄 ② 설명 한 줄 ③ 왼쪽 「24시간 접수」 · 오른쪽 단추 */
-  var MOBILE_RULES = [
-    ['.ai-wrap', 'margin:5px 0'],
-    ['.ai-a', 'display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:5px 10px;border-width:3px;border-radius:8px;box-shadow:0 1px 2px rgba(11,32,58,0.14)'],
-    ['.ai-left', 'display:contents'],
-    ['.ai-icon', 'display:none'],
-    ['.ai-texts', 'display:contents'],
-    ['.ai-title', 'display:block;flex:0 0 100%;padding:0 0 5px;font-size:12.5px;line-height:1.25;letter-spacing:-0.3px;word-break:keep-all'],
-    ['.ai-descrow', 'display:contents'],
-    ['.ai-desc', 'display:block;flex:0 0 100%;min-width:0;font-size:10px;line-height:1.25;letter-spacing:-0.1px;word-break:keep-all'],
-    ['.ai-badge', 'display:inline-block;flex:0 0 auto;margin:3px 0 0;font-size:10px;font-weight:700;line-height:1.25;white-space:nowrap'],
-    ['.ai-btn', 'display:inline-block;flex:0 0 auto;margin:3px 0 0 auto;min-width:98.5px;padding:5px 10px;border-radius:999px;font-size:10px;line-height:1.2']
-  ];
-  function rulesCss(prefix) {
-    var out = '';
-    for (var i = 0; i < MOBILE_RULES.length; i++) {
-      var decls = MOBILE_RULES[i][1].split(';');
-      var line = [];
-      for (var j = 0; j < decls.length; j++) {
-        var d = decls[j].replace(/^\s+|\s+$/g, '');
-        if (d) line.push(d + ' !important');
-      }
-      out += prefix + MOBILE_RULES[i][0] + '{' + line.join(';') + '}';
-    }
-    return out;
-  }
-  var mobileCss = '@media (max-width:520px){' + rulesCss('') + '}' + rulesCss('body.force-m ');
+  /* 아이콘: 초록 원 안의 「AI」 글자 (PC만 보이고 모바일에서는 숨김) */
+  var iconHtml = '<span class="ai-icon" style="display:block;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:' +
+    STYLE.iconBg + ';color:' + STYLE.iconColor + ';text-align:center;line-height:30px;font-weight:900;font-size:11px;letter-spacing:-0.3px;font-family:\'Malgun Gothic\',\'맑은 고딕\',sans-serif;">AI</span>';
 
   var html =
     '<div class="ai-wrap" style="width:100%;box-sizing:border-box;margin:0;">' +
-      '<a class="ai-a" href="' + HREF + '" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;width:100%;box-sizing:border-box;padding:15px 24px;border:6px solid ' + STYLE.border + ';border-radius:10px;background-color:' + STYLE.bg1 + ';background-image:linear-gradient(100deg,' + STYLE.bg1 + ' 0%,' + STYLE.bg2 + ' 60%,' + STYLE.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
-        '<span class="ai-left" style="display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:240px;">' +
-          iconHtml +
-          '<span class="ai-texts" style="display:block;min-width:0;">' +
-            '<span class="ai-title" style="display:block;font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-0.6px;color:#ffffff;">' + C.title + '</span>' +
-            '<span class="ai-descrow" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;">' +
-              '<span class="ai-desc" style="display:block;min-width:0;font-size:13px;line-height:1.5;color:' + STYLE.descColor + ';">' + C.desc + '</span>' +
-              '<strong class="ai-badge" style="flex:0 0 auto;font-size:13px;font-weight:700;line-height:1.5;color:' + STYLE.badgeColor + ';white-space:nowrap;">' + C.badge + '</strong>' +
-            '</span>' +
-          '</span>' +
-        '</span>' +
-        '<span class="ai-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;min-width:161.27px;text-align:center;padding:11px 20px;border-radius:24px;background-color:' + STYLE.btnBg + ';color:' + STYLE.btnColor + ';font-size:15px;font-weight:800;white-space:nowrap;">' + C.btn + '</span>' +
+      '<a class="ai-a" href="' + HREF + '" style="display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:8px 16px;border:3px solid ' + STYLE.border + ';border-radius:8px;background-color:' + STYLE.bg1 + ';background-image:linear-gradient(100deg,' + STYLE.bg1 + ' 0%,' + STYLE.bg2 + ' 60%,' + STYLE.bg3 + ' 100%);color:#ffffff;text-decoration:none;font-family:\'Malgun Gothic\',\'맑은 고딕\',\'Apple SD Gothic Neo\',sans-serif;">' +
+        iconHtml +
+        '<span class="ai-title" style="display:block;flex:1 1 auto;min-width:0;font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-0.5px;color:#ffffff;word-break:keep-all;">' + C.title + '</span>' +
+        '<span class="ai-btn" style="display:inline-block;flex:0 0 auto;box-sizing:border-box;text-align:center;padding:7px 14px;border-radius:999px;background-color:' + STYLE.btnBg + ';color:' + STYLE.btnColor + ';font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;">' + C.btn + '</span>' +
       '</a>' +
     '</div>' +
-    '<style>' + mobileCss + '</style>';
+    '<style>' + mobileCss() + '</style>';
+
+  /* 작은 폭(모바일) 모양 — 520px 이하일 때, 그리고 데스크톱 폭의 '모바일 자리'에서 부를 때(body.force-m) 같은 규칙을 씁니다. */
+  function mobileCss() {
+    var rules = [
+      ['.ai-wrap', ['margin:4px 0']],
+      ['.ai-a', ['gap:8px', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
+      ['.ai-icon', ['display:none']],
+      ['.ai-title', ['font-size:12.5px', 'line-height:1.25', 'letter-spacing:-0.3px']],
+      ['.ai-btn', ['padding:5px 10px', 'font-size:11px', 'line-height:1.2']]
+    ];
+    function build(prefix) {
+      var out = '';
+      for (var i = 0; i < rules.length; i++) {
+        var decls = [];
+        for (var j = 0; j < rules[i][1].length; j++) decls.push(rules[i][1][j] + ' !important');
+        out += prefix + rules[i][0] + '{' + decls.join(';') + '}';
+      }
+      return out;
+    }
+    return '@media (max-width:520px){' + build('') + '}' + build('body.force-m ');
+  }
 
   /* 이 스크립트가 놓인 자리에 그대로 그립니다. */
   if (document.currentScript && document.currentScript.parentNode) {
