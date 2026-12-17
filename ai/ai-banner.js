@@ -92,15 +92,15 @@
   function mobileCss() {
     var rules = [
       ['.ai-wrap', ['margin:0']],
-      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:0', 'padding:5px 10px', 'border-width:3px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
+      ['.ai-a', ['display:flex', 'flex-wrap:wrap', 'gap:0', 'padding:4px 9px', 'border-width:2px', 'border-radius:7px', 'box-shadow:0 1px 2px rgba(11,32,58,0.12)']],
       ['.ai-left', ['display:contents']],
       ['.ai-icon', ['display:none']],
       ['.ai-texts', ['display:contents']],
-      ['.ai-title', ['display:block', 'flex:0 0 100%', 'padding:0 0 3px', 'font-size:12.5px', 'line-height:1.25', 'letter-spacing:-0.3px']],
+      ['.ai-title', ['display:block', 'flex:0 0 100%', 'padding:0 0 2px', 'font-size:12px', 'line-height:1.2', 'letter-spacing:-0.3px']],
       ['.ai-descrow', ['display:contents']],
       ['.ai-badge', ['display:none']],
-      ['.ai-desc', ['display:block', 'flex:1 1 auto', 'min-width:0', 'font-size:10px', 'line-height:1.25', 'letter-spacing:-0.1px']],
-      ['.ai-btn', ['display:inline-block', 'flex:0 0 auto', 'margin:0 0 0 auto', 'min-width:0', 'padding:5px 10px', 'border-radius:999px', 'font-size:10px', 'line-height:1.2']]
+      ['.ai-desc', ['display:block', 'flex:1 1 auto', 'min-width:0', 'font-size:9.5px', 'line-height:1.2', 'letter-spacing:-0.1px']],
+      ['.ai-btn', ['display:inline-block', 'flex:0 0 auto', 'margin:0 0 0 auto', 'min-width:0', 'padding:4px 9px', 'border-radius:999px', 'font-size:9.5px', 'line-height:1.2']]
     ];
     function build(prefix) {
       var out = '';
