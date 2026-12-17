@@ -569,6 +569,10 @@ GET(주소창): .../ai/?type=fare&from=...&to=...&tel=...&vehicle=1톤&time=12�
     var email = pick('email', 'mail', '회신메일');
     if (email) d.memo = '답 받을 메일: ' + email + (d.memo ? ' / ' + d.memo : '');
     if (d.vehicle && VEHICLES.indexOf(d.vehicle) < 0) d.vehicle = '';
+    /* 우리가 아는 값이 하나도 없으면(예: ?v=2 같은 캐시 회피용) 아무 것도 하지 않는다 */
+    var any = false;
+    Object.keys(d).forEach(function (k) { if (clean(d[k])) any = true; });
+    if (!any) return null;
     return d;
   }
 
