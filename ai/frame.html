@@ -14,7 +14,10 @@
   if (/[?&]m=1(&|$)/.test(location.search)) document.body.className += ' force-m';
 })();
 </script>
-<script src="https://lks0517-dev.github.io/diagnosis/ai/ai-banner.js?v=20261217z"></script>
+<script>
+/* 배너 파일을 부를 때마다 새로 받아 옵니다(폰에 옛 배너가 남지 않게). */
+document.write('<script src="https://lks0517-dev.github.io/diagnosis/ai/ai-banner.js?t=' + (new Date()).getTime() + '"><\/script>');
+</script>
 <script>
 (function(){
   var fix = function(){
