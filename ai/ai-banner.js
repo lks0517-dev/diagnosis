@@ -85,7 +85,13 @@
   function rulesCss(prefix) {
     var out = '';
     for (var i = 0; i < MOBILE_RULES.length; i++) {
-      out += prefix + MOBILE_RULES[i][0] + '{' + MOBILE_RULES[i][1] + ' !important}';
+      var decls = MOBILE_RULES[i][1].split(';');
+      var line = [];
+      for (var j = 0; j < decls.length; j++) {
+        var d = decls[j].replace(/^\s+|\s+$/g, '');
+        if (d) line.push(d + ' !important');
+      }
+      out += prefix + MOBILE_RULES[i][0] + '{' + line.join(';') + '}';
     }
     return out;
   }
