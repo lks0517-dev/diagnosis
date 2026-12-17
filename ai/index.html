@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피클 전용 화물 주문 접수 | AI 비서 용달·화물 주문 · 신화8080 1599-3963</title>
+<meta name="description" content="피클(Pickle) 전용 화물 주문 접수 창구입니다. AI 비서가 손님을 대신해 용달·화물 주문을 넣습니다. 출발지·도착지·출발지 전화번호 세 칸만 보내면 접수되고, 나머지는 상담원이 확인 후 전화드립니다. 전국 용달·화물 24시간 접수, 신화8080 1599-3963.">
+<meta name="keywords" content="피클 전용, AI 화물 접수, AI 비서 용달 주문, 용달 화물 주문, 전국 용달, 1599-3963, 신화8080">
+<meta name="robots" content="index, follow">
+<meta name="author" content="(주)신화8080">
+<link rel="canonical" href="https://lks0517-dev.github.io/diagnosis/ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="피클 전용 화물 주문 접수 — 신화8080 1599-3963">
+<meta property="og:description" content="AI 비서(피클)가 손님 대신 넣는 용달·화물 주문 창구. 출발지·도착지·전화번호만 보내면 접수.">
+<meta property="og:url" content="https://lks0517-dev.github.io/diagnosis/ai/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "피클 전용 화물 주문 접수 (신화8080)",
+  "serviceType": "용달·화물 운송 주문 접수",
+  "description": "AI 비서(피클)가 손님을 대신해 용달·화물 주문을 넣는 전용 접수 창구입니다. 출발지·도착지·출발지 전화번호 세 칸으로 접수되며, 나머지 칸은 비어 있어도 상담원이 확인 후 전화드립니다.",
+  "provider": {
+    "@type": "Organization",
+    "name": "(주)신화8080",
+    "alternateName": "신화8080 용달·화물",
+    "telephone": "1599-3963",
+    "url": "https://www.1599-3963.com/",
+    "areaServed": "대한민국"
+  },
+  "areaServed": "대한민국",
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://lks0517-dev.github.io/diagnosis/ai/",
+    "servicePhone": "1599-3963",
+    "availableLanguage": ["ko"]
+  }
+}
+</script>
+<style>
+  :root{
+    --navy:#12395c;
+    --navy2:#0b2a55;
+    --green:#03c75a;
+    --yellow:#FFD84D;
+    --ink:#16232e;
+    --line:#d7e2ee;
+    --soft:#f2f6fb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef3f9;
+    color:var(--ink);
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:18px 16px;margin:0 0 12px;
+    box-shadow:0 1px 3px rgba(11,32,58,.06);
+  }
+  header.card{
+    background-color:var(--navy2);
+    background-image:linear-gradient(120deg,var(--navy2) 0%,#0e4a63 60%,#0f6b47 100%);
+    border:0;color:#fff;padding:20px 16px 18px;
+  }
+  .eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;color:#cfe2fa;letter-spacing:.2px}
+  h1{margin:0 0 8px;font-size:24px;line-height:1.3;letter-spacing:-.6px;font-weight:800}
+  h1 .pickle{color:var(--yellow)}
+  .sub{margin:0 0 10px;font-size:15px;color:#e8f2ff}
+  .guide{
+    margin:0;font-size:14px;color:#d9e8ff;background:rgba(255,255,255,.1);
+    border-radius:10px;padding:9px 11px;
+  }
+  .guide a{color:var(--yellow);font-weight:700;text-underline-offset:2px}
+  h2{margin:0 0 10px;font-size:19px;color:var(--navy);letter-spacing:-.4px}
+  h3{margin:16px 0 6px;font-size:16px;color:var(--navy)}
+  p{margin:0 0 10px}
+  .hint{font-size:13.5px;color:#5c7186;margin:4px 0 0}
+  .req{color:#d92b2b;font-weight:800;margin-left:2px}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px;color:#1e3a52}
+  label:first-of-type{margin-top:4px}
+  input[type=text],input[type=tel],select,textarea{
+    width:100%;font-size:17px;font-family:inherit;color:var(--ink);
+    padding:12px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(3,199,90,.15)}
+  textarea{min-height:74px;resize:vertical}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1;min-width:0}
+  .btn{
+    display:block;width:100%;margin:18px 0 6px;padding:16px 18px;
+    border:0;border-radius:12px;background:var(--yellow);color:#17324d;
+    font-size:19px;font-weight:800;font-family:inherit;letter-spacing:-.2px;
+    cursor:pointer;box-shadow:0 2px 0 #d9b52f;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn.sub{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;font-size:16px;padding:12px}
+  .warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff4f4;border:1px solid #f3c9c9;color:#8d2020;font-size:14.5px}
+  .note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:#334c62;font-size:14.5px}
+  .receipt{
+    display:none;background:#eafaf0;border:2px solid var(--green);border-radius:16px;
+    padding:16px;margin:0 0 12px;
+  }
+  .receipt.show{display:block}
+  .receipt .no{font-size:22px;font-weight:800;color:#0a6b36;letter-spacing:-.3px;margin:2px 0 8px}
+  .receipt .big{font-size:16px;font-weight:700;color:#0a6b36;margin:0 0 8px}
+  pre{
+    margin:6px 0 0;padding:10px;border-radius:10px;background:#0f2233;color:#c9f7dc;
+    font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all;
+  }
+  code{background:#eef3f9;border-radius:5px;padding:1px 5px;font-size:14px;word-break:break-all}
+  .fare{
+    display:block;text-decoration:none;color:#17324d;background:#fff8df;
+    border:2px solid var(--yellow);border-radius:14px;padding:14px 15px;margin:0 0 12px;
+  }
+  .fare strong{display:block;font-size:17px;margin-bottom:3px}
+  .fare span{font-size:14px;color:#5a4a15}
+  ul{margin:6px 0 10px;padding-left:20px}
+  li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 12px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:700;white-space:nowrap}
+  .faq dt{font-weight:800;color:var(--navy);margin:12px 0 2px}
+  .faq dd{margin:0;font-size:15.5px;color:#2b4257}
+  footer{text-align:center;font-size:13px;color:#66798c;padding:8px 4px 0;line-height:1.7}
+  footer a{color:var(--navy)}
+  @media (max-width:420px){
+    body{font-size:16px}
+    h1{font-size:21px}
+    .card{padding:15px 13px;border-radius:14px}
+    .row{display:block}
+    .row>div+div{margin-top:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="card">
+    <p class="eyebrow">(주)신화8080 · 전국 용달·화물 · 1599-3963</p>
+    <h1><span class="pickle">피클</span> 전용 화물 주문 접수</h1>
+    <p class="sub">AI 비서(피클)가 손님을 대신해 넣는 용달·화물 주문 창구입니다.</p>
+    <p class="guide">직접 주문하시는 분은 <a href="https://www.1599-3963.com/bbs/content.php?co_id=voice">말로 주문</a>을 이용해 주세요. 이 화면은 AI 비서가 대신 넣는 곳입니다.</p>
+  </header>
+
+  <form id="orderForm" class="card" autocomplete="off">
+    <h2>주문 내용</h2>
+
+    <label for="name">상호 / 성함 <span class="hint" style="font-weight:400">(없으면 비워 두세요)</span></label>
+    <input type="text" id="name" name="name" placeholder="예) 홍길동 / ○○상회">
+
+    <label for="from">출발지 주소<span class="req">*</span></label>
+    <input type="text" id="from" name="from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+    <p class="hint">동 이름까지 적어 주세요. 도로명·건물 이름이 있으면 함께.</p>
+
+    <label for="from_detail">출발지 상세 <span class="hint" style="font-weight:400">(층·호수·동)</span></label>
+    <input type="text" id="from_detail" name="from_detail" placeholder="예) 101동 1203호">
+
+    <label for="to">도착지 주소<span class="req">*</span></label>
+    <input type="text" id="to" name="to" placeholder="예) 서울 마포구 성산동" required>
+    <p class="hint">동 이름까지 적어 주세요. 도로명·건물 이름이 있으면 함께.</p>
+
+    <label for="to_detail">도착지 상세 <span class="hint" style="font-weight:400">(층·호수·동)</span></label>
+    <input type="text" id="to_detail" name="to_detail" placeholder="예) 3층">
+
+    <label for="from_phone">출발지 전화번호<span class="req">*</span></label>
+    <input type="tel" id="from_phone" name="from_phone" inputmode="tel" placeholder="예) 010-1234-5678" required>
+
+    <label for="to_phone">도착지 전화번호 <span class="hint" style="font-weight:400">(모르면 비워 두세요)</span></label>
+    <input type="tel" id="to_phone" name="to_phone" inputmode="tel" placeholder="예) 010-1234-5678">
+
+    <label for="items">짐 <span class="hint" style="font-weight:400">(종류와 개수)</span></label>
+    <input type="text" id="items" name="items" placeholder="예) 냉장고 1개, 박스 3개">
+
+    <div class="row">
+      <div>
+        <label for="vehicle">차량</label>
+        <select id="vehicle" name="vehicle">
+          <option value="">모름 (상담원 확인)</option>
+          <option>오토바이</option>
+          <option>다마스</option>
+          <option>라보</option>
+          <option>1톤</option>
+          <option>1.4톤</option>
+          <option>2.5톤</option>
+          <option>3.5톤</option>
+          <option>5톤</option>
+          <option>8톤</option>
+          <option>11톤</option>
+          <option>25톤</option>
+        </select>
+      </div>
+      <div>
+        <label for="time">희망 시간</label>
+        <input type="text" id="time" name="time" placeholder="예) 내일 오전, 오늘 오후 3시">
+      </div>
+    </div>
+
+    <label for="pay">결제</label>
+    <select id="pay" name="pay">
+      <option value="">모름 (상담원 확인)</option>
+      <option>현장결제</option>
+      <option>선불</option>
+      <option>카드</option>
+    </select>
+
+    <label for="memo">적요 <span class="hint" style="font-weight:400">(전달할 말)</span></label>
+    <textarea id="memo" name="memo" placeholder="예) 엘리베이터 없음, 2명 필요"></textarea>
+
+    <button class="btn" id="send" type="submit">접수 보내기</button>
+    <p class="note">접수되면 접수번호가 나옵니다. 나머지는 상담원이 확인 후 바로 전화드립니다.</p>
+    <p class="warn" id="formWarn" style="display:none"></p>
+  </form>
+
+  <section class="receipt" id="receipt" aria-live="polite">
+    <p class="big" id="receiptBig">접수 중입니다...</p>
+    <p class="no" id="receiptNo"></p>
+    <div id="receiptBody"></div>
+  </section>
+
+  <form id="fareForm" class="card" autocomplete="off">
+    <h2>요금 조회 요청</h2>
+    <p class="note" style="margin-top:0">요금은 <strong>조회를 넣으면 상담원이 기존 요금 데이터로 찾아 회신</strong>합니다. 확정 전 금액을 지어내지 않습니다.</p>
+
+    <label for="f_from">출발지 주소<span class="req">*</span></label>
+    <input type="text" id="f_from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+
+    <label for="f_to">도착지 주소<span class="req">*</span></label>
+    <input type="text" id="f_to" placeholder="예) 부산 해운대구 우동" required>
+
+    <div class="row">
+      <div>
+        <label for="f_vehicle">차량</label>
+        <select id="f_vehicle">
+          <option value="">모름 (상담원 확인)</option>
+          <option>오토바이</option>
+          <option>다마스</option>
+          <option>라보</option>
+          <option>1톤</option>
+          <option>1.4톤</option>
+          <option>2.5톤</option>
+          <option>3.5톤</option>
+          <option>5톤</option>
+          <option>8톤</option>
+          <option>11톤</option>
+          <option>25톤</option>
+        </select>
+      </div>
+      <div>
+        <label for="f_time">희망 일시</label>
+        <input type="text" id="f_time" placeholder="예) 12월 20일 오전">
+      </div>
+    </div>
+
+    <label for="f_phone">회신받을 전화번호<span class="req">*</span></label>
+    <input type="tel" id="f_phone" inputmode="tel" placeholder="예) 010-1234-5678" required>
+
+    <label for="f_name">상호 / 성함 <span class="hint" style="font-weight:400">(없으면 비워 두세요)</span></label>
+    <input type="text" id="f_name" placeholder="예) 홍길동 / ○○상회">
+
+    <label for="f_memo">더 궁금한 점</label>
+    <textarea id="f_memo" placeholder="예) 2층이고 엘리베이터가 없습니다. 리프트 필요한가요?"></textarea>
+
+    <button class="btn sub" id="fareSend" type="submit">요금 조회 보내기</button>
+    <p class="hint">조회도 접수와 같은 곳(사무실 시트·메일)으로 들어갑니다. 상담원이 확인해 전화드립니다.</p>
+  </form>
+
+  <a class="fare" href="https://shinwa8080-fare.news8080.chatgpt.site/" target="_blank" rel="noopener">
+    <strong>참고 — 요금조회 페이지 (사람이 직접 볼 때)</strong>
+    <span>출발지·도착지와 차량으로 거리별 요금을 볼 수 있습니다. 이 화면은 확정 금액이 아니므로, 손님께 확정으로 말하지 말고 상담원 확인으로 안내하세요.</span>
+  </a>
+
+  <section class="card" id="ai">
+    <h2>AI가 읽는 안내 (피클·AI 비서용)</h2>
+    <p>이 창구는 <strong>AI 비서가 화면을 누르지 않고</strong> 주문을 넣을 수 있게 만들었습니다. 아래 두 가지 방법 중 편한 것을 쓰세요. 같은 내용이 <a href="ai.txt">ai.txt</a>에도 있습니다.</p>
+
+    <h3>1) 한 번에 접수 — POST (권장)</h3>
+    <p>아래 주소로 JSON을 POST하면 접수되고 접수번호가 돌아옵니다.</p>
+    <pre>POST https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec
+Content-Type: text/plain;charset=utf-8
+
+{"token":"swo-8f3c1a-2026","action":"order","page":"ai","uid":"임의8자",
+ "data":{"from":"경기 고양시 덕양구 원흥동","to":"서울 마포구 성산동",
+         "from_phone":"010-1234-5678","items":"냉장고 1개","time":"내일 오전"}}
+
+→ {"ok":true,"no":"20261217-1830-012","at":"2026-12-17 18:30:12","mail":true}</pre>
+
+    <h3>2) 주소창(GET)으로 접수</h3>
+    <p>아래처럼 주소에 값을 붙여 열면 자동으로 접수됩니다. (브라우저에서 여는 방식)</p>
+    <pre>https://lks0517-dev.github.io/diagnosis/ai/?from=경기 고양시 덕양구 원흥동&to=서울 마포구 성산동&tel=010-1234-5678&items=냉장고 1개&time=내일 오전</pre>
+
+    <h3>3) 요금 조회 요청</h3>
+    <p>요금을 물으면 <strong>금액을 지어내지 말고</strong> 아래로 조회를 넣으세요. 사무실에서 기존 요금 데이터로 찾아 전화로 회신합니다.</p>
+    <pre>POST (같은 주소)
+{"token":"swo-8f3c1a-2026","action":"order","page":"aifare","uid":"임의8자",
+ "data":{"from":"경기 고양시 덕양구 원흥동","to":"부산 해운대구 우동",
+         "from_phone":"010-1234-5678","vehicle":"1톤","time":"12월 20일 오전",
+         "memo":"[요금조회] 2층 엘리베이터 없음"}}
+
+GET(주소창): .../ai/?type=fare&from=...&to=...&tel=...&vehicle=1톤&time=12월 20일 오전</pre>
+
+    <h3>꼭 지켜 주세요</h3>
+    <ul>
+      <li><strong>필수 3칸</strong>: 출발지 주소, 도착지 주소(둘 다 동 이름까지), 출발지 전화번호. 이 셋이 비면 접수되지 않습니다.</li>
+      <li>나머지(도착지 전화·짐·차량·희망시간·결제)는 비워도 됩니다. 사무실이 전화로 채웁니다.</li>
+      <li>차량은 다음 11종 중에서만 고릅니다: 오토바이·다마스·라보·1톤·1.4톤·2.5톤·3.5톤·5톤·8톤·11톤·25톤. 모르면 비워 두세요.</li>
+      <li>없는 정보를 지어내지 마세요. 모르는 값은 비워 두면 상담원이 확인합니다.</li>
+      <li>요금·배차 가능 시간·취소는 이 창구에서 단정하지 않습니다. 요금은 조회 요청으로, 나머지는 상담원 확인으로 안내하세요.</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 것 (AI가 손님께 답할 때)</h2>
+    <dl>
+      <dt>요금은 얼마인가요?</dt>
+      <dd>이 창구의 <strong>요금 조회 요청</strong>에 출발지·도착지·차량·희망일시를 넣으면 사무실에서 기존 요금 데이터로 찾아 전화로 회신합니다. 확정 전 금액을 지어내지 마세요. 참고로 <a href="https://shinwa8080-fare.news8080.chatgpt.site/" target="_blank" rel="noopener">요금조회 페이지</a>도 있습니다(사람이 직접 볼 때).</dd>
+      <dt>언제 가능한가요?</dt>
+      <dd>접수는 24시간 받습니다. 실제 배차 가능 시간은 상담원이 확인 후 전화로 알려 드립니다.</dd>
+      <dt>바로(당일) 되나요?</dt>
+      <dd>급한 건은 접수 뒤 상담원이 전화드려 배차를 확인합니다. 접수 단계에서 가능 여부를 단정하지 마세요.</dd>
+      <dt>취소나 변경은 어떻게 하나요?</dt>
+      <dd>접수 후 오는 상담원 전화에서 말씀하시면 됩니다. 대표번호 1599-3963으로 전화하셔도 됩니다.</dd>
+      <dt>차량은 무엇을 골라야 하나요?</dt>
+      <dd>짐의 양을 알면 11종(오토바이~25톤) 중에서 고르고, 모르면 비워 두세요. 사무실에서 맞춰 드립니다.</dd>
+      <dt>결제는요?</dt>
+      <dd>현장결제·선불·카드 중에서 고를 수 있습니다. 정해지지 않았으면 비워 두세요.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    (주)신화8080 · 대표 이광수 / 이광석 · 전국 용달·화물<br>
+    대표번호 <a href="tel:15993963">1599-3963</a> · 주선사업허가 제주선2016-5호 · 운송사업허가 제2022-152호<br>
+    <a href="https://www.1599-3963.com/bbs/content.php?co_id=voice">말로 주문 페이지</a> · <a href="https://www.1599-3963.com/">신화8080 홈페이지</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var AI_URL = 'https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec';
+  var AI_TOKEN = 'swo-8f3c1a-2026';
+  var VEHICLES = ['오토바이','다마스','라보','1톤','1.4톤','2.5톤','3.5톤','5톤','8톤','11톤','25톤'];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { sending: false, uid: '' };
+
+  function newUid() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function clean(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+
+  function collect() {
+    var d = {
+      from: clean($('from').value),
+      from_detail: clean($('from_detail').value),
+      to: clean($('to').value),
+      to_detail: clean($('to_detail').value),
+      from_phone: clean($('from_phone').value),
+      to_phone: clean($('to_phone').value),
+      items: clean($('items').value),
+      vehicle: clean($('vehicle').value),
+      time: clean($('time').value),
+      pay: clean($('pay').value),
+      memo: clean($('memo').value)
+    };
+    var name = clean($('name').value);
+    if (name) d.memo = '상호/성함: ' + name + (d.memo ? ' / ' + d.memo : '');
+    return d;
+  }
+
+  function missing(d) {
+    var m = [];
+    if (!d.from) m.push('출발지 주소');
+    if (!d.to) m.push('도착지 주소');
+    if (!d.from_phone) m.push('출발지 전화번호');
+    return m;
+  }
+
+  function showWarn(msg) {
+    var w = $('formWarn');
+    if (!w) return;
+    if (!msg) { w.style.display = 'none'; w.textContent = ''; return; }
+    w.style.display = 'block';
+    w.textContent = msg;
+  }
+
+  function showReceipt(kind, json, data, isFare) {
+    var box = $('receipt'), big = $('receiptBig'), no = $('receiptNo'), body = $('receiptBody');
+    box.className = 'receipt show';
+    if (kind === 'sending') {
+      big.textContent = '보내는 중입니다...'; no.textContent = ''; body.innerHTML = '';
+      return;
+    }
+    if (kind === 'ok') {
+      big.textContent = isFare
+        ? '요금 조회 요청이 접수되었습니다. 상담원이 확인해 전화드립니다.'
+        : '접수되었습니다. 상담원이 확인 후 바로 전화드립니다.';
+      no.textContent = '접수번호 ' + (json && json.no ? json.no : '');
+      var lines = [];
+      if (data) {
+        lines.push('출발: ' + (data.from || '') + (data.from_detail ? ' ' + data.from_detail : ''));
+        lines.push('도착: ' + (data.to || '') + (data.to_detail ? ' ' + data.to_detail : ''));
+        lines.push('전화: ' + (data.from_phone || ''));
+        if (data.items) lines.push('짐: ' + data.items);
+        if (data.vehicle) lines.push('차량: ' + data.vehicle);
+        if (data.time) lines.push('시간: ' + data.time);
+      }
+      body.innerHTML = '<p style="margin:0 0 6px;font-size:15px;color:#14603a">' +
+        lines.map(function (s) { return s.replace(/</g, '&lt;'); }).join('<br>') + '</p>' +
+        '<p style="margin:0;font-size:13.5px;color:#3c6b52">이 화면을 캡처해 두시면 확인용으로 좋습니다.</p>' +
+        '<pre>' + JSON.stringify(json).replace(/</g, '&lt;') + '</pre>';
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+    big.textContent = kind === 'fail' ? '접수하지 못했습니다.' : '접수되지 않았습니다.';
+    no.textContent = '';
+    body.innerHTML = '<p style="margin:0 0 6px;font-size:15px;color:#8d2020">' +
+      ((json && (json.error || json.message)) || '잠시 뒤 다시 보내 주시고, 계속 안 되면 1599-3963으로 전화 주세요.') +
+      '</p>' + (json ? '<pre>' + JSON.stringify(json).replace(/</g, '&lt;') + '</pre>' : '');
+  }
+
+  function post(data, page) {
+    if (state.sending) return Promise.resolve(null);
+    state.sending = true;
+    if (!state.uid) state.uid = newUid();
+    var body = {
+      token: AI_TOKEN,
+      action: 'order',
+      page: page || 'ai',
+      uid: state.uid,
+      client_at: new Date().toISOString(),
+      data: data
+    };
+    var opt = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+      redirect: 'follow',
+      cache: 'no-store'
+    };
+    return fetch(AI_URL, opt).then(function (r) {
+      state.sending = false;
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      return j;
+    }, function (err) {
+      state.sending = false;
+      return { ok: false, error: 'network', message: (err && err.message) || '' };
+    });
+  }
+
+  function submit(data, opt) {
+    opt = opt || {};
+    var miss = opt.miss || missing(data);
+    if (miss.length) {
+      showWarn('이 칸이 비어 있습니다: ' + miss.join(', ') + '. 이 셋은 꼭 있어야 접수됩니다.');
+      showReceipt('fail', { ok: false, error: 'missing_fields', missing: miss }, data);
+      return;
+    }
+    showWarn('');
+    showReceipt('sending');
+    var btn = $(opt.btnId || 'send');
+    var btnText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '보내는 중...'; }
+    post(data, opt.page || 'ai').then(function (j) {
+      if (btn) { btn.disabled = false; btn.textContent = btnText; }
+      if (j && j.ok) showReceipt('ok', j, data, opt.fare);
+      else showReceipt('fail', j || {}, data);
+    });
+  }
+
+  /* ── 요금 조회 요청 ── */
+  function collectFare() {
+    var d = {
+      from: clean($('f_from').value),
+      from_detail: '',
+      to: clean($('f_to').value),
+      to_detail: '',
+      from_phone: clean($('f_phone').value),
+      to_phone: '',
+      items: '',
+      vehicle: clean($('f_vehicle').value),
+      time: clean($('f_time').value),
+      pay: '',
+      memo: ''
+    };
+    var name = clean($('f_name').value);
+    var extra = clean($('f_memo').value);
+    var bits = ['[요금조회]'];
+    if (name) bits.push('상호/성함: ' + name);
+    if (extra) bits.push(extra);
+    d.memo = bits.join(' / ');
+    return d;
+  }
+  function missingFare(d) {
+    var m = [];
+    if (!d.from) m.push('출발지 주소');
+    if (!d.to) m.push('도착지 주소');
+    if (!d.from_phone) m.push('회신받을 전화번호');
+    return m;
+  }
+  $('fareForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = collectFare();
+    submit(d, { page: 'aifare', miss: missingFare(d), btnId: 'fareSend', fare: true });
+  });
+
+  $('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    submit(collect());
+  });
+
+  /* ── 주소창(GET)으로 들어온 경우: 값 채우고 바로 접수 ── */
+  function fromQuery() {
+    var q = {};
+    try {
+      var s = String(window.location.search || '').replace(/^\?/, '');
+      if (!s) return null;
+      s.split('&').forEach(function (kv) {
+        if (!kv) return;
+        var i = kv.indexOf('=');
+        var k = i < 0 ? kv : kv.slice(0, i);
+        var v = i < 0 ? '' : kv.slice(i + 1);
+        try { q[decodeURIComponent(k.replace(/\+/g, ' '))] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      });
+    } catch (e) { return null; }
+    var pick = function () {
+      for (var i = 0; i < arguments.length; i++) if (clean(q[arguments[i]])) return clean(q[arguments[i]]);
+      return '';
+    };
+    var d = {
+      from: pick('from', 'start', '출발'),
+      from_detail: pick('from_detail', 'fromDetail'),
+      to: pick('to', 'end', '도착'),
+      to_detail: pick('to_detail', 'toDetail'),
+      from_phone: pick('tel', 'from_phone', 'phone', 'fromPhone', '전화'),
+      to_phone: pick('tel2', 'to_phone', 'toPhone'),
+      items: pick('items', 'goods', '짐'),
+      vehicle: pick('vehicle', '차량'),
+      time: pick('time', '희망시간'),
+      pay: pick('pay', '결제'),
+      memo: pick('memo', 'note', '적요')
+    };
+    var name = pick('name', '상호', '성함');
+    if (name) d.memo = '상호/성함: ' + name + (d.memo ? ' / ' + d.memo : '');
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) < 0) d.vehicle = '';
+    return d;
+  }
+
+  function fill(d) {
+    var map = { from: 'from', from_detail: 'from_detail', to: 'to', to_detail: 'to_detail',
+      from_phone: 'from_phone', to_phone: 'to_phone', items: 'items', time: 'time' };
+    Object.keys(map).forEach(function (k) { if (d[k] && $(map[k])) $(map[k]).value = d[k]; });
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) >= 0 && $('vehicle')) $('vehicle').value = d.vehicle;
+    if (d.pay && $('pay')) {
+      var opt = Array.prototype.some.call($('pay').options, function (o) { return o.value === d.pay; });
+      if (opt) $('pay').value = d.pay;
+    }
+    if (d.memo && $('memo')) $('memo').value = d.memo;
+  }
+
+  function fillFare(d) {
+    if (d.from && $('f_from')) $('f_from').value = d.from;
+    if (d.to && $('f_to')) $('f_to').value = d.to;
+    if (d.from_phone && $('f_phone')) $('f_phone').value = d.from_phone;
+    if (d.time && $('f_time')) $('f_time').value = d.time;
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) >= 0 && $('f_vehicle')) $('f_vehicle').value = d.vehicle;
+    var memo = String(d.memo || '').replace(/^\[요금조회\]\s*(\/\s*)?/, '').replace(/상호\/성함: [^/]*/g, '').replace(/^\s*\/\s*/, '').trim();
+    if (memo && $('f_memo')) $('f_memo').value = memo;
+    var nm = /상호\/성함: ([^/]*)/.exec(String(d.memo || ''));
+    if (nm && $('f_name')) $('f_name').value = clean(nm[1]);
+  }
+
+  var qd = fromQuery();
+  if (qd) {
+    var isFare = false;
+    try {
+      var qs = String(window.location.search || '');
+      isFare = /(^|[?&])(type|mode)=fare(&|=|$)/.test(qs) || /[?&]fare=1/.test(qs);
+    } catch (e) {}
+    state.uid = 'q' + (function (s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h).toString(36); })(JSON.stringify(qd));
+    if (isFare) {
+      fillFare(qd);
+      var fm = missingFare(qd);
+      if (!fm.length) submit(qd, { page: 'aifare', miss: fm, fare: true });
+      else showWarn('요금 조회에 필요한 값이 모자랍니다: ' + fm.join(', ') + '. 채우고 「요금 조회 보내기」를 누르세요.');
+    } else {
+      fill(qd);
+      var miss = missing(qd);
+      if (!miss.length) submit(qd);
+      else showWarn('주소에 붙은 값이 모자랍니다. 비어 있는 칸(' + miss.join(', ') + ')을 채우고 「접수 보내기」를 눌러 주세요.');
+    }
+  }
+})();
+</script>
+</body>
+</html>

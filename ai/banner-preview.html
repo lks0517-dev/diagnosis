@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 접수 배너 시안 (문구 후보 3개)</title>
+<style>
+  body{margin:0;background:#eef3f9;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;color:#16232e;font-size:16px;line-height:1.6}
+  .wrap{max-width:970px;margin:0 auto;padding:16px 12px 48px}
+  h1{font-size:20px;color:#12395c;margin:0 0 6px}
+  .lead{margin:0 0 18px;font-size:14.5px;color:#4a6076}
+  .sec{margin:0 0 26px}
+  .lbl{font-size:13px;font-weight:800;color:#0a6b36;margin:0 0 6px;letter-spacing:.2px}
+  .lbl small{font-weight:600;color:#5c7186;margin-left:6px}
+  .stack{background:#fff;border:1px solid #d7e2ee;border-radius:12px;padding:12px 12px 14px}
+  .note{background:#fff8df;border:1px solid #FFD84D;border-radius:12px;padding:12px 14px;font-size:14px;color:#5a4a15;margin:0 0 20px}
+  code{background:#eef3f9;border-radius:5px;padding:1px 5px;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI 접수 배너 시안 — 문구 후보 3개</h1>
+  <p class="lead">기존 「말로 주문」 배너 바로 밑에 한 칸 더 붙일 배너입니다. 규격(테두리 6px·안여백 15/24·제목 21px·설명 13px·단추 폭 161px)은 기존 배너와 같게 맞췄고, 구분이 되도록 테두리를 노랑(#FFD84D), 아이콘 원을 초록 «AI»로 했습니다. 휴대폰 폭(520px 이하)에서는 기존 배너와 같은 작은 모양으로 줄어듭니다.</p>
+  <p class="note">이 화면은 문구를 고르시는 시안입니다. 사이트 본문에는 아직 넣지 않았습니다. 고르신 뒤 사이트마다 <code>&lt;script src="…/ai-banner.js" data-copy="A"&gt;&lt;/script&gt;</code> 한 줄로 넣습니다.</p>
+
+  <div class="sec">
+    <p class="lbl">A안 (기본) <small>피클 전용 화물 주문 접수 / 전화 없이 바로 접수</small></p>
+    <div class="stack"><script src="ai-banner.js" data-copy="A"></script></div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">B안 <small>피클·AI 비서 전용 접수 창구 / 물어보기만 하지 말고 넣으면 접수 끝</small></p>
+    <div class="stack"><script src="ai-banner.js" data-copy="B"></script></div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">C안 <small>AI 화물 접수 — 피클 전용 / AI가 대신 넣는 용달·화물 주문</small></p>
+    <div class="stack"><script src="ai-banner.js" data-copy="C"></script></div>
+  </div>
+
+  <div class="sec">
+    <p class="lbl">기존 「말로 주문」 배너와 나란히 (비교용) <small>위: 말로 주문 / 아래: AI 접수 A안</small></p>
+    <div class="stack">
+      <script src="../banner-preview/banner.js"></script>
+      <script src="ai-banner.js" data-copy="A"></script>
+    </div>
+  </div>
+</div>
+</body>
+</html>
