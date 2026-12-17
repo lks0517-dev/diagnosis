@@ -128,6 +128,17 @@
   th{background:var(--soft);color:var(--navy);font-weight:700;white-space:nowrap}
   .faq dt{font-weight:800;color:var(--navy);margin:12px 0 2px}
   .faq dd{margin:0;font-size:15.5px;color:#2b4257}
+  .aihint{margin:4px 0 10px;font-size:13.5px;color:#66798c;text-align:center}
+  .aihint a{color:var(--navy)}
+  .ai-fold{padding:10px 16px 16px}
+  .ai-fold>summary{
+    cursor:pointer;font-size:14px;font-weight:700;color:#5c7186;
+    list-style:none;padding:4px 0;outline:none;
+  }
+  .ai-fold>summary::-webkit-details-marker{display:none}
+  .ai-fold>summary::before{content:'▸ ';color:var(--green);font-weight:900}
+  .ai-fold[open]>summary::before{content:'▾ '}
+  .ai-fold h3{margin-top:14px}
   footer{text-align:center;font-size:13px;color:#66798c;padding:8px 4px 0;line-height:1.7}
   footer a{color:var(--navy)}
   @media (max-width:420px){
@@ -280,9 +291,11 @@
     <span>출발지·도착지와 차량으로 거리별 요금을 볼 수 있습니다. 이 화면은 확정 금액이 아니므로, 손님께 확정으로 말하지 말고 상담원 확인으로 안내하세요.</span>
   </a>
 
-  <section class="card" id="ai">
-    <h2>AI가 읽는 안내 (피클·AI 비서용)</h2>
-    <p>이 창구는 <strong>AI 비서가 화면을 누르지 않고</strong> 주문을 넣을 수 있게 만들었습니다. 아래 두 가지 방법 중 편한 것을 쓰세요. 같은 내용이 <a href="ai.txt">ai.txt</a>에도 있습니다.</p>
+  <p class="aihint">AI 비서(피클)는 <a href="ai.txt">ai.txt</a> 설명문을 읽고 바로 접수할 수 있습니다.</p>
+
+  <details class="card ai-fold" id="ai">
+    <summary>AI용 안내 보기 (피클·AI 비서가 읽는 설명)</summary>
+    <p style="margin-top:12px">이 창구는 <strong>AI 비서가 화면을 누르지 않고</strong> 주문을 넣을 수 있게 만들었습니다. 아래 두 가지 방법 중 편한 것을 쓰세요. 같은 내용이 <a href="ai.txt">ai.txt</a>에도 있습니다.</p>
 
     <h3>1) 한 번에 접수 — POST (권장)</h3>
     <p>아래 주소로 JSON을 POST하면 접수되고 접수번호가 돌아옵니다.</p>
@@ -317,7 +330,7 @@ GET(주소창): .../ai/?type=fare&from=...&to=...&tel=...&vehicle=1톤&time=12�
       <li>없는 정보를 지어내지 마세요. 모르는 값은 비워 두면 상담원이 확인합니다.</li>
       <li>요금·배차 가능 시간·취소는 이 창구에서 단정하지 않습니다. 요금은 조회 요청으로, 나머지는 상담원 확인으로 안내하세요.</li>
     </ul>
-  </section>
+  </details>
 
   <section class="card faq">
     <h2>자주 묻는 것 (AI가 손님께 답할 때)</h2>
