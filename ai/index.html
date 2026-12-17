@@ -98,6 +98,35 @@
   textarea{min-height:64px;resize:vertical}
   .row{display:flex;gap:10px}
   .row>div{flex:1;min-width:0}
+  /* ── 주소 검색 ── */
+  .addr-row{display:flex;gap:8px;align-items:stretch}
+  .addr-row>input{flex:1 1 auto;min-width:0}
+  .addr-btn{
+    flex:0 0 auto;padding:0 11px;font-family:inherit;font-size:13.5px;font-weight:800;
+    color:#12395c;background:#f4f8fc;border:2px solid #cfe0f0;border-radius:11px;
+    cursor:pointer;white-space:nowrap;line-height:1.2;letter-spacing:-.2px;
+  }
+  .addr-btn:hover{background:#e9f3ff;border-color:#12395c}
+  .addr-btn:active{transform:translateY(1px)}
+  .pc-wrap{
+    display:none;margin:8px 0 2px;background:#fff;border:1px solid #cfe0f0;border-radius:12px;
+    overflow:hidden;box-shadow:0 2px 8px rgba(11,32,58,.08);
+  }
+  .pc-wrap.show{display:block}
+  .pc-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:6px 8px 6px 11px;background:#f4f8fc;border-bottom:1px solid #dbe5f0;
+  }
+  .pc-bar b{font-size:13.5px;color:#12395c;letter-spacing:-.2px}
+  .pc-close{
+    flex:0 0 auto;padding:4px 9px;font-family:inherit;font-size:12.5px;font-weight:800;
+    color:#365068;background:#fff;border:1px solid #cfe0f0;border-radius:8px;cursor:pointer;
+  }
+  .pc-close:active{transform:translateY(1px)}
+  .pc-msg{margin:0;padding:7px 11px 8px;font-size:12.5px;color:#5a7288;line-height:1.5;background:#fbfdff}
+  .pc-body{width:100%;height:460px;overflow:hidden;position:relative;-webkit-overflow-scrolling:touch}
+  .pc-body iframe{display:block;width:100%}
+  @media (max-width:420px){ .pc-body{height:430px} }
   .btn{
     display:block;width:100%;margin:18px 0 4px;padding:15px 18px;
     border:0;border-radius:13px;background:var(--yellow);color:#17324d;
@@ -175,15 +204,39 @@
     <input type="text" id="name" name="name" placeholder="예) 홍길동 / ○○상회">
 
     <label for="from">출발지 주소<span class="req">*</span></label>
-    <input type="text" id="from" name="from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
-    <p class="hint">동 이름까지 적어 주세요.</p>
+    <div class="addr-row">
+      <input type="text" id="from" name="from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+      <button type="button" class="addr-btn" data-address-target="from">🔍 주소 검색</button>
+    </div>
+    <p class="hint">「주소 검색」으로 도로명 주소를 골라 넣거나, 직접 적으셔도 됩니다.</p>
+    <input type="hidden" id="from_zip" name="from_zip" value="">
+    <div class="pc-wrap" id="from_pc" hidden>
+      <div class="pc-bar">
+        <b id="from_pc_title">출발지 주소검색</b>
+        <button type="button" class="pc-close" data-close="from">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="from_pc_notice" role="status"></p>
+      <div class="pc-body" id="from_pc_frame"></div>
+    </div>
 
     <label for="from_detail">출발지 상세 <span class="hint" style="font-weight:400;display:inline">(층·호수·동)</span></label>
     <input type="text" id="from_detail" name="from_detail" placeholder="예) 101동 1203호">
 
     <label for="to">도착지 주소<span class="req">*</span></label>
-    <input type="text" id="to" name="to" placeholder="예) 서울 마포구 성산동" required>
-    <p class="hint">동 이름까지 적어 주세요.</p>
+    <div class="addr-row">
+      <input type="text" id="to" name="to" placeholder="예) 서울 마포구 성산동" required>
+      <button type="button" class="addr-btn" data-address-target="to">🔍 주소 검색</button>
+    </div>
+    <p class="hint">「주소 검색」으로 도로명 주소를 골라 넣거나, 직접 적으셔도 됩니다.</p>
+    <input type="hidden" id="to_zip" name="to_zip" value="">
+    <div class="pc-wrap" id="to_pc" hidden>
+      <div class="pc-bar">
+        <b id="to_pc_title">도착지 주소검색</b>
+        <button type="button" class="pc-close" data-close="to">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="to_pc_notice" role="status"></p>
+      <div class="pc-body" id="to_pc_frame"></div>
+    </div>
 
     <label for="to_detail">도착지 상세 <span class="hint" style="font-weight:400;display:inline">(층·호수·동)</span></label>
     <input type="text" id="to_detail" name="to_detail" placeholder="예) 3층">
@@ -579,6 +632,134 @@ Content-Type: text/plain;charset=utf-8
       else showWarn('주소에 붙은 값이 모자랍니다. 비어 있는 칸(' + miss.join(', ') + ')을 채우고 「접수 보내기」를 눌러 주세요.');
     }
   }
+
+  /* ── 주소 검색 (카카오 우편번호 · 팝업이 아니라 페이지 안 패널) ── */
+  var PC_SRC = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  var PC_WAIT_MS = 15000;
+  var ADDR = {
+    from: { field: 'from', detail: 'from_detail', zip: 'from_zip', wrap: 'from_pc', frame: 'from_pc_frame', notice: 'from_pc_notice', title: 'from_pc_title', label: '출발지' },
+    to: { field: 'to', detail: 'to_detail', zip: 'to_zip', wrap: 'to_pc', frame: 'to_pc_frame', notice: 'to_pc_notice', title: 'to_pc_title', label: '도착지' }
+  };
+  var pcLoader = null, pcVersion = 0, pcOpenKey = '', pcLastBtn = null;
+
+  function pcLib() { return (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode) || null; }
+
+  function pcLoadLib() {
+    if (pcLib()) return Promise.resolve();
+    if (pcLoader) return pcLoader;
+    pcLoader = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var settled = false;
+      s.src = PC_SRC;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true; pcLoader = null;
+        reject(new Error('주소검색 연결이 지연됩니다. 다시 시도하거나 주소를 직접 입력하세요.'));
+      }, PC_WAIT_MS);
+      s.onload = function () {
+        if (settled) return;
+        clearTimeout(timer);
+        settled = true;
+        if (pcLib()) { resolve(); }
+        else { pcLoader = null; reject(new Error('주소검색을 불러오지 못했습니다.')); }
+      };
+      s.onerror = function () {
+        if (settled) return;
+        settled = true; clearTimeout(timer); pcLoader = null;
+        try { s.remove(); } catch (e) {}
+        reject(new Error('주소검색에 연결할 수 없습니다. 주소를 직접 입력하세요.'));
+      };
+      document.head.appendChild(s);
+    });
+    return pcLoader;
+  }
+
+  function pcClearFrame(key) {
+    var f = $(ADDR[key].frame);
+    if (f) { while (f.firstChild) f.removeChild(f.firstChild); }
+  }
+
+  function pcClose(focusBack) {
+    pcVersion++;
+    Object.keys(ADDR).forEach(function (k) {
+      var w = $(ADDR[k].wrap);
+      if (w) { w.hidden = true; w.classList.remove('show'); }
+      pcClearFrame(k);
+    });
+    pcOpenKey = '';
+    if (focusBack && pcLastBtn && pcLastBtn.focus) { try { pcLastBtn.focus(); } catch (e) {} }
+  }
+
+  function pcNotice(key, msg) {
+    var n = $(ADDR[key].notice);
+    if (n) n.textContent = msg;
+  }
+
+  function pcOpen(key, btn) {
+    var c = ADDR[key], w = $(c.wrap), f = $(c.frame);
+    if (!w || !f) return;
+    pcLastBtn = btn || null;
+    var cur = ++pcVersion;
+    Object.keys(ADDR).forEach(function (k) {
+      if (k === key) return;
+      var ow = $(ADDR[k].wrap);
+      if (ow) { ow.hidden = true; ow.classList.remove('show'); }
+      pcClearFrame(k);
+    });
+    pcOpenKey = key;
+    w.hidden = false;
+    w.classList.add('show');
+    pcClearFrame(key);
+    pcNotice(key, '주소검색을 불러오고 있습니다…');
+    try { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { w.scrollIntoView(); } catch (e2) {} }
+    pcLoadLib().then(function () {
+      if (cur !== pcVersion) return;
+      var target = $(c.field);
+      pcNotice(key, '도로명·건물명·지번으로 검색하고 정확한 주소를 선택하세요.');
+      try {
+        new (pcLib())({
+          width: '100%',
+          height: '100%',
+          maxSuggestItems: 5,
+          oncomplete: function (data) {
+            if (cur !== pcVersion) return;
+            var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+            if (!addr) { pcNotice(key, '정확한 주소를 선택하세요.'); return; }
+            if (target) {
+              target.value = addr;
+              try { target.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+            }
+            if ($(c.zip)) $(c.zip).value = data.zonecode || '';
+            pcClose(false);
+            var d = $(c.detail);
+            if (d) {
+              try { d.focus(); } catch (e) {}
+              try { d.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+            } else if (target) {
+              try { target.focus(); } catch (e) {}
+            }
+          }
+        }).embed(f, { q: String((target && target.value) || '').trim() });
+      } catch (e) {
+        pcNotice(key, '주소검색을 열지 못했습니다. 주소를 직접 입력해 주세요.');
+      }
+    }, function (err) {
+      if (cur !== pcVersion) return;
+      pcNotice(key, (err && err.message) || '주소검색을 불러오지 못했습니다. 주소를 직접 입력해 주세요.');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-address-target]'), function (btn) {
+    btn.addEventListener('click', function () {
+      pcOpen(btn.getAttribute('data-address-target'), btn);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-close'), function (btn) {
+    btn.addEventListener('click', function () { pcClose(true); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pcOpenKey) pcClose(true);
+  });
 })();
 </script>
 </body>

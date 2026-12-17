@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피클 전용 화물 주문 접수 | AI 비서 용달·화물 주문 · 신화8080 1599-3963</title>
+<meta name="description" content="피클(Pickle) 전용 화물 주문 접수 창구입니다. AI 비서가 손님을 대신해 용달·화물 주문을 넣습니다. 출발지·도착지·출발지 전화번호 세 칸만 보내면 접수되고, 나머지는 상담원이 확인 후 전화드립니다. 전국 용달·화물 24시간 접수, 신화8080 1599-3963.">
+<meta name="keywords" content="피클 전용, AI 화물 접수, AI 비서 용달 주문, 용달 화물 주문, 전국 용달, 1599-3963, 신화8080">
+<meta name="robots" content="index, follow">
+<meta name="author" content="(주)신화8080">
+<link rel="canonical" href="https://lks0517-dev.github.io/diagnosis/ai-test/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="피클 전용 화물 주문 접수 — 신화8080 1599-3963">
+<meta property="og:description" content="AI 비서(피클)가 손님 대신 넣는 용달·화물 주문 창구. 출발지·도착지·전화번호만 보내면 접수.">
+<meta property="og:url" content="https://lks0517-dev.github.io/diagnosis/ai-test/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "피클 전용 화물 주문 접수 (신화8080)",
+  "serviceType": "용달·화물 운송 주문 접수",
+  "description": "AI 비서(피클)가 손님을 대신해 용달·화물 주문을 넣는 전용 접수 창구입니다. 출발지·도착지·출발지 전화번호 세 칸으로 접수되며, 나머지 칸은 비어 있어도 상담원이 확인 후 전화드립니다.",
+  "provider": {
+    "@type": "Organization",
+    "name": "(주)신화8080",
+    "alternateName": "신화8080 용달·화물",
+    "telephone": "1599-3963",
+    "url": "https://www.1599-3963.com/",
+    "areaServed": "대한민국"
+  },
+  "areaServed": "대한민국",
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://lks0517-dev.github.io/diagnosis/ai-test/",
+    "servicePhone": "1599-3963",
+    "availableLanguage": ["ko"]
+  }
+}
+</script>
+<style>
+  :root{
+    --navy:#12395c;--navy2:#0b2a55;--navy3:#0e4a63;
+    --green:#03c75a;--yellow:#FFD84D;
+    --ink:#152430;--line:#dbe5f0;--soft:#f4f8fc;--muted:#6b8095;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef3f9;color:#152430;
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:12px 12px 36px}
+  .card{
+    background:#fff;border:1px solid #dbe5f0;border-radius:16px;
+    padding:18px 16px;margin:0 0 11px;box-shadow:0 1px 3px rgba(11,32,58,.06);
+  }
+  /* ── 머리 ── */
+  .head{
+    background-color:#0b2a55;
+    background-image:linear-gradient(118deg,#0b2a55 0%,#0e4a63 62%,#0f6b47 100%);
+    color:#fff;border:0;border-radius:18px;padding:20px 18px 16px;margin:0 0 11px;
+    box-shadow:0 4px 14px rgba(11,42,85,.18);
+  }
+  .head .top{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .head .chip{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.2px;
+    background:var(--green);color:#042a15;border-radius:999px;padding:3px 9px;
+  }
+  .head .who{font-size:12.5px;color:#cfe2fa;font-weight:700}
+  h1{margin:0 0 7px;font-size:25px;line-height:1.28;letter-spacing:-.8px;font-weight:800}
+  h1 em{color:var(--yellow);font-style:normal}
+  .head .sub{margin:0;font-size:14.5px;color:#e6f1ff}
+  .head .alt{
+    margin:12px 0 0;font-size:13.5px;color:#d7e7ff;background:rgba(255,255,255,.1);
+    border-radius:10px;padding:8px 11px;line-height:1.5;
+  }
+  .head .alt a{color:var(--yellow);font-weight:800;text-underline-offset:2px}
+  /* ── 폼 ── */
+  h2{
+    margin:0 0 12px;font-size:18px;color:#12395c;letter-spacing:-.4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2::before{content:'';width:4px;height:17px;border-radius:2px;background:var(--green);display:block}
+  h3{margin:14px 0 6px;font-size:15.5px;color:#12395c}
+  p{margin:0 0 9px}
+  .hint{font-size:13px;color:#6b8095;margin:3px 0 0;line-height:1.5}
+  .req{color:#d92b2b;font-weight:900;margin-left:1px}
+  label{display:block;font-weight:800;font-size:14.5px;margin:12px 0 5px;color:#1d3a52}
+  label:first-of-type{margin-top:2px}
+  input[type=text],input[type=tel],select,textarea{
+    width:100%;font-size:17px;font-family:inherit;color:#152430;
+    padding:11px 12px;border:2px solid #dbe5f0;border-radius:11px;background:#fff;
+    transition:border-color .12s,box-shadow .12s;
+  }
+  input::placeholder,textarea::placeholder{color:#9badbf}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(3,199,90,.14)}
+  textarea{min-height:64px;resize:vertical}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1;min-width:0}
+  /* ── 주소 검색 ── */
+  .addr-row{display:flex;gap:8px;align-items:stretch}
+  .addr-row>input{flex:1 1 auto;min-width:0}
+  .addr-btn{
+    flex:0 0 auto;padding:0 11px;font-family:inherit;font-size:13.5px;font-weight:800;
+    color:#12395c;background:#f4f8fc;border:2px solid #cfe0f0;border-radius:11px;
+    cursor:pointer;white-space:nowrap;line-height:1.2;letter-spacing:-.2px;
+  }
+  .addr-btn:hover{background:#e9f3ff;border-color:#12395c}
+  .addr-btn:active{transform:translateY(1px)}
+  .pc-wrap{
+    display:none;margin:8px 0 2px;background:#fff;border:1px solid #cfe0f0;border-radius:12px;
+    overflow:hidden;box-shadow:0 2px 8px rgba(11,32,58,.08);
+  }
+  .pc-wrap.show{display:block}
+  .pc-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:6px 8px 6px 11px;background:#f4f8fc;border-bottom:1px solid #dbe5f0;
+  }
+  .pc-bar b{font-size:13.5px;color:#12395c;letter-spacing:-.2px}
+  .pc-close{
+    flex:0 0 auto;padding:4px 9px;font-family:inherit;font-size:12.5px;font-weight:800;
+    color:#365068;background:#fff;border:1px solid #cfe0f0;border-radius:8px;cursor:pointer;
+  }
+  .pc-close:active{transform:translateY(1px)}
+  .pc-msg{margin:0;padding:7px 11px 8px;font-size:12.5px;color:#5a7288;line-height:1.5;background:#fbfdff}
+  .pc-body{width:100%;height:460px;overflow:hidden;position:relative;-webkit-overflow-scrolling:touch}
+  .pc-body iframe{display:block;width:100%}
+  @media (max-width:420px){ .pc-body{height:430px} }
+  .btn{
+    display:block;width:100%;margin:18px 0 4px;padding:15px 18px;
+    border:0;border-radius:13px;background:var(--yellow);color:#17324d;
+    font-size:19px;font-weight:900;font-family:inherit;letter-spacing:-.2px;cursor:pointer;
+    box-shadow:0 3px 0 #d9b52f;
+  }
+  .btn:active{transform:translateY(1px);box-shadow:0 2px 0 #d9b52f}
+  .btn[disabled]{opacity:.55;cursor:default;box-shadow:0 3px 0 #d9b52f}
+  .btn.sub{background:#fff;color:#12395c;border:2px solid #12395c;box-shadow:none;font-size:16.5px;padding:12px;font-weight:800}
+  .btn.sub:active{transform:translateY(1px)}
+  .note{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:#f4f8fc;border:1px solid #dbe5f0;color:#365068;font-size:13.5px;line-height:1.55}
+  .warn{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:#fff4f4;border:1px solid #f3c9c9;color:#8d2020;font-size:14px}
+  /* ── 접수증 ── */
+  .receipt{display:none;background:#eefaf3;border:2px solid var(--green);border-radius:16px;padding:16px;margin:0 0 11px}
+  .receipt.show{display:block}
+  .receipt .no{font-size:23px;font-weight:900;color:#0a6b36;letter-spacing:-.4px;margin:0 0 8px}
+  .receipt .big{font-size:15.5px;font-weight:800;color:#0a6b36;margin:0 0 8px}
+  pre{
+    margin:6px 0 0;padding:10px;border-radius:10px;background:#0f2233;color:#c9f7dc;
+    font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all;
+  }
+  a{color:#12395c}
+  .fare{
+    display:flex;align-items:center;gap:12px;text-decoration:none;color:#17324d;
+    background:#fffbe9;border:2px solid var(--yellow);border-radius:14px;padding:13px 14px;margin:0 0 11px;
+  }
+  .fare .ic{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#17324d;
+  }
+  .fare strong{display:block;font-size:16px;line-height:1.35}
+  .fare span{display:block;font-size:12.5px;color:#6b5a17;line-height:1.45;margin-top:2px}
+  ul{margin:4px 0 8px;padding-left:19px}
+  li{margin:2px 0;font-size:15px}
+  dl{margin:2px 0 0}
+  dt{font-weight:800;color:#12395c;margin:11px 0 1px;font-size:15px}
+  dd{margin:0;font-size:14.5px;color:#2f475c;line-height:1.58}
+  .aihint{margin:2px 0 9px;font-size:12.5px;color:#77899b;text-align:center}
+  .ai-fold{padding:9px 16px 14px}
+  .ai-fold>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#6b8095;list-style:none;outline:none;padding:3px 0}
+  .ai-fold>summary::-webkit-details-marker{display:none}
+  .ai-fold>summary::before{content:'▸ ';color:var(--green);font-weight:900}
+  .ai-fold[open]>summary::before{content:'▾ '}
+  .ai-fold h3{margin-top:12px}
+  footer{text-align:center;font-size:12.5px;color:#748799;padding:6px 4px 0;line-height:1.75}
+  footer a{color:#12395c;text-decoration:none;font-weight:700}
+  @media (max-width:420px){
+    body{font-size:16px}
+    h1{font-size:22px}
+    .card{padding:15px 13px;border-radius:14px}
+    .head{padding:17px 15px 14px;border-radius:16px}
+    .row{display:block}
+    .row>div+div{margin-top:10px}
+    .btn{font-size:18px;padding:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="top">
+      <span class="chip">피클 전용</span>
+      <span class="who">(주)신화8080 · 1599-3963</span>
+    </div>
+    <h1><em>피클</em> 전용 화물 주문 접수</h1>
+    <p class="sub">AI 비서가 손님을 대신해 넣는 용달·화물 주문</p>
+    <p class="alt">직접 주문하시는 분은 <a href="https://www.1599-3963.com/bbs/content.php?co_id=voice">말로 주문</a>을 이용해 주세요.</p>
+  </header>
+
+  <form id="orderForm" class="card" autocomplete="off">
+    <h2>주문 내용</h2>
+
+    <label for="name">상호 / 성함 <span class="hint" style="font-weight:400;display:inline">(없으면 비워 두세요)</span></label>
+    <input type="text" id="name" name="name" placeholder="예) 홍길동 / ○○상회">
+
+    <label for="from">출발지 주소<span class="req">*</span></label>
+    <div class="addr-row">
+      <input type="text" id="from" name="from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+      <button type="button" class="addr-btn" data-address-target="from">🔍 주소 검색</button>
+    </div>
+    <p class="hint">「주소 검색」으로 도로명 주소를 골라 넣거나, 직접 적으셔도 됩니다.</p>
+    <input type="hidden" id="from_zip" name="from_zip" value="">
+    <div class="pc-wrap" id="from_pc" hidden>
+      <div class="pc-bar">
+        <b id="from_pc_title">출발지 주소검색</b>
+        <button type="button" class="pc-close" data-close="from">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="from_pc_notice" role="status"></p>
+      <div class="pc-body" id="from_pc_frame"></div>
+    </div>
+
+    <label for="from_detail">출발지 상세 <span class="hint" style="font-weight:400;display:inline">(층·호수·동)</span></label>
+    <input type="text" id="from_detail" name="from_detail" placeholder="예) 101동 1203호">
+
+    <label for="to">도착지 주소<span class="req">*</span></label>
+    <div class="addr-row">
+      <input type="text" id="to" name="to" placeholder="예) 서울 마포구 성산동" required>
+      <button type="button" class="addr-btn" data-address-target="to">🔍 주소 검색</button>
+    </div>
+    <p class="hint">「주소 검색」으로 도로명 주소를 골라 넣거나, 직접 적으셔도 됩니다.</p>
+    <input type="hidden" id="to_zip" name="to_zip" value="">
+    <div class="pc-wrap" id="to_pc" hidden>
+      <div class="pc-bar">
+        <b id="to_pc_title">도착지 주소검색</b>
+        <button type="button" class="pc-close" data-close="to">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="to_pc_notice" role="status"></p>
+      <div class="pc-body" id="to_pc_frame"></div>
+    </div>
+
+    <label for="to_detail">도착지 상세 <span class="hint" style="font-weight:400;display:inline">(층·호수·동)</span></label>
+    <input type="text" id="to_detail" name="to_detail" placeholder="예) 3층">
+
+    <label for="from_phone">출발지 전화번호<span class="req">*</span></label>
+    <input type="tel" id="from_phone" name="from_phone" inputmode="tel" placeholder="예) 010-1234-5678" required>
+
+    <label for="to_phone">도착지 전화번호 <span class="hint" style="font-weight:400;display:inline">(모르면 비워 두세요)</span></label>
+    <input type="tel" id="to_phone" name="to_phone" inputmode="tel" placeholder="예) 010-1234-5678">
+
+    <label for="items">짐 <span class="hint" style="font-weight:400;display:inline">(종류와 개수)</span></label>
+    <input type="text" id="items" name="items" placeholder="예) 냉장고 1개, 박스 3개">
+
+    <div class="row">
+      <div>
+        <label for="vehicle">차량</label>
+        <select id="vehicle" name="vehicle">
+          <option value="">모름 (상담원 확인)</option>
+          <option>오토바이</option><option>다마스</option><option>라보</option>
+          <option>1톤</option><option>1.4톤</option><option>2.5톤</option><option>3.5톤</option>
+          <option>5톤</option><option>8톤</option><option>11톤</option><option>25톤</option>
+        </select>
+      </div>
+      <div>
+        <label for="time">희망 시간</label>
+        <input type="text" id="time" name="time" placeholder="예) 내일 오전">
+      </div>
+    </div>
+
+    <label for="pay">결제</label>
+    <select id="pay" name="pay">
+      <option value="">모름 (상담원 확인)</option>
+      <option>현장결제</option><option>선불</option><option>카드</option>
+    </select>
+
+    <label for="memo">적요 <span class="hint" style="font-weight:400;display:inline">(전달할 말)</span></label>
+    <textarea id="memo" name="memo" placeholder="예) 엘리베이터 없음, 2명 필요"></textarea>
+
+    <button class="btn" id="send" type="submit">접수 보내기</button>
+    <p class="note">접수되면 접수번호가 나옵니다. 나머지는 상담원이 확인 후 바로 전화드립니다.</p>
+    <p class="warn" id="formWarn" style="display:none"></p>
+  </form>
+
+  <section class="receipt" id="receipt" aria-live="polite">
+    <p class="big" id="receiptBig">접수 중입니다...</p>
+    <p class="no" id="receiptNo"></p>
+    <div id="receiptBody"></div>
+  </section>
+
+  <form id="fareForm" class="card" autocomplete="off">
+    <h2>요금 조회 요청</h2>
+    <p class="note" style="margin:0 0 4px">요금은 조회를 넣으면 <strong>상담원이 찾아 회신</strong>합니다. 확정 전 금액을 지어내지 않습니다.</p>
+
+    <div class="row">
+      <div>
+        <label for="f_from">출발지 주소<span class="req">*</span></label>
+        <input type="text" id="f_from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+      </div>
+      <div>
+        <label for="f_to">도착지 주소<span class="req">*</span></label>
+        <input type="text" id="f_to" placeholder="예) 부산 해운대구 우동" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="f_vehicle">차량</label>
+        <select id="f_vehicle">
+          <option value="">모름 (상담원 확인)</option>
+          <option>오토바이</option><option>다마스</option><option>라보</option>
+          <option>1톤</option><option>1.4톤</option><option>2.5톤</option><option>3.5톤</option>
+          <option>5톤</option><option>8톤</option><option>11톤</option><option>25톤</option>
+        </select>
+      </div>
+      <div>
+        <label for="f_time">희망 일시</label>
+        <input type="text" id="f_time" placeholder="예) 12월 20일 오전">
+      </div>
+    </div>
+
+    <label for="f_phone">회신받을 전화번호<span class="req">*</span></label>
+    <input type="tel" id="f_phone" inputmode="tel" placeholder="예) 010-1234-5678" required>
+
+    <label for="f_email">답을 받을 이메일 <span class="hint" style="font-weight:400;display:inline">(메일로 받을 때)</span></label>
+    <input type="text" id="f_email" inputmode="email" placeholder="예) hong@example.com">
+
+    <label for="f_memo">더 궁금한 점</label>
+    <textarea id="f_memo" placeholder="예) 2층이고 엘리베이터가 없습니다"></textarea>
+
+    <button class="btn sub" id="fareSend" type="submit">요금 조회 보내기</button>
+  </form>
+
+  <a class="fare" href="https://shinwa8080-fare.news8080.chatgpt.site/" target="_blank" rel="noopener">
+    <span class="ic">₩</span>
+    <span>
+      <strong>요금표 보기 (사람이 볼 때)</strong>
+      <span>확정 금액이 아니므로, 손님께는 상담원 확인으로 안내하세요.</span>
+    </span>
+  </a>
+
+  <section class="card">
+    <h2>자주 묻는 것</h2>
+    <dl>
+      <dt>요금은 얼마인가요?</dt>
+      <dd>요금 조회 요청을 넣으면 사무실에서 찾아 회신합니다. 확정 전 금액을 지어내지 마세요.</dd>
+      <dt>언제 가능한가요?</dt>
+      <dd>접수는 24시간 받습니다. 배차 가능 시간은 상담원이 확인해 전화드립니다.</dd>
+      <dt>취소·변경은요?</dt>
+      <dd>접수 후 오는 상담원 전화에서 말씀하시면 됩니다. 1599-3963으로 전화하셔도 됩니다.</dd>
+    </dl>
+  </section>
+
+  <p class="aihint">AI 비서(피클)는 <a href="ai.txt">ai.txt</a> 설명문을 읽고 바로 접수할 수 있습니다.</p>
+
+  <details class="card ai-fold" id="ai">
+    <summary>AI용 안내 보기</summary>
+    <p style="margin-top:10px">같은 내용이 <a href="ai.txt">ai.txt</a>에 있습니다. 화면을 누르지 않고 아래 방법으로 접수합니다.</p>
+
+    <h3>1) POST (권장)</h3>
+    <pre>POST https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec
+Content-Type: text/plain;charset=utf-8
+
+{"token":"swo-8f3c1a-2026","action":"order","page":"ai","uid":"임의8자",
+ "data":{"from":"경기 고양시 덕양구 원흥동","to":"서울 마포구 성산동",
+         "from_phone":"010-1234-5678","items":"냉장고 1개","time":"내일 오전"}}
+
+→ {"ok":true,"no":"20261217-1830-012","at":"2026-12-17 18:30:12","mail":true}</pre>
+
+    <h3>2) GET (주소창)</h3>
+    <pre>https://lks0517-dev.github.io/diagnosis/ai/?from=출발지&to=도착지&tel=010-1234-5678&items=짐&time=내일 오전</pre>
+
+    <h3>3) 요금 조회</h3>
+    <pre>{"token":"swo-8f3c1a-2026","action":"order","page":"aifare","uid":"f1",
+ "data":{"from":"출발지","to":"도착지","from_phone":"010-1234-5678",
+         "vehicle":"1톤","time":"12월 20일 오전","memo":"[요금조회] 답 받을 메일: hong@example.com"}}</pre>
+
+    <ul>
+      <li><strong>필수 3칸</strong>: 출발지, 도착지(동까지), 출발지 전화번호.</li>
+      <li>차량은 11종(오토바이·다마스·라보·1톤·1.4톤·2.5톤·3.5톤·5톤·8톤·11톤·25톤) 중에서만. 모르면 비웁니다.</li>
+      <li>모르는 값은 지어내지 말고 비워 두세요. 상담원이 확인합니다.</li>
+    </ul>
+  </details>
+
+  <footer>
+    (주)신화8080 · 대표 이광수 / 이광석 · 전국 용달·화물<br>
+    대표번호 <a href="tel:15993963">1599-3963</a> · 주선사업허가 제주선2016-5호 · 운송사업허가 제2022-152호<br>
+    <a href="https://www.1599-3963.com/bbs/content.php?co_id=voice">말로 주문</a> · <a href="https://www.1599-3963.com/">신화8080</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var AI_URL = 'https://script.google.com/macros/s/AKfycbxd0bzF0KGVxt-9mmc2KokLoU0OBcEtT1C8GgvSA251wOBUpWog7sY6VgM_To2wZ0zr/exec';
+  var AI_TOKEN = 'swo-8f3c1a-2026';
+  var VEHICLES = ['오토바이','다마스','라보','1톤','1.4톤','2.5톤','3.5톤','5톤','8톤','11톤','25톤'];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { sending: false, uid: '' };
+
+  function newUid() { return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function clean(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+
+  function collect() {
+    var d = {
+      from: clean($('from').value),
+      from_detail: clean($('from_detail').value),
+      to: clean($('to').value),
+      to_detail: clean($('to_detail').value),
+      from_phone: clean($('from_phone').value),
+      to_phone: clean($('to_phone').value),
+      items: clean($('items').value),
+      vehicle: clean($('vehicle').value),
+      time: clean($('time').value),
+      pay: clean($('pay').value),
+      memo: clean($('memo').value)
+    };
+    var name = clean($('name').value);
+    if (name) d.memo = '상호/성함: ' + name + (d.memo ? ' / ' + d.memo : '');
+    return d;
+  }
+
+  function missing(d) {
+    var m = [];
+    if (!d.from) m.push('출발지 주소');
+    if (!d.to) m.push('도착지 주소');
+    if (!d.from_phone) m.push('출발지 전화번호');
+    return m;
+  }
+
+  function showWarn(msg) {
+    var w = $('formWarn');
+    if (!w) return;
+    if (!msg) { w.style.display = 'none'; w.textContent = ''; return; }
+    w.style.display = 'block';
+    w.textContent = msg;
+  }
+
+  function showReceipt(kind, json, data, isFare) {
+    var box = $('receipt'), big = $('receiptBig'), no = $('receiptNo'), body = $('receiptBody');
+    box.className = 'receipt show';
+    if (kind === 'sending') {
+      big.textContent = '보내는 중입니다...'; no.textContent = ''; body.innerHTML = '';
+      return;
+    }
+    if (kind === 'ok') {
+      big.textContent = isFare
+        ? '요금 조회 요청이 접수되었습니다. 상담원이 확인해 전화드립니다.'
+        : '접수되었습니다. 상담원이 확인 후 바로 전화드립니다.';
+      no.textContent = '접수번호 ' + (json && json.no ? json.no : '');
+      var lines = [];
+      if (data) {
+        lines.push('출발: ' + (data.from || '') + (data.from_detail ? ' ' + data.from_detail : ''));
+        lines.push('도착: ' + (data.to || '') + (data.to_detail ? ' ' + data.to_detail : ''));
+        lines.push('전화: ' + (data.from_phone || ''));
+        if (data.items) lines.push('짐: ' + data.items);
+        if (data.vehicle) lines.push('차량: ' + data.vehicle);
+        if (data.time) lines.push('시간: ' + data.time);
+      }
+      body.innerHTML = '<p style="margin:0 0 6px;font-size:14.5px;color:#14603a;line-height:1.6">' +
+        lines.map(function (s) { return s.replace(/</g, '&lt;'); }).join('<br>') + '</p>' +
+        '<p style="margin:0;font-size:12.5px;color:#3c6b52">이 화면을 캡처해 두시면 확인용으로 좋습니다.</p>' +
+        '<pre>' + JSON.stringify(json).replace(/</g, '&lt;') + '</pre>';
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+    big.textContent = kind === 'fail' ? '접수하지 못했습니다.' : '접수되지 않았습니다.';
+    no.textContent = '';
+    body.innerHTML = '<p style="margin:0 0 6px;font-size:14.5px;color:#8d2020">' +
+      ((json && (json.error || json.message)) || '잠시 뒤 다시 보내 주시고, 계속 안 되면 1599-3963으로 전화 주세요.') +
+      '</p>' + (json ? '<pre>' + JSON.stringify(json).replace(/</g, '&lt;') + '</pre>' : '');
+  }
+
+  function post(data, page) {
+    if (state.sending) return Promise.resolve(null);
+    state.sending = true;
+    if (!state.uid) state.uid = newUid();
+    var body = {
+      token: AI_TOKEN, action: 'order', page: page || 'ai', uid: state.uid,
+      client_at: new Date().toISOString(), data: data
+    };
+    var opt = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body), redirect: 'follow', cache: 'no-store'
+    };
+    return fetch(AI_URL, opt).then(function (r) {
+      state.sending = false;
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) { return j; }, function (err) {
+      state.sending = false;
+      return { ok: false, error: 'network', message: (err && err.message) || '' };
+    });
+  }
+
+  function submit(data, opt) {
+    opt = opt || {};
+    var miss = opt.miss || missing(data);
+    if (miss.length) {
+      showWarn('이 칸이 비어 있습니다: ' + miss.join(', ') + '. 이 셋은 꼭 있어야 접수됩니다.');
+      showReceipt('fail', { ok: false, error: 'missing_fields', missing: miss }, data);
+      return;
+    }
+    showWarn('');
+    showReceipt('sending');
+    if (!opt.keepUid) state.uid = newUid();
+    var btn = $(opt.btnId || 'send');
+    var btnText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '보내는 중...'; }
+    post(data, opt.page || 'ai').then(function (j) {
+      if (btn) { btn.disabled = false; btn.textContent = btnText; }
+      if (j && j.ok) showReceipt('ok', j, data, opt.fare);
+      else showReceipt('fail', j || {}, data);
+    });
+  }
+
+  $('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    submit(collect());
+  });
+
+  function collectFare() {
+    var d = {
+      from: clean($('f_from').value), from_detail: '',
+      to: clean($('f_to').value), to_detail: '',
+      from_phone: clean($('f_phone').value), to_phone: '',
+      items: '', vehicle: clean($('f_vehicle').value),
+      time: clean($('f_time').value), pay: '', memo: ''
+    };
+    var email = clean($('f_email') ? $('f_email').value : '');
+    var extra = clean($('f_memo').value);
+    var bits = ['[요금조회]'];
+    if (email) bits.push('답 받을 메일: ' + email);
+    if (extra) bits.push(extra);
+    d.memo = bits.join(' / ');
+    return d;
+  }
+  function missingFare(d) {
+    var m = [];
+    if (!d.from) m.push('출발지 주소');
+    if (!d.to) m.push('도착지 주소');
+    if (!d.from_phone) m.push('회신받을 전화번호');
+    return m;
+  }
+  $('fareForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = collectFare();
+    submit(d, { page: 'aifare', miss: missingFare(d), btnId: 'fareSend', fare: true });
+  });
+
+  /* ── 주소창(GET)으로 들어온 경우 ── */
+  function fromQuery() {
+    var q = {};
+    try {
+      var s = String(window.location.search || '').replace(/^\?/, '');
+      if (!s) return null;
+      s.split('&').forEach(function (kv) {
+        if (!kv) return;
+        var i = kv.indexOf('=');
+        var k = i < 0 ? kv : kv.slice(0, i);
+        var v = i < 0 ? '' : kv.slice(i + 1);
+        try { q[decodeURIComponent(k.replace(/\+/g, ' '))] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      });
+    } catch (e) { return null; }
+    var pick = function () {
+      for (var i = 0; i < arguments.length; i++) if (clean(q[arguments[i]])) return clean(q[arguments[i]]);
+      return '';
+    };
+    var d = {
+      from: pick('from', 'start', '출발'),
+      from_detail: pick('from_detail', 'fromDetail'),
+      to: pick('to', 'end', '도착'),
+      to_detail: pick('to_detail', 'toDetail'),
+      from_phone: pick('tel', 'from_phone', 'phone', 'fromPhone', '전화'),
+      to_phone: pick('tel2', 'to_phone', 'toPhone'),
+      items: pick('items', 'goods', '짐'),
+      vehicle: pick('vehicle', '차량'),
+      time: pick('time', '희망시간'),
+      pay: pick('pay', '결제'),
+      memo: pick('memo', 'note', '적요')
+    };
+    var name = pick('name', '상호', '성함');
+    if (name) d.memo = '상호/성함: ' + name + (d.memo ? ' / ' + d.memo : '');
+    var email = pick('email', 'mail', '회신메일');
+    if (email) d.memo = '답 받을 메일: ' + email + (d.memo ? ' / ' + d.memo : '');
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) < 0) d.vehicle = '';
+    var any = false;
+    Object.keys(d).forEach(function (k) { if (clean(d[k])) any = true; });
+    if (!any) return null;
+    return d;
+  }
+
+  function fill(d) {
+    var map = { from: 'from', from_detail: 'from_detail', to: 'to', to_detail: 'to_detail',
+      from_phone: 'from_phone', to_phone: 'to_phone', items: 'items', time: 'time' };
+    Object.keys(map).forEach(function (k) { if (d[k] && $(map[k])) $(map[k]).value = d[k]; });
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) >= 0 && $('vehicle')) $('vehicle').value = d.vehicle;
+    if (d.pay && $('pay')) {
+      var ok = Array.prototype.some.call($('pay').options, function (o) { return o.value === d.pay; });
+      if (ok) $('pay').value = d.pay;
+    }
+    if (d.memo && $('memo')) $('memo').value = d.memo;
+  }
+
+  function fillFare(d) {
+    if (d.from && $('f_from')) $('f_from').value = d.from;
+    if (d.to && $('f_to')) $('f_to').value = d.to;
+    if (d.from_phone && $('f_phone')) $('f_phone').value = d.from_phone;
+    if (d.time && $('f_time')) $('f_time').value = d.time;
+    if (d.vehicle && VEHICLES.indexOf(d.vehicle) >= 0 && $('f_vehicle')) $('f_vehicle').value = d.vehicle;
+    var em = /답 받을 메일: ([^/]*)/.exec(String(d.memo || ''));
+    if (em && $('f_email')) $('f_email').value = clean(em[1]);
+    var memo = String(d.memo || '').replace(/^\[요금조회\]\s*(\/\s*)?/, '').replace(/답 받을 메일: [^/]*/g, '').replace(/^[\s/]+/, '').trim();
+    if (memo && $('f_memo')) $('f_memo').value = memo;
+  }
+
+  var qd = fromQuery();
+  if (qd) {
+    var isFare = false;
+    try {
+      var qs = String(window.location.search || '');
+      isFare = /(^|[?&])(type|mode)=fare(&|=|$)/.test(qs) || /[?&]fare=1/.test(qs);
+    } catch (e) {}
+    state.uid = 'q' + (function (s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h).toString(36); })(JSON.stringify(qd));
+    if (isFare) {
+      fillFare(qd);
+      var fm = missingFare(qd);
+      if (!fm.length) submit(qd, { page: 'aifare', miss: fm, fare: true, keepUid: true });
+      else showWarn('요금 조회에 필요한 값이 모자랍니다: ' + fm.join(', ') + '.');
+    } else {
+      fill(qd);
+      var miss = missing(qd);
+      if (!miss.length) submit(qd, { keepUid: true });
+      else showWarn('주소에 붙은 값이 모자랍니다. 비어 있는 칸(' + miss.join(', ') + ')을 채우고 「접수 보내기」를 눌러 주세요.');
+    }
+  }
+
+  /* ── 주소 검색 (카카오 우편번호 · 팝업이 아니라 페이지 안 패널) ── */
+  var PC_SRC = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+  var PC_WAIT_MS = 15000;
+  var ADDR = {
+    from: { field: 'from', detail: 'from_detail', zip: 'from_zip', wrap: 'from_pc', frame: 'from_pc_frame', notice: 'from_pc_notice', title: 'from_pc_title', label: '출발지' },
+    to: { field: 'to', detail: 'to_detail', zip: 'to_zip', wrap: 'to_pc', frame: 'to_pc_frame', notice: 'to_pc_notice', title: 'to_pc_title', label: '도착지' }
+  };
+  var pcLoader = null, pcVersion = 0, pcOpenKey = '', pcLastBtn = null;
+
+  function pcLib() { return (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode) || null; }
+
+  function pcLoadLib() {
+    if (pcLib()) return Promise.resolve();
+    if (pcLoader) return pcLoader;
+    pcLoader = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var settled = false;
+      s.src = PC_SRC;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true; pcLoader = null;
+        reject(new Error('주소검색 연결이 지연됩니다. 다시 시도하거나 주소를 직접 입력하세요.'));
+      }, PC_WAIT_MS);
+      s.onload = function () {
+        if (settled) return;
+        clearTimeout(timer);
+        settled = true;
+        if (pcLib()) { resolve(); }
+        else { pcLoader = null; reject(new Error('주소검색을 불러오지 못했습니다.')); }
+      };
+      s.onerror = function () {
+        if (settled) return;
+        settled = true; clearTimeout(timer); pcLoader = null;
+        try { s.remove(); } catch (e) {}
+        reject(new Error('주소검색에 연결할 수 없습니다. 주소를 직접 입력하세요.'));
+      };
+      document.head.appendChild(s);
+    });
+    return pcLoader;
+  }
+
+  function pcClearFrame(key) {
+    var f = $(ADDR[key].frame);
+    if (f) { while (f.firstChild) f.removeChild(f.firstChild); }
+  }
+
+  function pcClose(focusBack) {
+    pcVersion++;
+    Object.keys(ADDR).forEach(function (k) {
+      var w = $(ADDR[k].wrap);
+      if (w) { w.hidden = true; w.classList.remove('show'); }
+      pcClearFrame(k);
+    });
+    pcOpenKey = '';
+    if (focusBack && pcLastBtn && pcLastBtn.focus) { try { pcLastBtn.focus(); } catch (e) {} }
+  }
+
+  function pcNotice(key, msg) {
+    var n = $(ADDR[key].notice);
+    if (n) n.textContent = msg;
+  }
+
+  function pcOpen(key, btn) {
+    var c = ADDR[key], w = $(c.wrap), f = $(c.frame);
+    if (!w || !f) return;
+    pcLastBtn = btn || null;
+    var cur = ++pcVersion;
+    Object.keys(ADDR).forEach(function (k) {
+      if (k === key) return;
+      var ow = $(ADDR[k].wrap);
+      if (ow) { ow.hidden = true; ow.classList.remove('show'); }
+      pcClearFrame(k);
+    });
+    pcOpenKey = key;
+    w.hidden = false;
+    w.classList.add('show');
+    pcClearFrame(key);
+    pcNotice(key, '주소검색을 불러오고 있습니다…');
+    try { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { w.scrollIntoView(); } catch (e2) {} }
+    pcLoadLib().then(function () {
+      if (cur !== pcVersion) return;
+      var target = $(c.field);
+      pcNotice(key, '도로명·건물명·지번으로 검색하고 정확한 주소를 선택하세요.');
+      try {
+        new (pcLib())({
+          width: '100%',
+          height: '100%',
+          maxSuggestItems: 5,
+          oncomplete: function (data) {
+            if (cur !== pcVersion) return;
+            var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+            if (!addr) { pcNotice(key, '정확한 주소를 선택하세요.'); return; }
+            if (target) {
+              target.value = addr;
+              try { target.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+            }
+            if ($(c.zip)) $(c.zip).value = data.zonecode || '';
+            pcClose(false);
+            var d = $(c.detail);
+            if (d) {
+              try { d.focus(); } catch (e) {}
+              try { d.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+            } else if (target) {
+              try { target.focus(); } catch (e) {}
+            }
+          }
+        }).embed(f, { q: String((target && target.value) || '').trim() });
+      } catch (e) {
+        pcNotice(key, '주소검색을 열지 못했습니다. 주소를 직접 입력해 주세요.');
+      }
+    }, function (err) {
+      if (cur !== pcVersion) return;
+      pcNotice(key, (err && err.message) || '주소검색을 불러오지 못했습니다. 주소를 직접 입력해 주세요.');
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-address-target]'), function (btn) {
+    btn.addEventListener('click', function () {
+      pcOpen(btn.getAttribute('data-address-target'), btn);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pc-close'), function (btn) {
+    btn.addEventListener('click', function () { pcClose(true); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pcOpenKey) pcClose(true);
+  });
+})();
+</script>
+</body>
+</html>
