@@ -107,6 +107,7 @@
     cursor:pointer;white-space:nowrap;line-height:1.2;letter-spacing:-.2px;
   }
   .addr-btn:hover{background:#e9f3ff;border-color:#12395c}
+  input[readonly]{background:#f4f8fc;cursor:pointer}
   .addr-btn:active{transform:translateY(1px)}
   .pc-wrap{
     display:none;margin:8px 0 2px;background:#fff;border:1px solid #cfe0f0;border-radius:12px;
@@ -286,19 +287,46 @@
     <div id="receiptBody"></div>
   </section>
 
-  <form id="fareForm" class="card" autocomplete="off">
+  <form id="fareForm" class="card" autocomplete="off" novalidate>
     <h2>요금 조회 요청</h2>
     <p class="note" style="margin:0 0 4px">요금은 조회를 넣으면 <strong>상담원이 찾아 회신</strong>합니다. 확정 전 금액을 지어내지 않습니다.</p>
 
     <div class="row">
       <div>
         <label for="f_from">출발지 주소<span class="req">*</span></label>
-        <input type="text" id="f_from" placeholder="예) 경기 고양시 덕양구 원흥동" required>
+        <div class="addr-row">
+          <input type="text" id="f_from" placeholder="「주소 검색」으로 골라 주세요" readonly aria-readonly="true" required>
+          <button type="button" class="addr-btn" data-address-target="f_from">🔍 주소 검색</button>
+        </div>
+        <input type="hidden" id="f_from_zip" value="">
       </div>
       <div>
         <label for="f_to">도착지 주소<span class="req">*</span></label>
-        <input type="text" id="f_to" placeholder="예) 부산 해운대구 우동" required>
+        <div class="addr-row">
+          <input type="text" id="f_to" placeholder="「주소 검색」으로 골라 주세요" readonly aria-readonly="true" required>
+          <button type="button" class="addr-btn" data-address-target="f_to">🔍 주소 검색</button>
+        </div>
+        <input type="hidden" id="f_to_zip" value="">
       </div>
+    </div>
+    <p class="hint">요금은 주소에 따라 달라져서 「주소 검색」으로 고른 도로명 주소만 받습니다.</p>
+
+    <div class="pc-wrap" id="f_from_pc" hidden>
+      <div class="pc-bar">
+        <b id="f_from_pc_title">출발지 주소검색</b>
+        <button type="button" class="pc-close" data-close="f_from">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="f_from_pc_notice" role="status"></p>
+      <div class="pc-body" id="f_from_pc_frame"></div>
+    </div>
+
+    <div class="pc-wrap" id="f_to_pc" hidden>
+      <div class="pc-bar">
+        <b id="f_to_pc_title">도착지 주소검색</b>
+        <button type="button" class="pc-close" data-close="f_to">닫기 ✕</button>
+      </div>
+      <p class="pc-msg" id="f_to_pc_notice" role="status"></p>
+      <div class="pc-body" id="f_to_pc_frame"></div>
     </div>
 
     <div class="row">
@@ -326,6 +354,7 @@
     <label for="f_memo">더 궁금한 점</label>
     <textarea id="f_memo" placeholder="예) 2층이고 엘리베이터가 없습니다"></textarea>
 
+    <p class="warn" id="fareWarn" style="display:none"></p>
     <button class="btn sub" id="fareSend" type="submit">요금 조회 보내기</button>
   </form>
 
@@ -543,7 +572,32 @@ Content-Type: text/plain;charset=utf-8
   $('fareForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var d = collectFare();
+    var needPick = [], needFill = [];
+    if (!d.from || !clean($('f_from_zip').value)) needPick.push('출발지');
+    if (!d.to || !clean($('f_to_zip').value)) needPick.push('도착지');
+    if (!d.from_phone) needFill.push('회신받을 전화번호');
+    var fw = $('fareWarn');
+    if (needPick.length || needFill.length) {
+      var msg = [];
+      if (needPick.length) msg.push(needPick.join(', ') + ' 주소는 「주소 검색」으로 골라 주세요.');
+      if (needFill.length) msg.push(needFill.join(', ') + '를 적어 주세요.');
+      if (fw) {
+        fw.textContent = msg.join(' ');
+        fw.style.display = 'block';
+        try { fw.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e2) {}
+      }
+      return;
+    }
+    if (fw) fw.style.display = 'none';
     submit(d, { page: 'aifare', miss: missingFare(d), btnId: 'fareSend', fare: true });
+  });
+  ['f_from', 'f_to'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('click', function () {
+      var b = document.querySelector('[data-address-target="' + id + '"]');
+      if (b) b.click();
+    });
   });
 
   /* ── 주소창(GET)으로 들어온 경우 ── */
@@ -638,7 +692,9 @@ Content-Type: text/plain;charset=utf-8
   var PC_WAIT_MS = 15000;
   var ADDR = {
     from: { field: 'from', detail: 'from_detail', zip: 'from_zip', wrap: 'from_pc', frame: 'from_pc_frame', notice: 'from_pc_notice', title: 'from_pc_title', label: '출발지' },
-    to: { field: 'to', detail: 'to_detail', zip: 'to_zip', wrap: 'to_pc', frame: 'to_pc_frame', notice: 'to_pc_notice', title: 'to_pc_title', label: '도착지' }
+    to: { field: 'to', detail: 'to_detail', zip: 'to_zip', wrap: 'to_pc', frame: 'to_pc_frame', notice: 'to_pc_notice', title: 'to_pc_title', label: '도착지' },
+    f_from: { field: 'f_from', zip: 'f_from_zip', wrap: 'f_from_pc', frame: 'f_from_pc_frame', notice: 'f_from_pc_notice', title: 'f_from_pc_title', label: '출발지' },
+    f_to: { field: 'f_to', zip: 'f_to_zip', wrap: 'f_to_pc', frame: 'f_to_pc_frame', notice: 'f_to_pc_notice', title: 'f_to_pc_title', label: '도착지' }
   };
   var pcLoader = null, pcVersion = 0, pcOpenKey = '', pcLastBtn = null;
 
@@ -724,6 +780,7 @@ Content-Type: text/plain;charset=utf-8
           oncomplete: function (data) {
             if (cur !== pcVersion) return;
             var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+            if (key === 'f_from' || key === 'f_to') addr = data.roadAddress || addr;
             if (!addr) { pcNotice(key, '정확한 주소를 선택하세요.'); return; }
             if (target) {
               target.value = addr;
