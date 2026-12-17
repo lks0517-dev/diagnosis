@@ -466,6 +466,7 @@ GET(주소창): .../ai/?type=fare&from=...&to=...&tel=...&vehicle=1톤&time=12�
     }
     showWarn('');
     showReceipt('sending');
+    if (!opt.keepUid) state.uid = newUid();   /* 건마다 새 uid — 앞 접수와 섞여 중복 처리되지 않게 */
     var btn = $(opt.btnId || 'send');
     var btnText = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = '보내는 중...'; }
@@ -595,12 +596,12 @@ GET(주소창): .../ai/?type=fare&from=...&to=...&tel=...&vehicle=1톤&time=12�
     if (isFare) {
       fillFare(qd);
       var fm = missingFare(qd);
-      if (!fm.length) submit(qd, { page: 'aifare', miss: fm, fare: true });
+      if (!fm.length) submit(qd, { page: 'aifare', miss: fm, fare: true, keepUid: true });
       else showWarn('요금 조회에 필요한 값이 모자랍니다: ' + fm.join(', ') + '. 채우고 「요금 조회 보내기」를 누르세요.');
     } else {
       fill(qd);
       var miss = missing(qd);
-      if (!miss.length) submit(qd);
+      if (!miss.length) submit(qd, { keepUid: true });
       else showWarn('주소에 붙은 값이 모자랍니다. 비어 있는 칸(' + miss.join(', ') + ')을 채우고 「접수 보내기」를 눌러 주세요.');
     }
   }
