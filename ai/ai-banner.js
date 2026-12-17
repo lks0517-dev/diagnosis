@@ -14,7 +14,7 @@
   if (!BANNER_ON) return;
 
   /* 접수 페이지 주소 — 이 배너가 가리키는 곳 */
-  var HREF = 'https://lks0517-dev.github.io/diagnosis/ai/';
+  var HREF = 'https://www.1599-3963.com/bbs/content.php?co_id=ai';
 
   /* 문구 후보 3가지 (대표님이 고르시면 DEFAULT_COPY만 바꾸면 됩니다) */
   var COPY = {
