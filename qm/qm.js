@@ -2,6 +2,7 @@
    불러오는 곳: https://lks0517-dev.github.io/diagnosis/qm/qm.js  (7곳 공용)
    v2(12-26): FAQ 7가지(추가 비용 문항) + 6 지도에서 보기(네이버·카카오 영업소 4곳) + 3번 문자 상담 접수 + 반높이 '전화 상담 1599-3963' 배너 + 모바일 전체 화면·자동 맞춤
    v3(12-26): 네이버 지도 링크를 지도 앱/지도로 바로 열리는 주소로 변경
+   v4(12-26): 버튼 순서 변경 — 1 카카오톡 상담 → 2 문자 상담 → 3 말로 주문 → 4 요금 조회 → 5 FAQ → 6 지도 (강조 qm-pri는 1번 카카오톡으로, 요금 조회는 기본 버튼으로)
    홈(/?index.php)에서만 뜬다. 되돌리기: git에서 이전 커밋의 qm/qm.js로 복원
    ========================================================================================= */
 /* ===== 신화8080 무료 안내 위젯 (2026-12-25 시범 · 1599-3963.com 홈 첫 화면 전용) =====
@@ -51,10 +52,10 @@ var ic='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d=
 var faq=CFG.faq.map(q=>'<details class="qm-q"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('');
 var P='<div class="qm-hd"><div><b>신화8080 빠른 안내</b><small>24시간 · 전국 용달·화물</small></div><button type="button" class="qm-x" aria-label="안내 닫기">×</button></div>'+
 '<div class="qm-b">'+
-'<a class="qm-it qm-pri" href="'+CFG.fare+'" target="_blank" rel="noopener"><i>1</i><span>요금 조회<em>출발지·도착지 넣고 바로 확인</em></span></a>'+
-'<a class="qm-it" href="'+CFG.voice+'" target="_blank" rel="noopener"><i>2</i><span>말로 주문 접수<em>주소를 말하면 접수 끝</em></span></a>'+
-'<a class="qm-it qm-tel" href="'+CFG.smsmobile+'" target="_blank" rel="noopener"><i>3</i><span>문자 상담 접수<em>출발지·도착지 넣고 문자로 요청</em></span></a>'+
-'<a class="qm-it qm-ka" href="'+CFG.kakao+'" target="_blank" rel="noopener"><i>4</i><span>카카오톡 상담<em>카톡으로 물어보기</em></span></a>'+
+'<a class="qm-it qm-pri qm-ka" href="'+CFG.kakao+'" target="_blank" rel="noopener"><i>1</i><span>카카오톡 상담<em>카톡으로 물어보기</em></span></a>'+
+'<a class="qm-it qm-tel" href="'+CFG.smsmobile+'" target="_blank" rel="noopener"><i>2</i><span>문자 상담 접수<em>출발지·도착지 넣고 문자로 요청</em></span></a>'+
+'<a class="qm-it" href="'+CFG.voice+'" target="_blank" rel="noopener"><i>3</i><span>말로 주문 접수<em>주소를 말하면 접수 끝</em></span></a>'+
+'<a class="qm-it" href="'+CFG.fare+'" target="_blank" rel="noopener"><i>4</i><span>요금 조회<em>출발지·도착지 넣고 바로 확인</em></span></a>'+
 '<details class="qm-fq"><summary><i>5</i><span>자주 묻는 질문</span></summary><div class="qm-fa">'+faq+'</div></details>'+
 '<details class="qm-fq qm-mapd"><summary><i>6</i><span>지도에서 보기<em>네이버 지도 · 카카오맵</em></span></summary>'+
 '<div class="qm-fa qm-drw">'+
