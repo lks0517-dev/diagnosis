@@ -4,6 +4,7 @@
    변경2(2026-12-26 저녁): 3번 '전화 상담 010-9000-3963'(tel:) → '문자 상담 접수'(용달접수 페이지 새 창)
    변경3(2026-12-26 저녁): 맨 아래 반높이 '전화 상담 1599-3963' 배너(tel:1599-3963) 추가, 하단 줄의 전화·문자 링크 제거
    변경4(2026-12-26 저녁): 모바일(768px 이하) 안내판을 화면 꽉 차게(전체 화면) 변경
+   변경7(2026-12-26 저녁): 네이버 지도 4곳 링크를 플레이스 소개 → 네이버 지도 앱/지도로 바로 열리는 주소(map.naver.com/p/entry/place/ID)로
    변경6(2026-12-26 저녁): '자주 묻는 질문' 줄 설명(7가지, 눌러서 바로 보기) 빼고 한 줄로
    변경5(2026-12-26 저녁): 모바일 첫 화면은 어떤 폰에서도 스크롤 없이 다 들어오게 자동 맞춤(열린 질문·지도가 있으면 원래 크기로 스크롤)
    원본: work/quickmenu-widget-20261225/qm-3963.js
@@ -29,10 +30,10 @@ var CFG={
   fare:'https://shinwa8080-fare.news8080.chatgpt.site/',
   voice:'https://www.1599-3963.com/bbs/content.php?co_id=voice',
   kakao:'https://open.kakao.com/o/sNJeOHWi',
-  naver:'https://m.place.naver.com/place/13026382/home',
-  naverAnyang:'https://m.place.naver.com/place/1679860173/home',
-  naverNamyangju:'https://m.place.naver.com/place/1518650819/home',
-  naverPaju:'https://m.place.naver.com/place/1405031585/home',
+  naver:'https://map.naver.com/p/entry/place/13026382',
+  naverAnyang:'https://map.naver.com/p/entry/place/1679860173',
+  naverNamyangju:'https://map.naver.com/p/entry/place/1518650819',
+  naverPaju:'https://map.naver.com/p/entry/place/1405031585',
   kakaoMap:'https://place.map.kakao.com/12697495',
   kakaoAnyang:'https://place.map.kakao.com/718981663',
   kakaoNamyangju:'https://place.map.kakao.com/191808524',

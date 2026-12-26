@@ -1,7 +1,7 @@
 /* ===== 신화8080 무료 안내 위젯 v3 (2026-12-26) — 용달 6곳 + 1599-3963.com 공용 =====
-   불러오는 곳: https://lks0517-dev.github.io/diagnosis/qm/qm.js  (용달 6곳 홈)
-   같은 내용 시험판: https://lks0517-dev.github.io/diagnosis/qm/qm-3963.js (1599-3963.com)
+   불러오는 곳: https://lks0517-dev.github.io/diagnosis/qm/qm.js  (7곳 공용)
    v2(12-26): FAQ 7가지(추가 비용 문항) + 6 지도에서 보기(네이버·카카오 영업소 4곳) + 3번 문자 상담 접수 + 반높이 '전화 상담 1599-3963' 배너 + 모바일 전체 화면·자동 맞춤
+   v3(12-26): 네이버 지도 링크를 지도 앱/지도로 바로 열리는 주소로 변경
    홈(/?index.php)에서만 뜬다. 되돌리기: git에서 이전 커밋의 qm/qm.js로 복원
    ========================================================================================= */
 /* ===== 신화8080 무료 안내 위젯 (2026-12-25 시범 · 1599-3963.com 홈 첫 화면 전용) =====
@@ -25,10 +25,10 @@ var CFG={
   fare:'https://shinwa8080-fare.news8080.chatgpt.site/',
   voice:'https://www.1599-3963.com/bbs/content.php?co_id=voice',
   kakao:'https://open.kakao.com/o/sNJeOHWi',
-  naver:'https://m.place.naver.com/place/13026382/home',
-  naverAnyang:'https://m.place.naver.com/place/1679860173/home',
-  naverNamyangju:'https://m.place.naver.com/place/1518650819/home',
-  naverPaju:'https://m.place.naver.com/place/1405031585/home',
+  naver:'https://map.naver.com/p/entry/place/13026382',
+  naverAnyang:'https://map.naver.com/p/entry/place/1679860173',
+  naverNamyangju:'https://map.naver.com/p/entry/place/1518650819',
+  naverPaju:'https://map.naver.com/p/entry/place/1405031585',
   kakaoMap:'https://place.map.kakao.com/12697495',
   kakaoAnyang:'https://place.map.kakao.com/718981663',
   kakaoNamyangju:'https://place.map.kakao.com/191808524',
