@@ -4,6 +4,7 @@
    변경2(2026-12-26 저녁): 3번 '전화 상담 010-9000-3963'(tel:) → '문자 상담 접수'(용달접수 페이지 새 창)
    변경3(2026-12-26 저녁): 맨 아래 반높이 '전화 상담 1599-3963' 배너(tel:1599-3963) 추가, 하단 줄의 전화·문자 링크 제거
    변경4(2026-12-26 저녁): 모바일(768px 이하) 안내판을 화면 꽉 차게(전체 화면) 변경
+   변경5(2026-12-26 저녁): 모바일 첫 화면은 어떤 폰에서도 스크롤 없이 다 들어오게 자동 맞춤(열린 질문·지도가 있으면 원래 크기로 스크롤)
    원본: work/quickmenu-widget-20261225/qm-3963.js
    ========================================================================================= */
 /* ===== 신화8080 무료 안내 위젯 (2026-12-25 시범 · 1599-3963.com 홈 첫 화면 전용) =====
@@ -99,11 +100,23 @@ var place=()=>{
   }
 };
 var hideBub=()=>{bub.className='';};
+var fit=()=>{
+  var b=panel.querySelector('.qm-b'), hd=panel.querySelector('.qm-hd');
+  if(!b||!hd)return;
+  b.style.zoom='';b.style.width='';
+  if(window.innerWidth>768)return;
+  if(panel.querySelector('details[open]'))return;
+  var avail=panel.clientHeight-hd.offsetHeight;
+  if(avail<=0)return;
+  var i,z=1;
+  for(i=0;i<4;i++){var h=b.scrollHeight*z; if(h<=avail+1)break; z=z*avail/h*0.995;}
+  if(z<0.999){z=Math.floor(z*100)/100; if(z<0.6)z=0.6; b.style.zoom=z;}
+};
 var setOpen=(o)=>{
   panel.className=o?'on':'';
   panel.setAttribute('aria-hidden',o?'false':'true');
   btn.setAttribute('aria-expanded',o?'true':'false');
-  if(o){hideBub();place();panel.scrollTop=0;}
+  if(o){hideBub();place();panel.scrollTop=0;fit();}
 };
 var build=()=>{
   if(done)return;done=true;
@@ -121,7 +134,8 @@ var build=()=>{
   try{seen=localStorage.getItem(K)==='1';}catch(e){}
   if(!seen){place();bub.className='on';try{localStorage.setItem(K,'1');}catch(e){}setTimeout(hideBub,15000);}
   place();
-  window.addEventListener('resize',place);
+  window.addEventListener('resize',()=>{place();if(panel.className==='on')fit();});
+  panel.addEventListener('toggle',()=>{setTimeout(()=>{if(panel.className==='on')fit();},30);},true);
   window.addEventListener('scroll',place,{passive:true});
   var n=0,t=setInterval(()=>{place();if(++n>12)clearInterval(t);},250);
 };
