@@ -2,7 +2,7 @@
    변경: 자주 묻는 질문 7가지(기사도움·계단·대기 추가 비용 문항 추가) + 6 지도에서 보기(네이버·카카오, 영업소 4곳)
    불러오는 곳: https://lks0517-dev.github.io/diagnosis/qm/qm-3963.js (1599-3963.com 한 곳만)
    변경2(2026-12-26 저녁): 3번 '전화 상담 010-9000-3963'(tel:) → '문자 상담 접수'(용달접수 페이지 새 창)
-   변경3(2026-12-26 저녁): 맨 아래 반높이 '전화 상담' 배너(tel:1599-3963) 추가, 하단 줄의 전화·문자 링크 제거
+   변경3(2026-12-26 저녁): 맨 아래 반높이 '전화 상담 1599-3963' 배너(tel:1599-3963) 추가, 하단 줄의 전화·문자 링크 제거
    원본: work/quickmenu-widget-20261225/qm-3963.js
    ========================================================================================= */
 /* ===== 신화8080 무료 안내 위젯 (2026-12-25 시범 · 1599-3963.com 홈 첫 화면 전용) =====
@@ -72,7 +72,7 @@ var P='<div class="qm-hd"><div><b>신화8080 빠른 안내</b><small>24시간 ·
 '<a class="qm-dl" href="'+CFG.kakaoPaju+'" target="_blank" rel="noopener"><b>파주</b><small>영업소</small></a>'+
 '</div></details>'+
 '</div></details>'+
-'<a class="qm-call" href="tel:'+CFG.tel2+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>전화 상담</span></a>'+
+'<a class="qm-call" href="tel:'+CFG.tel2+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>전화 상담 1599-3963</span></a>'+
 '<div class="qm-ft">24시간 연중무휴 · (주)신화8080</div>'+
 '</div>';
 var panel=mk('div','sh8080-qm-p',P); panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','신화8080 빠른 안내'); panel.setAttribute('aria-hidden','true');
