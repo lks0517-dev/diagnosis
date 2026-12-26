@@ -24,7 +24,7 @@ var CFG={
   smsmobile:'https://shinwa8080-moving-mobile.news8080.chatgpt.site/',
   fare:'https://shinwa8080-fare.news8080.chatgpt.site/',
   voice:'https://www.1599-3963.com/bbs/content.php?co_id=voice',
-  kakao:'https://open.kakao.com/o/sNJeOHWi',
+  kakao:'https://pf.kakao.com/_xhxdxfwxl/chat',
   naver:'https://map.naver.com/p/entry/place/13026382',
   naverAnyang:'https://map.naver.com/p/entry/place/1679860173',
   naverNamyangju:'https://map.naver.com/p/entry/place/1518650819',
