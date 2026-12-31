@@ -14,21 +14,24 @@
   }
   a.hub {
     display: flex; flex-direction: column; justify-content: center; gap: 3px;
-    width: 100%; height: 100%; padding: 4px 7px;
+    width: 100%; height: 100%; padding: 3px 5px;
     border: 2px solid #ffc400; border-radius: 8px;
     background:
       radial-gradient(circle at 12% -15%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 58%),
       linear-gradient(180deg, #022583 0%, #0c42ad 100%);
     text-decoration: none; color: #fff; overflow: hidden; cursor: pointer; white-space: nowrap;
   }
-  .row-top { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; }
+  .row-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 3px; width: 100%; min-width: 0;
+  }
   .live-pill {
-    display: inline-flex; align-items: center; gap: 2.5px; padding: 2px 5px 2px 4px;
+    display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px 2px 3.5px;
     border-radius: 999px; background: #e2342c; color: #fff;
-    font-size: 8.5px; font-weight: 800; line-height: 1; flex: 0 0 auto;
+    font-size: 6.8px; font-weight: 800; line-height: 1; letter-spacing: 0.1px; flex: 0 0 auto;
   }
   .live-dot {
-    width: 4px; height: 4px; border-radius: 50%; background: #fff;
+    width: 3.5px; height: 3.5px; border-radius: 50%; background: #fff;
     animation: livePulse 1.4s ease-in-out infinite;
   }
   @keyframes livePulse {
@@ -36,22 +39,26 @@
     50% { opacity: 0.3; transform: scale(0.7); }
   }
   .title {
-    font-size: 10.5px; font-weight: 900; line-height: 1; letter-spacing: -0.4px;
-    flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    font-size: 8.2px; font-weight: 900; line-height: 1; letter-spacing: -0.45px;
+    flex: 0 1 auto; min-width: 0; text-align: center;
   }
   .title .live { color: #ffe23c; }
   .cta {
-    margin-left: auto; flex: 0 0 auto; padding: 3.5px 6px; border-radius: 999px;
+    flex: 0 0 auto; padding: 2.5px 4.5px; border-radius: 999px;
     background: linear-gradient(180deg, #ffec78 0%, #ffd200 55%, #ffce00 100%);
-    color: #10280e; font-size: 8px; font-weight: 900; line-height: 1;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    color: #10280e; font-size: 6.8px; font-weight: 900; line-height: 1; letter-spacing: -0.2px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.20);
   }
   .row-bottom {
-    display: flex; align-items: baseline; justify-content: center; gap: 5px;
+    display: flex; align-items: baseline; justify-content: center; gap: 4px;
     width: 100%; line-height: 1;
   }
-  .brand { font-size: 9.5px; font-weight: 800; color: #e8ffd6; letter-spacing: 0.2px; flex: 0 0 auto; }
-  .datetime { font-size: 12px; font-weight: 900; letter-spacing: -0.2px; flex: 0 0 auto; }
+  .brand {
+    font-size: 7.4px; font-weight: 800; color: #e8ffd6; letter-spacing: 0.1px; flex: 0 0 auto;
+  }
+  .datetime {
+    font-size: 9.2px; font-weight: 900; letter-spacing: -0.25px; flex: 0 0 auto;
+  }
   .datetime .num { color: #ff2626; }
   .datetime .txt { color: #fff; }
 </style>
