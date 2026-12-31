@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;800;900&display=swap" rel="stylesheet">
+<title>수도권 실시간 뉴스</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+  }
+  a.hub-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 76px;
+    padding: 8px 12px;
+    border: 2.5px solid #ffc400;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 12% -15%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 58%),
+      linear-gradient(180deg, #022583 0%, #0c42ad 100%);
+    text-decoration: none;
+    color: #fff;
+    overflow: hidden;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .row-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px 3px 6px;
+    border-radius: 999px;
+    background: #e2342c;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.3px;
+    flex: 0 0 auto;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: livePulse 1.6s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  .title {
+    font-size: clamp(14.5px, 4.4vw, 18px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.3px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .title .live { color: #ffe23c; }
+  .cta {
+    margin-left: auto;
+    flex: 0 0 auto;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffec78 0%, #ffd200 55%, #ffce00 100%);
+    color: #10280e;
+    font-size: 11.5px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+  }
+  .row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    line-height: 1;
+  }
+  .brand {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #e8ffd6;
+    letter-spacing: 0.3px;
+    flex: 0 0 auto;
+  }
+  .datetime {
+    font-size: clamp(13px, 4vw, 16px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.1px;
+    flex: 0 0 auto;
+  }
+  .datetime .num { color: #ff2626; }
+  .datetime .txt { color: #fff; }
+</style>
+</head>
+<body>
+<a class="hub-mobile" href="https://gyeonggi-press-hub.news8080.chatgpt.site/" target="_blank" rel="noopener">
+  <div class="row-top">
+    <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+    <span class="title">수도권 <span class="live">실시간</span> 뉴스</span>
+    <span class="cta">보러가기 ›</span>
+  </div>
+  <div class="row-bottom">
+    <span class="brand">NEWS8080</span>
+    <span class="datetime" id="dt"></span>
+  </div>
+</a>
+<script>
+(function () {
+  var dt = document.getElementById('dt');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function render() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    dt.innerHTML =
+      '<span class="num">' + d.getUTCFullYear() + '</span><span class="txt">년 </span>' +
+      '<span class="num">' + (d.getUTCMonth() + 1) + '</span><span class="txt">월 </span>' +
+      '<span class="num">' + d.getUTCDate() + '</span><span class="txt">일  </span>' +
+      '<span class="num">' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + '</span>';
+  }
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>
