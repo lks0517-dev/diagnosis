@@ -1,7 +1,7 @@
 /* news8080 PC 하단 슬라이드(#bottom_slides) 12개 배너 3장면(4칸×3) 넘김 보정 (2026-12-31)
  * - 기존 4칸 슬롯 CSS(cf_add_script)는 그대로 두고, 한 줄(ul) 폭·li 폭만 SliderKit 인라인 값에 맞춰 덮어씀
- * - SliderKit 옵션을 shownavitems:4, scroll:4 로 바꿔 4칸씩(한 장면씩) 넘김
- * - 적용: 관리자 cf_add_script 끝에 <script src="https://lks0517-dev.github.io/diagnosis/hub-bottom-fix/slider-fix.js?v=1"></script> 한 줄
+ * - SliderKit 옵션을 shownavitems:4, scroll:4, autospeed:7000(7초) 로 바꿔 4칸씩(한 장면씩) 넘김
+ * - 적용: 관리자 cf_add_script 끝에 <script src="https://lks0517-dev.github.io/diagnosis/hub-bottom-fix/slider-fix.js?v=2"></script> 한 줄
  * - 12개(4칸×3장면) 기준 폭: ul 2760px(=230×12), li 230px
  */
 (function () {
@@ -23,6 +23,7 @@
       if (this[0] && this[0].id === 'bottom_slides' && opts) {
         opts.shownavitems = 4;
         opts.scroll = 4;
+        opts.autospeed = 7000; /* 2026-12-31 대표님: 3.5초는 너무 빠름 → 7초 (scrollspeed 1500은 그대로) */
       }
       return orig.call(this, opts);
     };
