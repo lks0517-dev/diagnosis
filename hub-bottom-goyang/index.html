@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>고양시 실시간 뉴스</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: transparent;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a.hub {
+    display: flex; flex-direction: column; justify-content: center; gap: 3.5px;
+    width: 100%; height: 100%; padding: 3.5px 3px;
+    border: 2px solid #ffc400; border-radius: 8px;
+    background:
+      radial-gradient(circle at 12% -15%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 58%),
+      linear-gradient(180deg, #022583 0%, #0c42ad 100%);
+    text-decoration: none; color: #fff; overflow: hidden; cursor: pointer; white-space: nowrap;
+  }
+  .row-top {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2.8px; width: 100%; min-width: 0;
+  }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 2px; padding: 2.4px 3.4px 2.4px 3.2px;
+    border-radius: 999px; background: #e2342c; color: #fff;
+    font-size: 8.8px; font-weight: 800; line-height: 1; letter-spacing: 0.1px; flex: 0 0 auto;
+  }
+  .live-dot {
+    width: 4.2px; height: 4.2px; border-radius: 50%; background: #fff;
+    animation: livePulse 1.4s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.7); }
+  }
+  .title {
+    font-size: 11.4px; font-weight: 900; line-height: 1; letter-spacing: -0.3px; word-spacing: 0.8px; -webkit-text-stroke: 0.28px currentColor;
+    flex: 0 1 auto; min-width: 0; text-align: center;
+  }
+  .title .live { color: #ffe23c; }
+  .cta {
+    flex: 0 0 auto; padding: 2.8px 4px; border-radius: 999px;
+    background: linear-gradient(180deg, #ffec78 0%, #ffd200 55%, #ffce00 100%);
+    color: #10280e; font-size: 8.8px; font-weight: 900; line-height: 1; letter-spacing: -0.25px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.20);
+  }
+  .row-bottom {
+    display: flex; align-items: baseline; justify-content: center; gap: 4.5px;
+    width: 100%; line-height: 1;
+  }
+  .brand {
+    font-size: 8.4px; font-weight: 800; color: #e8ffd6; letter-spacing: 0.1px; flex: 0 0 auto;
+  }
+  .datetime {
+    font-size: 10.2px; font-weight: 900; letter-spacing: -0.25px; flex: 0 0 auto;
+  }
+  .datetime .num { color: #ff2626; }
+  .datetime .txt { color: #fff; }
+</style>
+</head>
+<body>
+<a class="hub" href="https://goyang-press-news8080.news8080.chatgpt.site/" target="_blank" rel="noopener">
+  <div class="row-top">
+    <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+    <span class="title">고양시 <span class="live">실시간</span> 뉴스</span>
+    <span class="cta">보러가기 ›</span>
+  </div>
+  <div class="row-bottom">
+    <span class="brand">NEWS8080</span>
+    <span class="datetime" id="dt"></span>
+  </div>
+</a>
+<script>
+(function () {
+  var el = document.getElementById('dt');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    el.innerHTML = '<span class="num">' + d.getUTCFullYear() + '</span><span class="txt">년 </span>' +
+      '<span class="num">' + (d.getUTCMonth() + 1) + '</span><span class="txt">월 </span>' +
+      '<span class="num">' + d.getUTCDate() + '</span><span class="txt">일 </span>' +
+      '<span class="num">' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + '</span>';
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
